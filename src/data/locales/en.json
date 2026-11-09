@@ -1,0 +1,178 @@
+{
+  "lang": "en",
+  "logo": "/logo.jpg",
+  "meta": {
+    "title": "Richa & Tushar | Wedding Ceremony",
+    "description": "Sunday, 27th December 2026 at 10:30 AM at Rokade Farm Mangal Karyalaya, Bejwat, Nirgude, Tal. Junnar, Dist. Pune."
+  },
+  "common": {
+    "and": "&",
+    "shreeGanesh": "॥ Shri Ganeshaya Namaha ॥",
+    "cordialInvitation": "॥ CORDIAL INVITATION ॥",
+    "subhaVivah": "॥ Royal Wedding ॥",
+    "weddingCeremony": "Wedding Ceremony",
+    "shubhmangalSavdhan": "॥ Auspicious Wedding Union ॥",
+    "flowerBtn": "Shower Petals 🌸",
+    "musicPlay": "Play Shehnai",
+    "musicPause": "Pause Music",
+    "shareWhatsApp": "Share on WhatsApp",
+    "backToTop": "Back to Top",
+    "madeWith": "Made with",
+    "forCouple": "for Richa & Tushar • 2026"
+  },
+  "nav": {
+    "home": "Home",
+    "story": "Our Bond",
+    "details": "Ceremonies",
+    "venue": "Venue",
+    "gallery": "Gallery"
+  },
+  "hero": {
+    "tagline": "॥ CORDIAL INVITATION ॥",
+    "eventTitle": "Wedding Ceremony",
+    "invocation": "॥ Shri Ganeshaya Namaha ॥",
+    "brideSalutation": "Chi. Sou. Kankshita",
+    "bride": "Richa",
+    "groomSalutation": "Chi.",
+    "groom": "Tushar",
+    "dateDay": "27 December",
+    "dateYear": "2026",
+    "dateFull": "Sunday, 27th December 2026",
+    "time": "10:30 AM Morning (Auspicious Muhurat)",
+    "bgImageDesktop": "/Photo/Traditional/traditional-3.jpg",
+    "bgImageMobile": "/Photo/Traditional/traditional-2.jpg",
+    "scrollDown": "Scroll Down"
+  },
+  "couple": {
+    "title": "Sacred Union",
+    "subtitle": "A joyous harmony of two loving souls and two respected families",
+    "bride": {
+      "salutation": "Chi. Sou. Kankshita",
+      "name": "Richa",
+      "parents": "Daughter of Mrs. Sushma & Mr. Suresh Vishnu Bankar",
+      "native": "Savtanagar (Ganpati Phata), Dingore, Tal. Junnar, Dist. Pune"
+    },
+    "groom": {
+      "salutation": "Chi.",
+      "name": "Tushar",
+      "parents": "Son of Mrs. Shobha & Mr. Tukaram Bhimaji Hajare",
+      "native": "Kanersar, Tal. Khed, Dist. Pune"
+    }
+  },
+  "countdown": {
+    "title": "॥ Auspicious Hours Approaching ॥",
+    "days": "Days",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds",
+    "targetIso": "2026-12-27T10:30:00+05:30"
+  },
+  "story": {
+    "badge": "Our Bond",
+    "heading": "A Sacred Union of Two Hearts",
+    "ribbon": "॥ Eternal Bonds of Love ॥",
+    "quote": "Not merely the union of two souls,\nbut a sacred harmony of two loving hearts,\ntwo esteemed families,\nand an eternal bond cherished for lifetimes...",
+    "description": "With the loving blessings of our elders and the gracious presence of family & friends,\njoined by the Bankar and Hajare families,\nRicha & Tushar joyfully embark on this golden milestone together.",
+    "image": "/Photo/Traditional/traditional-2.jpg",
+    "patrikaHeading": "॥ Royal Wedding Invitation ॥",
+    "inviteeConnector": "cordially invite your gracious presence to the",
+    "locationBadge": "Rokade Farm Mangal Karyalaya, Bejwat",
+    "invitationBlessing": "Cordially Invited by: Samasta Bankar & Hajare Families and Relatives."
+  },
+  "events": {
+    "badge": "॥ Ceremony Schedule ॥",
+    "title": "Ceremony Schedule",
+    "subtitle": "A celebratory schedule of joyous customs and timeless traditions",
+    "mainEvent": "Main Ceremony",
+    "eventNumberPrefix": "Event",
+    "addToCalendar": "Add to Calendar",
+    "viewDirections": "Directions (Maps)",
+    "items": [
+      {
+        "id": "haldi",
+        "title": "॥ Haldi Ceremony ॥",
+        "date": "Saturday, 26th December 2026",
+        "time": "05:00 PM Evening",
+        "venue": "Respective Residences (Dingore / Kanersar)",
+        "desc": "Anointing with turmeric amidst traditional Mangalashtaka and joyful Dhol beats.",
+        "image": "/Photo/Mordern/modern-6.jpeg",
+        "badgeIcon": "flower"
+      },
+      {
+        "id": "vivah",
+        "title": "॥ Royal Wedding Ceremony ॥",
+        "date": "Sunday, 27th December 2026",
+        "time": "10:30 AM Morning (Auspicious Muhurat)",
+        "venue": "Rokade Farm Mangal Karyalaya, Bejwat",
+        "desc": "The sacred wedding rituals, Saptapadi, and exchange of garlands at the auspicious Muhurat. Your gracious presence and blessings are cordially requested.",
+        "image": "/Photo/Traditional/traditional-1.jpg",
+        "badgeIcon": "sparkles",
+        "featured": true
+      }
+    ]
+  },
+  "venue": {
+    "badge": "॥ Venue & Location ॥",
+    "title": "Venue & Location",
+    "subtitle": "Your gracious presence will make our celebration complete",
+    "name": "Rokade Farm Mangal Karyalaya",
+    "address": "Bejwat, Nirgude, Tal. Junnar, Dist. Pune.",
+    "landmark": "Near Otur - Junnar Road, Bejwat",
+    "parkingAmenity": "Ample Vehicle Parking Available",
+    "familyAmenity": "Cordially Invited with Family & Friends",
+    "buttonText": "Get Directions (Google Map)",
+    "copyAddressBtn": "Copy Address",
+    "copiedToast": "Address copied to clipboard! 📋",
+    "whatsappShareBtn": "Share Location on WhatsApp",
+    "mapEmbedUrl": "https://maps.google.com/maps?q=Nirgude+Junnar+Pune&t=&z=14&ie=UTF8&iwloc=&output=embed",
+    "mapShareUrl": "https://maps.google.com/?q=Rokade+Farm+Nirgude+Junnar+Pune"
+  },
+  "contacts": {
+    "title": "Family Contacts",
+    "subtitle": "For directions, assistance, or inquiries",
+    "items": [
+      { "name": "Mr. Suresh Bankar", "relation": "Bride's Father (Dingore)", "phone": "+919511689879" },
+      { "name": "Mr. Tukaram Hajare", "relation": "Groom's Father (Kanersar)", "phone": "+919822000000" }
+    ],
+    "callBtn": "Call",
+    "whatsappBtn": "WhatsApp"
+  },
+  "gallery": {
+    "badge": "॥ Precious Moments ॥",
+    "title": "Precious Moments",
+    "subtitle": "A seamless symphony of cultural heritage & modern romance",
+    "mosaicBtn": "Editorial Lookbook",
+    "reelBtn": "Cinematic Reel",
+    "showMore": "Explore All 28+ Moments",
+    "showLess": "Show Fewer Moments",
+    "flowerBtn": "Shower Petals 🌸",
+    "playSlideshow": "Play Slideshow",
+    "pauseSlideshow": "Pause Slideshow",
+    "fullscreen": "Fullscreen"
+  },
+  "rsvp": {
+    "badge": "॥ RSVP & Blessings ॥",
+    "title": "RSVP & Best Wishes",
+    "subtitle": "Your gracious presence will bring joy to our hearts",
+    "nameLabel": "Your Full Name",
+    "phoneLabel": "Contact Number",
+    "guestLabel": "Number of Guests Attending",
+    "wishLabel": "Leave a Blessing for Richa & Tushar",
+    "submitBtn": "Confirm Attendance & Send Blessing",
+    "whatsappBtn": "Send Blessings via WhatsApp",
+    "successMsg": "Thank you! Your RSVP has been recorded. The Bankar & Hajare families eagerly await welcoming you!"
+  },
+  "footer": {
+    "names": "Richa & Tushar",
+    "date": "27 . 12 . 2026",
+    "families": "Cordially Invited by: Samasta Bankar & Hajare Families and Relatives.",
+    "shareWhatsAppBtn": "Share Invitation via WhatsApp",
+    "flowerBtn": "Shower Petals 🌸",
+    "backToTop": "Back to Top"
+  },
+  "share": {
+    "venueMessage": "📍 Rokade Farm Mangal Karyalaya (Richa & Tushar Wedding Venue)\nAddress: Bejwat, Nirgude, Tal. Junnar, Dist. Pune.\nGoogle Maps Link: https://maps.google.com/?q=Rokade+Farm+Nirgude+Junnar+Pune",
+    "weddingMessage": "💐 ॥ Wedding Ceremony Cordial Invitation ॥ 💐\n\nChi. Sou. Kankshita Richa & Chi. Tushar cordially invite you to their Wedding Ceremony on Sunday, 27th December 2026 at 10:30 AM at Rokade Farm, Bejwat.\n\nView our wedding invitation and details here:\n"
+  }
+}
+

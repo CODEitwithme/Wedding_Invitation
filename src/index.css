@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --royal-maroon-dark: #2B070C;
+    --royal-maroon: #4A0E17;
+    --royal-maroon-light: #631722;
+    --royal-wine: #3E0A14;
+    --gold-antique: #C5A059;
+    --gold-bright: #D4AF37;
+    --gold-champagne: #F3E5AB;
+    --pearl-ivory: #FAF6F0;
+    --pearl-cream: #FFFDF9;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Yatra One', 'Eczar', 'Noto Sans Marathi', 'Outfit', sans-serif;
+    overflow-x: hidden;
+    background-color: #FAF6F0;
+    color: #2B070C;
+    background-image: 
+      radial-gradient(#E8D5B5 0.75px, transparent 0.75px), 
+      radial-gradient(#E8D5B5 0.75px, #FAF6F0 0.75px);
+    background-size: 24px 24px;
+    background-position: 0 0, 12px 12px;
+  }
+
+  /* Titles & Important Text: AMS Akruti Calligraphy Style (Rozha One / Tillana) */
+  h1, h2, h3, .font-serif, .font-serif-marathi, .font-calligraphy, .font-ams-akruti {
+    font-family: 'Rozha One', 'Tillana', 'Tiro Devanagari Marathi', Georgia, serif !important;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  /* Rest of Marathi Text: AMS Aaditya / शब्दमाला Calligraphy Style (Yatra One / Eczar) */
+  p, span, a, button, label, input, select, textarea, .font-body-calligraphy, .font-ams-aaditya {
+    font-family: 'Yatra One', 'Eczar', 'Noto Sans Marathi', 'Outfit', sans-serif;
+    letter-spacing: 0.015em;
+  }
+
+  .font-ams-akruti {
+    font-family: 'Rozha One', 'Tillana', 'Tiro Devanagari Marathi', Georgia, serif !important;
+  }
+
+  .font-ams-aaditya {
+    font-family: 'Yatra One', 'Eczar', 'Noto Sans Marathi', 'Outfit', sans-serif !important;
+  }
+
+  .font-flourish {
+    font-family: 'Tillana', 'Rozha One', cursive;
+  }
+}
+
+/* Calligraphic Swash Ribbon Underline (Like AMS Akruti) */
+.calligraphy-swash {
+  position: relative;
+  display: inline-block;
+}
+
+.calligraphy-swash::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 18px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 30' fill='none'%3E%3Cpath d='M10 15 C45 28 75 2 100 15 C125 28 155 2 190 15 C170 28 135 28 100 15 C65 2 30 2 10 15 Z' fill='%23D4AF37' opacity='0.75'/%3E%3Ccircle cx='100' cy='15' r='3.5' fill='%23D4AF37'/%3E%3C/svg%3E");
+}
+
+/* Royal Gold & Metallic Gradients */
+.gold-text {
+  color: #D4AF37;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #BF953F 0%, #FCF6BA 28%, #B38728 55%, #FBF5B7 78%, #AA771C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.maroon-gradient-text {
+  background: linear-gradient(135deg, #4A0E17 0%, #721B27 50%, #3E0A14 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Royal Glassmorphic Cards */
+.royal-card {
+  background: #FFFDF9;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  box-shadow: 0 8px 30px rgba(74, 14, 23, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.royal-card:hover {
+  border-color: rgba(212, 175, 55, 0.7);
+  box-shadow: 0 14px 40px rgba(74, 14, 23, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Royal Maroon Card */
+.royal-card-dark {
+  background: linear-gradient(165deg, #3E0A14 0%, #2B070C 100%);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(212, 175, 55, 0.2);
+}
+
+/* Paithani Zari Gold Hairline */
+.paithani-gold-border {
+  border-image: linear-gradient(to right, transparent, #D4AF37, #F3E5AB, #D4AF37, transparent) 1;
+}
+
+/* Shimmer Animation */
+@keyframes goldShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer-gold {
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0) 0%, rgba(243, 229, 171, 0.45) 50%, rgba(212, 175, 55, 0) 100%);
+  background-size: 200% 100%;
+  animation: goldShimmer 3.5s infinite;
+}
+
+/* Hide scrollbar cleanly */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Mobile Safe Area Bottom Padding */
+.pb-safe {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
