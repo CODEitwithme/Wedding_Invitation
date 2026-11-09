@@ -32,158 +32,147 @@ export const Venue = ({ t, lang }) => {
   const whatsappBtnText = t.contacts?.whatsappBtn || 'WhatsApp';
 
   return (
-    <section id="venue" className="py-14 sm:py-20 bg-[#FAF6F0] border-t border-[#D4AF37]/30 relative overflow-hidden">
-      <div className="max-w-4xl mx-auto px-3.5 sm:px-6 relative z-10">
-        
-        {/* Title */}
-        <div className="text-center mb-10 sm:mb-14">
-          <div className="inline-flex items-center gap-2 mb-2">
-            <span className="h-[1px] w-6 bg-[#D4AF37]" />
-            <span className="text-[11px] sm:text-xs tracking-[0.3em] uppercase text-[#721B27] font-semibold font-serif">
+    <section id="venue" className="relative overflow-hidden border-t border-[#D4AF37]/30 bg-[#FAF6F0] py-14 sm:py-20">
+      <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6">
+        <div className="mb-8 text-center sm:mb-12">
+          <div className="mb-2 inline-flex items-center gap-2">
+            <span className="h-px w-6 bg-[#D4AF37]" />
+            <span className="font-calligraphy text-[11px] font-semibold tracking-[0.22em] text-[#721B27] uppercase sm:text-xs">
               {badgeText}
             </span>
-            <span className="h-[1px] w-6 bg-[#D4AF37]" />
+            <span className="h-px w-6 bg-[#D4AF37]" />
           </div>
 
-          <h2 className="text-3xl sm:text-5xl font-calligraphy text-[#2B070C] mb-2.5 font-bold">
+          <h2 className="mb-2 font-calligraphy text-3xl text-[#2B070C] sm:text-5xl">
             {t.venue.title}
           </h2>
-          
-          <p className="text-xs sm:text-sm text-[#7A6F66] font-medium font-body-calligraphy">
+
+          <p className="text-xs font-medium text-[#7A6F66] sm:text-sm">
             {t.venue.subtitle}
           </p>
-          
-          <div className="w-16 h-0.5 bg-[#D4AF37] mx-auto mt-3"></div>
         </div>
 
-        {/* Venue Card with Embedded Map & Buttons */}
-        <div className="bg-[#FFFDF9] rounded-[28px] sm:rounded-[36px] shadow-[0_12px_45px_rgba(74,14,23,0.1)] overflow-hidden border-2 border-[#D4AF37]/50 transition-all duration-300 flex flex-col p-3 sm:p-5">
-          
-          {/* Iframe Map */}
-          <div className="relative h-60 sm:h-80 w-full rounded-[22px] sm:rounded-[28px] overflow-hidden bg-[#FAF6F0] border border-[#D4AF37]/30">
-            <iframe
-              title="Wedding Venue Location"
-              src={t.venue.mapEmbedUrl}
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen=""
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="absolute inset-0 w-full h-full contrast-[98%]"
-            />
+        <div className="mx-auto max-w-[620px] overflow-hidden rounded-[30px] border-[3.5px] border-[#4A0E17] bg-[#F2E7DA] shadow-[0_10px_35px_rgba(58,7,15,0.18)] ring-2 ring-[#D4AF37] ring-inset">
+          <div className="px-4 py-4 sm:px-6 sm:py-6">
+            <div className="rounded-[22px] border-[1.5px] border-[#D4AF37]/80 bg-[#F5EDE2] p-3 shadow-[inset_0_0_0_1px_rgba(212,175,55,0.12)] sm:p-5">
+              <div className="relative h-56 overflow-hidden rounded-[18px] border border-[#D4AF37]/50 bg-[#FAF6F0] sm:h-72">
+                <iframe
+                  title="Wedding Venue Location"
+                  src={t.venue.mapEmbedUrl}
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen=""
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="absolute inset-0 h-full w-full contrast-[98%]"
+                />
+              </div>
+
+              <div className="mt-4 text-center">
+                <div className="mx-auto mb-3 h-px w-16 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent" />
+
+                <div className="mb-2 inline-flex h-12 w-12 items-center justify-center rounded-full border-4 border-[#FFFDF9] bg-[#4A0E17] shadow-[0_4px_16px_rgba(74,14,23,0.25)] sm:h-14 sm:w-14">
+                  <Map className="h-5 w-5 text-[#D4AF37] sm:h-6 sm:w-6" />
+                </div>
+
+                <h3 className="font-calligraphy text-2xl text-[#2B070C] sm:text-4xl">
+                  {t.venue.name}
+                </h3>
+
+                <p className="mt-2 text-[11px] leading-relaxed text-[#4A3C37] sm:text-[14px]">
+                  {t.venue.address}
+                </p>
+
+                <p className="mt-2 text-[11px] font-semibold text-[#721B27] sm:text-sm">
+                  📍 {t.venue.landmark}
+                </p>
+
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-3 border-t border-[#D4AF37]/30 pt-3 text-[10px] text-[#7A6F66] sm:text-xs">
+                  <span className="flex items-center gap-1.5">
+                    <Car className="h-3.5 w-3.5 text-[#D4AF37]" />
+                    {t.venue.parkingAmenity}
+                  </span>
+                  <span className="text-[#D4AF37]">•</span>
+                  <span className="flex items-center gap-1.5">
+                    <HeartHandshake className="h-3.5 w-3.5 text-[#D4AF37]" />
+                    {t.venue.familyAmenity}
+                  </span>
+                </div>
+
+                <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+                  <a
+                    href={t.venue.mapShareUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[#D4AF37] bg-[#4A0E17] px-5 py-3 text-[10px] font-bold text-[#F3E5AB] shadow-md transition hover:bg-[#5C131E] sm:px-7 sm:text-sm"
+                  >
+                    <Navigation className="h-4 w-4 text-[#D4AF37]" />
+                    <span>{t.venue.buttonText}</span>
+                  </a>
+
+                  <button
+                    onClick={handleCopyAddress}
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[#D4AF37]/70 bg-[#FAF6F0] px-4 py-3 text-[10px] font-bold text-[#2B070C] shadow-sm transition hover:bg-[#F3E5AB]/40 sm:px-6 sm:text-sm"
+                    title={copyBtnText}
+                  >
+                    {copied ? <Check className="h-4 w-4 text-green-600" /> : <Copy className="h-4 w-4 text-[#D4AF37]" />}
+                    <span>{copied ? copiedToast : copyBtnText}</span>
+                  </button>
+
+                  <button
+                    onClick={handleShareLocation}
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[#D4AF37]/70 bg-[#FAF6F0] px-4 py-3 text-[10px] font-bold text-[#2B070C] shadow-sm transition hover:bg-[#F3E5AB]/40 sm:px-6 sm:text-sm"
+                    title={shareBtnText}
+                  >
+                    <Share2 className="h-4 w-4 text-[#D4AF37]" />
+                    <span>{shareBtnText}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
-
-          {/* Details & Actions */}
-          <div className="p-4 sm:p-7 text-center flex-grow flex flex-col justify-between items-center">
-            
-            <div className="w-13 h-13 sm:w-16 sm:h-16 bg-[#4A0E17] text-[#F3E5AB] rounded-full flex items-center justify-center -mt-10 sm:-mt-14 mb-3 relative z-10 border-4 border-[#FFFDF9] shadow-[0_4px_16px_rgba(74,14,23,0.3)]">
-              <Map className="w-6 h-6 sm:w-7 sm:h-7 text-[#D4AF37]" />
-            </div>
-
-            <h3 className="text-2xl sm:text-3xl md:text-4xl font-calligraphy font-bold text-[#2B070C] mb-1.5 leading-snug">
-              {t.venue.name}
-            </h3>
-
-            <p className="text-[#4A3C37] text-xs sm:text-base max-w-lg mb-1.5 leading-relaxed font-medium font-body-calligraphy">
-              {t.venue.address}
-            </p>
-
-            <p className="text-[#721B27] text-xs sm:text-sm font-semibold mb-4 font-body-calligraphy">
-              📍 {t.venue.landmark}
-            </p>
-
-            {/* Quick amenities info */}
-            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-[11px] sm:text-xs text-[#7A6F66] mb-5 border-t border-[#D4AF37]/25 pt-3 w-full max-w-md">
-              <span className="flex items-center gap-1.5">
-                <Car className="w-3.5 h-3.5 text-[#D4AF37]" />
-                {t.venue.parkingAmenity}
-              </span>
-              <span>•</span>
-              <span className="flex items-center gap-1.5">
-                <HeartHandshake className="w-3.5 h-3.5 text-[#D4AF37]" />
-                {t.venue.familyAmenity}
-              </span>
-            </div>
-
-            {/* Buttons: Google Directions, Copy Address & WhatsApp Share Location */}
-            <div className="flex flex-wrap items-center justify-center gap-2.5 w-full">
-              <a
-                href={t.venue.mapShareUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3 bg-[#4A0E17] text-[#F3E5AB] rounded-full text-xs sm:text-sm font-bold border border-[#D4AF37] hover:bg-[#5C131E] transition-all shadow-md cursor-pointer hover:scale-105 active:scale-95"
-              >
-                <Navigation className="w-4 h-4 text-[#D4AF37]" />
-                <span>{t.venue.buttonText}</span>
-              </a>
-
-              <button
-                onClick={handleCopyAddress}
-                className="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 bg-[#FAF6F0] text-[#2B070C] rounded-full text-xs sm:text-sm font-bold border border-[#D4AF37]/70 hover:bg-[#F3E5AB]/40 transition-all shadow-sm cursor-pointer active:scale-95"
-                title={copyBtnText}
-              >
-                {copied ? <Check className="w-4 h-4 text-green-600" /> : <Copy className="w-4 h-4 text-[#D4AF37]" />}
-                <span>{copied ? copiedToast : copyBtnText}</span>
-              </button>
-
-              <button
-                onClick={handleShareLocation}
-                className="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 bg-[#FAF6F0] text-[#2B070C] rounded-full text-xs sm:text-sm font-bold border border-[#D4AF37]/70 hover:bg-[#F3E5AB]/40 transition-all shadow-sm cursor-pointer active:scale-95"
-                title={shareBtnText}
-              >
-                <Share2 className="w-4 h-4 text-[#D4AF37]" />
-                <span>{shareBtnText}</span>
-              </button>
-            </div>
-
-          </div>
-
         </div>
 
-        {/* Family Contact Cards Section */}
         {contactList.length > 0 && (
-          <div className="mt-8 bg-[#FFFDF9] rounded-[24px] sm:rounded-[32px] p-5 sm:p-7 border border-[#D4AF37]/45 shadow-[0_8px_30px_rgba(74,14,23,0.06)]">
-            <div className="text-center mb-5">
-              <h4 className="text-lg sm:text-xl font-calligraphy font-bold text-[#2B070C]">
-                {contactsTitle}
-              </h4>
-              <p className="text-xs text-[#7A6F66] mt-0.5 font-body-calligraphy">
+          <div className="mx-auto mt-8 max-w-[620px] rounded-[26px] border-[3px] border-[#4A0E17] bg-[#F2E7DA] p-4 shadow-[0_10px_30px_rgba(58,7,15,0.12)] ring-2 ring-[#D4AF37] ring-inset sm:p-6">
+            <div className="mb-5 text-center">
+              <div className="mb-2 inline-flex items-center gap-2">
+                <span className="h-px w-6 bg-[#D4AF37]" />
+                <h4 className="font-calligraphy text-xl text-[#2B070C] sm:text-2xl">
+                  {contactsTitle}
+                </h4>
+                <span className="h-px w-6 bg-[#D4AF37]" />
+              </div>
+              <p className="mt-1 text-[11px] text-[#7A6F66] sm:text-xs">
                 {contactsSubtitle}
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
               {contactList.map((contact, idx) => (
                 <div
                   key={idx}
-                  className="bg-[#FAF6F0] rounded-2xl p-4 border border-[#D4AF37]/35 flex items-center justify-between gap-3"
+                  className="rounded-[20px] border border-[#D4AF37]/70 bg-[#FFFDF9] p-4 shadow-[0_3px_12px_rgba(74,14,23,0.04)]"
                 >
-                  <div className="flex flex-col">
-                    <span className="font-calligraphy font-bold text-sm sm:text-base text-[#2B070C]">
+                  <div className="mb-3 text-center">
+                    <span className="font-calligraphy text-sm font-bold text-[#2B070C] sm:text-lg">
                       {contact.name}
                     </span>
-                    <span className="text-xs text-[#721B27] font-semibold mt-0.5">
+                    <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#721B27] sm:text-[11px]">
                       {contact.relation}
-                    </span>
+                    </div>
                   </div>
 
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <a
-                      href={`tel:${contact.phone}`}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#4A0E17] text-[#F3E5AB] text-xs font-bold border border-[#D4AF37]/60 hover:bg-[#5C131E] transition-all shadow-sm active:scale-95"
-                    >
-                      <Phone className="w-3.5 h-3.5 text-[#D4AF37]" />
-                      <span>{callBtnText}</span>
-                    </a>
+                  <div className="flex justify-center">
                     <a
                       href={`https://wa.me/${contact.phone.replace(/[^0-9]/g, '')}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#25D366] text-white hover:bg-[#1EBE5D] transition-all shadow-sm active:scale-95"
-                      title={whatsappBtnText}
+                      className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37] bg-[#4A0E17] px-4 py-2 text-[10px] font-bold text-[#F3E5AB] shadow-sm transition hover:bg-[#5C131E] sm:text-xs"
                     >
-                      <MessageCircle className="w-4 h-4" />
+                      <MessageCircle className="h-3.5 w-3.5 text-[#D4AF37]" />
+                      <span>{callBtnText}</span>
                     </a>
                   </div>
                 </div>
@@ -191,8 +180,8 @@ export const Venue = ({ t, lang }) => {
             </div>
           </div>
         )}
-
       </div>
     </section>
   );
 };
+

@@ -7,3 +7,4 @@ export const weddingData = {
 };
 
 export default weddingData;
+

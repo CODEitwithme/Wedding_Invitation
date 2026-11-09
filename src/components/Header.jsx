@@ -1,9 +1,20 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Menu, X, Sparkles, Globe, Volume2, VolumeX } from 'lucide-react';
 import { triggerAkshataShower } from '../utils/confetti';
+import { ModernLogo } from './ModernLogo';
 
 export const Header = ({ lang, setLang, t, isPlaying, toggleMusic }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 30);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const toggleLanguage = () => {
     setLang(lang === 'mr' ? 'en' : 'mr');
@@ -23,24 +34,25 @@ export const Header = ({ lang, setLang, t, isPlaying, toggleMusic }) => {
   const subhaVivahText = t.common?.subhaVivah || t.hero?.eventTitle || '॥ शुभविवाह ॥';
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 bg-[#2B070C]/92 backdrop-blur-md border-b border-[#D4AF37]/35 transition-all duration-300 shadow-[0_4px_25px_rgba(0,0,0,0.35)]">
-      <div className="max-w-6xl mx-auto px-3 sm:px-6">
-        <div className="flex justify-between items-center h-14 sm:h-18">
+    <header 
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
+        isScrolled
+          ? 'bg-[#220408]/85 backdrop-blur-xl border-b border-[#D4AF37]/25 shadow-[0_8px_30px_rgba(0,0,0,0.45)] py-1.5 sm:py-2'
+          : 'bg-gradient-to-b from-black/85 via-black/40 to-transparent border-transparent py-2.5 sm:py-3.5'
+      }`}
+    >
+      <div className="max-w-6xl mx-auto px-3.5 sm:px-6">
+        <div className="flex justify-between items-center h-12 sm:h-14">
           
-          {/* Logo / Monogram */}
+          {/* Modern Luxury Monogram & Couple Typography */}
           <a
             href="#hero"
-            className="flex items-center gap-2 group cursor-pointer"
+            className="flex items-center gap-2.5 group cursor-pointer"
           >
-            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-full border border-[#D4AF37]/80 overflow-hidden bg-[#FFFDF9] shadow-[0_2px_12px_rgba(212,175,55,0.3)] group-hover:scale-105 transition-all p-0.5 shrink-0">
-              <img
-                src={t.logo}
-                alt={`${t.hero.bride} ${andText} ${t.hero.groom}`}
-                className="w-full h-full object-contain rounded-full mix-blend-multiply"
-              />
-            </div>
+            <ModernLogo size="sm" lang={lang} theme="dark" />
+
             <div className="flex flex-col">
-              <span className="font-serif text-sm sm:text-base font-bold tracking-wide text-[#FFFDF9] group-hover:text-[#F3E5AB] transition-colors leading-tight">
+              <span className="font-calligraphy text-sm sm:text-base font-bold tracking-wide text-[#FFFDF9] group-hover:text-[#F3E5AB] transition-colors leading-tight drop-shadow-sm">
                 {t.hero.bride} {andText} {t.hero.groom}
               </span>
               <span className="text-[9px] uppercase tracking-[0.25em] text-[#D4AF37] font-semibold">
@@ -49,39 +61,40 @@ export const Header = ({ lang, setLang, t, isPlaying, toggleMusic }) => {
             </div>
           </a>
 
-          {/* Desktop Menu */}
+          {/* Desktop Navigation Links */}
           <div className="hidden md:flex space-x-7 items-center">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="text-[#EADFC9] hover:text-[#F3E5AB] font-medium transition-colors tracking-widest text-xs uppercase"
+                className="text-[#EADFC9] hover:text-[#F3E5AB] font-medium transition-colors tracking-widest text-xs uppercase relative py-1 group/link"
               >
-                {link.label}
+                <span>{link.label}</span>
+                <span className="absolute bottom-0 left-0 w-0 h-[1.5px] bg-gradient-to-r from-[#D4AF37] to-[#F3E5AB] transition-all duration-300 group-hover/link:w-full" />
               </a>
             ))}
           </div>
 
           {/* Right Action Controls */}
-          <div className="flex items-center space-x-1.5 sm:space-x-3">
+          <div className="flex items-center space-x-1.5 sm:space-x-2.5">
             {/* Music Toggle */}
             <button
               onClick={toggleMusic}
-              className={`p-2 rounded-full border transition-all cursor-pointer flex items-center justify-center ${
+              className={`p-2 rounded-full border transition-all cursor-pointer flex items-center justify-center backdrop-blur-md ${
                 isPlaying 
-                  ? 'bg-[#D4AF37]/20 border-[#D4AF37] text-[#F3E5AB] shadow-[0_0_12px_rgba(212,175,55,0.4)] animate-pulse' 
-                  : 'bg-white/5 border-white/20 text-[#EADFC9] hover:bg-white/10'
+                  ? 'bg-[#D4AF37]/25 border-[#D4AF37] text-[#F3E5AB] shadow-[0_0_14px_rgba(212,175,55,0.45)] animate-pulse' 
+                  : 'bg-white/10 border-white/20 text-[#EADFC9] hover:bg-white/20 hover:border-[#D4AF37]/50'
               }`}
               title={isPlaying ? musicPauseText : musicPlayText}
               aria-label="Toggle Shehnai Music"
             >
-              {isPlaying ? <Volume2 className="w-4 h-4 text-[#D4AF37]" /> : <VolumeX className="w-4 h-4 opacity-70" />}
+              {isPlaying ? <Volume2 className="w-4 h-4 text-[#D4AF37]" /> : <VolumeX className="w-4 h-4 opacity-75" />}
             </button>
 
             {/* Shower Petals */}
             <button
               onClick={triggerAkshataShower}
-              className="flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full bg-[#4A0E17] text-[#F3E5AB] border border-[#D4AF37]/60 text-xs font-semibold hover:bg-[#5C131E] hover:border-[#D4AF37] hover:shadow-[0_0_10px_rgba(212,175,55,0.3)] transition-all cursor-pointer active:scale-95"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#4A0E17]/90 to-[#6B1422]/90 text-[#F3E5AB] border border-[#D4AF37]/60 text-xs font-semibold hover:border-[#D4AF37] hover:shadow-[0_0_12px_rgba(212,175,55,0.35)] transition-all cursor-pointer active:scale-95 backdrop-blur-md"
               title={flowerText}
             >
               <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
@@ -91,7 +104,7 @@ export const Header = ({ lang, setLang, t, isPlaying, toggleMusic }) => {
             {/* Language Switch */}
             <button
               onClick={toggleLanguage}
-              className="flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full bg-white/10 border border-[#D4AF37]/50 text-xs font-bold text-[#FFFDF9] hover:bg-white/20 hover:border-[#D4AF37] transition-all cursor-pointer shadow-sm active:scale-95"
+              className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-[#D4AF37]/50 text-xs font-bold text-[#FFFDF9] hover:border-[#D4AF37] transition-all cursor-pointer shadow-sm active:scale-95 backdrop-blur-md"
               title={lang === 'mr' ? 'Switch to English' : 'मराठीत पहा'}
             >
               <Globe className="w-3 h-3 text-[#D4AF37]" />
@@ -101,10 +114,10 @@ export const Header = ({ lang, setLang, t, isPlaying, toggleMusic }) => {
             {/* Mobile Menu Dropdown Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden text-[#FFFDF9] focus:outline-none p-1.5 rounded-lg hover:bg-white/10 transition-colors"
+              className="md:hidden text-[#FFFDF9] focus:outline-none p-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 transition-colors"
               aria-label="Toggle menu"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5 text-[#D4AF37]" /> : <Menu className="w-5 h-5 text-[#FFFDF9]" />}
+              {mobileMenuOpen ? <X className="w-4 h-4 text-[#D4AF37]" /> : <Menu className="w-4 h-4 text-[#FFFDF9]" />}
             </button>
           </div>
 
@@ -113,13 +126,13 @@ export const Header = ({ lang, setLang, t, isPlaying, toggleMusic }) => {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#2B070C]/98 border-b border-[#D4AF37]/30 px-6 py-4 space-y-3 backdrop-blur-xl animate-in slide-in-from-top-2 duration-200">
+        <div className="md:hidden bg-[#1C0306]/96 border-b border-[#D4AF37]/30 px-6 py-4 space-y-3 backdrop-blur-2xl animate-in slide-in-from-top-2 duration-300 shadow-2xl">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={() => setMobileMenuOpen(false)}
-              className="block text-[#FAF6F0] hover:text-[#D4AF37] font-medium tracking-wider text-sm py-2 border-b border-white/5"
+              className="block text-[#FAF6F0] hover:text-[#D4AF37] font-medium tracking-wider text-sm py-2 border-b border-white/5 transition-colors"
             >
               {link.label}
             </a>
@@ -129,3 +142,5 @@ export const Header = ({ lang, setLang, t, isPlaying, toggleMusic }) => {
     </header>
   );
 };
+
+export default Header;

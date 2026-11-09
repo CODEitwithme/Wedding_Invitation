@@ -7,7 +7,6 @@ import { Story } from './components/Story';
 import { Events } from './components/Events';
 import { Venue } from './components/Venue';
 import { Gallery } from './components/Gallery';
-import { RSVP } from './components/RSVP';
 import { Footer } from './components/Footer';
 import { BottomNav } from './components/BottomNav';
 
@@ -76,9 +75,6 @@ export function App() {
 
       {/* Mobile Photo Gallery (क्षणचित्रे) */}
       <Gallery t={t} lang={lang} />
-
-      {/* RSVP & Warm Blessings (उपस्थिती व शुभाशीर्वाद) */}
-      <RSVP t={t} lang={lang} />
 
       {/* Royal Footer */}
       <Footer t={t} lang={lang} />

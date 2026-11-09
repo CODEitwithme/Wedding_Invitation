@@ -13,8 +13,17 @@ import {
 } from 'lucide-react';
 import { triggerAkshataShower } from '../utils/confetti';
 
-// 28 Curated Blended Photos (Traditional & Modern)
+// 29 Curated Blended Photos (Royal Frame, Traditional & Modern)
 const blendedPhotos = [
+  {
+    id: 'p-royal-frame',
+    src: '/royal-frame.png',
+    aspect: 'portrait',
+    titleMr: 'राजेशाही लग्नपत्रिका व स्वागत कमान',
+    titleEn: 'Royal Wedding Arch & Lagna Patrika',
+    tagMr: 'राजेशाही कमान',
+    tagEn: 'Royal Heritage',
+  },
   {
     id: 'p1',
     src: '/Photo/Traditional/traditional-1.jpg',
@@ -269,6 +278,73 @@ const blendedPhotos = [
   },
 ];
 
+// Exclusive Curated Widescreen Horizontal Photos for Cinematic Reel (Zero Side Gaps)
+const horizontalReelPhotos = [
+  {
+    id: 'h-trad-1',
+    src: '/Photo/Traditional/traditional-1.jpg',
+    aspect: 'landscape',
+    titleMr: 'पारंपरिक साज आणि सोयरीक',
+    titleEn: 'Traditional Grace & Union',
+    tagMr: 'पारंपरिक साज',
+    tagEn: 'Heritage',
+  },
+  {
+    id: 'h-trad-3',
+    src: '/Photo/Traditional/traditional-3.jpg',
+    aspect: 'landscape',
+    titleMr: 'हळुवार क्षण आणि जिव्हाळा',
+    titleEn: 'Tender Moments of Love',
+    tagMr: 'जिव्हाळा',
+    tagEn: 'Soulmates',
+  },
+  {
+    id: 'h-trad-10',
+    src: '/Photo/Traditional/traditional-10.jpg',
+    aspect: 'landscape',
+    titleMr: 'हातात हात आणि मेहंदीची वेल',
+    titleEn: 'Hands Entwined in Love',
+    tagMr: 'ऋणानुबंध',
+    tagEn: 'Eternal Bond',
+  },
+  {
+    id: 'h-trad-12',
+    src: '/Photo/Traditional/traditional-12.jpg',
+    aspect: 'landscape',
+    titleMr: 'नव्या आयुष्याची आनंदी वाटचाल',
+    titleEn: 'Walking Together Towards Forever',
+    tagMr: 'नवी सुरुवात',
+    tagEn: 'New Journey',
+  },
+  {
+    id: 'h-trad-17',
+    src: '/Photo/Traditional/traditional-17.jpg',
+    aspect: 'landscape',
+    titleMr: 'एकमेकांच्या साथीने',
+    titleEn: 'Side by Side Forever',
+    tagMr: 'साथीदार',
+    tagEn: 'Partners for Life',
+  },
+  {
+    id: 'h-trad-22',
+    src: '/Photo/Traditional/traditional-22.jpg',
+    aspect: 'landscape',
+    titleMr: 'प्रेमाची सोनेरी सांज',
+    titleEn: 'Golden Moments of Togetherness',
+    tagMr: 'सोनेरी क्षण',
+    tagEn: 'Golden Hour',
+  },
+  {
+    id: 'h-trad-13',
+    src: '/Photo/Traditional/traditional-13.jpg',
+    aspect: 'landscape',
+    titleMr: 'उत्सवाचा आनंद आणि सोहळा',
+    titleEn: 'Festive Joy & Celebration',
+    tagMr: 'उत्साह',
+    tagEn: 'Celebration',
+  },
+];
+
 // Marathi Number Converter
 const toMarathiNum = (num) => {
   const devanagariDigits = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
@@ -290,19 +366,19 @@ export const Gallery = ({ t, lang = 'mr' }) => {
   const badgeText = t.gallery?.badge || (lang === 'mr' ? '॥ क्षणचित्रे ॥' : '॥ Precious Moments ॥');
   const mosaicBtnText = t.gallery?.mosaicBtn || (lang === 'mr' ? 'कलात्मक मोजॅक' : 'Editorial Lookbook');
   const reelBtnText = t.gallery?.reelBtn || (lang === 'mr' ? 'सिनेमॅटिक रील' : 'Cinematic Reel');
-  const showMoreText = t.gallery?.showMore || (lang === 'mr' ? 'सर्व २८+ क्षणचित्रे पहा' : 'Explore All 28+ Moments');
+  const showMoreText = t.gallery?.showMore || (lang === 'mr' ? 'सर्व २९+ क्षणचित्रे पहा' : 'Explore All 29+ Moments');
   const showLessText = t.gallery?.showLess || (lang === 'mr' ? 'कमी क्षणचित्रे दाखवा' : 'Show Fewer Moments');
   const flowerText = t.common?.flowerBtn || t.gallery?.flowerBtn || (lang === 'mr' ? 'अक्षता 🌸' : 'Shower Petals 🌸');
 
-  // Photos to display in grid (16 initially, all 28 on expand)
+  // Photos to display in grid (16 initially, all 29 on expand)
   const displayedPhotos = showAllPhotos ? blendedPhotos : blendedPhotos.slice(0, 16);
 
-  // Auto-play slideshow for carousel
+  // Auto-play slideshow for carousel (cycles through horizontal widescreen photos)
   useEffect(() => {
     let timer;
     if (isPlayingSlideshow && viewMode === 'carousel') {
       timer = setInterval(() => {
-        setCarouselIndex((prev) => (prev + 1) % blendedPhotos.length);
+        setCarouselIndex((prev) => (prev + 1) % horizontalReelPhotos.length);
       }, 3500);
     }
     return () => clearInterval(timer);
@@ -471,23 +547,23 @@ export const Gallery = ({ t, lang = 'mr' }) => {
           </div>
         )}
 
-        {/* VIEW MODE 2: CINEMATIC SHOWCASE CAROUSEL */}
+        {/* VIEW MODE 2: CINEMATIC SHOWCASE CAROUSEL (EXCLUSIVE WIDESCREEN HORIZONTAL PHOTOS - ZERO SIDE GAPS) */}
         {viewMode === 'carousel' && (
           <div className="max-w-4xl mx-auto">
             {/* Main Stage */}
-            <div className="relative rounded-3xl overflow-hidden shadow-[0_12px_45px_rgba(74,14,23,0.25)] border-2 border-[#D4AF37]/50 bg-[#2B070C] aspect-[4/3] sm:aspect-[16/10] md:aspect-[16/9] flex items-center justify-center group">
+            <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_12px_45px_rgba(74,14,23,0.25)] border-2 border-[#D4AF37]/60 bg-[#160205] aspect-[16/10] sm:aspect-[16/9] flex items-center justify-center group">
               
               <img
-                src={blendedPhotos[carouselIndex].src}
-                alt={lang === 'mr' ? blendedPhotos[carouselIndex].titleMr : blendedPhotos[carouselIndex].titleEn}
-                className="w-full h-full object-contain filter contrast-[102%]"
+                src={horizontalReelPhotos[carouselIndex].src}
+                alt={lang === 'mr' ? horizontalReelPhotos[carouselIndex].titleMr : horizontalReelPhotos[carouselIndex].titleEn}
+                className="w-full h-full object-cover filter contrast-[102%]"
               />
 
               {/* Navigation Arrows */}
               <button
                 onClick={(e) => {
                   e.stopPropagation();
-                  setCarouselIndex((prev) => (prev - 1 + blendedPhotos.length) % blendedPhotos.length);
+                  setCarouselIndex((prev) => (prev - 1 + horizontalReelPhotos.length) % horizontalReelPhotos.length);
                 }}
                 className="absolute left-2 sm:left-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#2B070C]/80 backdrop-blur-md text-[#F3E5AB] border border-[#D4AF37]/60 hover:bg-[#4A0E17] hover:scale-105 shadow-md flex items-center justify-center transition-all cursor-pointer"
                 aria-label="Previous image"
@@ -498,7 +574,7 @@ export const Gallery = ({ t, lang = 'mr' }) => {
               <button
                 onClick={(e) => {
                   e.stopPropagation();
-                  setCarouselIndex((prev) => (prev + 1) % blendedPhotos.length);
+                  setCarouselIndex((prev) => (prev + 1) % horizontalReelPhotos.length);
                 }}
                 className="absolute right-2 sm:right-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#2B070C]/80 backdrop-blur-md text-[#F3E5AB] border border-[#D4AF37]/60 hover:bg-[#4A0E17] hover:scale-105 shadow-md flex items-center justify-center transition-all cursor-pointer"
                 aria-label="Next image"
@@ -507,12 +583,12 @@ export const Gallery = ({ t, lang = 'mr' }) => {
               </button>
 
               {/* Bottom Caption Gradient Banner */}
-              <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#201815]/95 via-[#201815]/60 to-transparent p-5 sm:p-6 text-white flex items-center justify-between">
+              <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#140204]/95 via-[#140204]/60 to-transparent p-4 sm:p-6 text-white flex items-center justify-between">
                 <div>
-                  <h3 className="font-calligraphy text-lg sm:text-2xl font-bold text-[#FFFDF9] leading-tight">
-                    {lang === 'mr' ? blendedPhotos[carouselIndex].titleMr : blendedPhotos[carouselIndex].titleEn}
+                  <h3 className="font-calligraphy text-base sm:text-2xl font-bold text-[#FFFDF9] leading-tight">
+                    {lang === 'mr' ? horizontalReelPhotos[carouselIndex].titleMr : horizontalReelPhotos[carouselIndex].titleEn}
                   </h3>
-                  <p className="text-xs text-[#EADFC9] tracking-widest uppercase mt-1 font-body-calligraphy">
+                  <p className="text-[10px] sm:text-xs text-[#EADFC9] tracking-widest uppercase mt-0.5 sm:mt-1 font-body-calligraphy">
                     {t.hero.bride} {andText} {t.hero.groom} • {t.hero.eventTitle}
                   </p>
                 </div>
@@ -524,7 +600,7 @@ export const Gallery = ({ t, lang = 'mr' }) => {
                       e.stopPropagation();
                       setIsPlayingSlideshow(!isPlayingSlideshow);
                     }}
-                    className="p-2.5 rounded-full bg-white/15 backdrop-blur-md hover:bg-white/30 text-white transition-all cursor-pointer"
+                    className="p-2 sm:p-2.5 rounded-full bg-white/15 backdrop-blur-md hover:bg-white/30 text-white transition-all cursor-pointer"
                     title={isPlayingSlideshow ? 'Pause' : 'Play Slideshow'}
                   >
                     {isPlayingSlideshow ? <Pause className="w-4 h-4 text-[#D4AF37]" /> : <Play className="w-4 h-4" />}
@@ -532,8 +608,11 @@ export const Gallery = ({ t, lang = 'mr' }) => {
 
                   {/* Fullscreen Zoom */}
                   <button
-                    onClick={() => setLightboxIndex(carouselIndex)}
-                    className="p-2.5 rounded-full bg-white/15 backdrop-blur-md hover:bg-white/30 text-white transition-all cursor-pointer"
+                    onClick={() => {
+                      const foundIdx = blendedPhotos.findIndex(p => p.src === horizontalReelPhotos[carouselIndex].src);
+                      setLightboxIndex(foundIdx !== -1 ? foundIdx : 0);
+                    }}
+                    className="p-2 sm:p-2.5 rounded-full bg-white/15 backdrop-blur-md hover:bg-white/30 text-white transition-all cursor-pointer"
                     title="Fullscreen"
                   >
                     <Maximize2 className="w-4 h-4" />
@@ -542,25 +621,25 @@ export const Gallery = ({ t, lang = 'mr' }) => {
               </div>
             </div>
 
-            {/* Thumbnail Ribbon Below */}
+            {/* Widescreen Horizontal Thumbnail Ribbon Below */}
             <div 
               ref={thumbnailContainerRef}
-              className="flex items-center gap-2.5 overflow-x-auto py-4 px-2 mt-4 scrollbar-none"
+              className="flex items-center gap-2.5 overflow-x-auto py-4 px-2 mt-3 scrollbar-none"
               style={{ scrollSnapType: 'x mandatory' }}
             >
-              {blendedPhotos.map((photo, index) => (
+              {horizontalReelPhotos.map((photo, index) => (
                 <button
                   key={photo.id}
                   onClick={() => setCarouselIndex(index)}
-                  className={`relative shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden transition-all duration-300 cursor-pointer ${
+                  className={`relative shrink-0 w-20 h-14 sm:w-28 sm:h-18 rounded-xl overflow-hidden transition-all duration-300 cursor-pointer ${
                     carouselIndex === index
-                      ? 'ring-2 ring-[#B88E3E] ring-offset-2 ring-offset-[#FAF7F2] scale-105 shadow-md'
+                      ? 'ring-2 ring-[#D4AF37] ring-offset-2 ring-offset-[#FAF7F2] scale-105 shadow-md'
                       : 'opacity-55 hover:opacity-90 hover:scale-100'
                   }`}
                 >
                   <img
                     src={photo.src}
-                    alt="thumbnail"
+                    alt={lang === 'mr' ? photo.titleMr : photo.titleEn}
                     className="w-full h-full object-cover"
                     loading="lazy"
                   />
@@ -667,3 +746,4 @@ export const Gallery = ({ t, lang = 'mr' }) => {
     </section>
   );
 };
+

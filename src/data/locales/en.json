@@ -2,8 +2,8 @@
   "lang": "en",
   "logo": "/logo.jpg",
   "meta": {
-    "title": "Richa & Tushar | Wedding Ceremony",
-    "description": "Sunday, 27th December 2026 at 10:30 AM at Rokade Farm Mangal Karyalaya, Bejwat, Nirgude, Tal. Junnar, Dist. Pune."
+    "title": "Rucha & Tushar | Wedding Ceremony",
+    "description": "Sunday, 27th December 2026 at 10:30 AM at Rukmini Mangal Karyala (Hiral Lawns), Agar, Tal. Junnar, Dist. Pune."
   },
   "common": {
     "and": "&",
@@ -18,7 +18,7 @@
     "shareWhatsApp": "Share on WhatsApp",
     "backToTop": "Back to Top",
     "madeWith": "Made with",
-    "forCouple": "for Richa & Tushar • 2026"
+    "forCouple": "for Rucha & Tushar • 2026"
   },
   "nav": {
     "home": "Home",
@@ -32,7 +32,7 @@
     "eventTitle": "Wedding Ceremony",
     "invocation": "॥ Shri Ganeshaya Namaha ॥",
     "brideSalutation": "Chi. Sou. Kankshita",
-    "bride": "Richa",
+    "bride": "Rucha",
     "groomSalutation": "Chi.",
     "groom": "Tushar",
     "dateDay": "27 December",
@@ -48,7 +48,7 @@
     "subtitle": "A joyous harmony of two loving souls and two respected families",
     "bride": {
       "salutation": "Chi. Sou. Kankshita",
-      "name": "Richa",
+      "name": "Rucha",
       "parents": "Daughter of Mrs. Sushma & Mr. Suresh Vishnu Bankar",
       "native": "Savtanagar (Ganpati Phata), Dingore, Tal. Junnar, Dist. Pune"
     },
@@ -72,11 +72,15 @@
     "heading": "A Sacred Union of Two Hearts",
     "ribbon": "॥ Eternal Bonds of Love ॥",
     "quote": "Not merely the union of two souls,\nbut a sacred harmony of two loving hearts,\ntwo esteemed families,\nand an eternal bond cherished for lifetimes...",
-    "description": "With the loving blessings of our elders and the gracious presence of family & friends,\njoined by the Bankar and Hajare families,\nRicha & Tushar joyfully embark on this golden milestone together.",
-    "image": "/Photo/Traditional/traditional-2.jpg",
+    "description": "With the loving blessings of our elders and the gracious presence of family & friends,\njoined by the Bankar and Hajare families,\nRucha & Tushar joyfully embark on this golden milestone together.",
+    "image": "/Photo/Traditional/traditional-18.jpg",
+    "royalFrameImage": "/royal-frame.png",
+    "coupleTab": "Couple Portrait",
+    "royalFrameTab": "Royal Arch",
+    "viewFrameBtn": "Royal Invitation Arch",
     "patrikaHeading": "॥ Royal Wedding Invitation ॥",
     "inviteeConnector": "cordially invite your gracious presence to the",
-    "locationBadge": "Rokade Farm Mangal Karyalaya, Bejwat",
+    "locationBadge": "Rukmini Mangal Karyala (Hiral Lawns), Agar",
     "invitationBlessing": "Cordially Invited by: Samasta Bankar & Hajare Families and Relatives."
   },
   "events": {
@@ -103,7 +107,7 @@
         "title": "॥ Royal Wedding Ceremony ॥",
         "date": "Sunday, 27th December 2026",
         "time": "10:30 AM Morning (Auspicious Muhurat)",
-        "venue": "Rokade Farm Mangal Karyalaya, Bejwat",
+        "venue": "Rukmini Mangal Karyala (Hiral Lawns), Agar",
         "desc": "The sacred wedding rituals, Saptapadi, and exchange of garlands at the auspicious Muhurat. Your gracious presence and blessings are cordially requested.",
         "image": "/Photo/Traditional/traditional-1.jpg",
         "badgeIcon": "sparkles",
@@ -115,17 +119,17 @@
     "badge": "॥ Venue & Location ॥",
     "title": "Venue & Location",
     "subtitle": "Your gracious presence will make our celebration complete",
-    "name": "Rokade Farm Mangal Karyalaya",
-    "address": "Bejwat, Nirgude, Tal. Junnar, Dist. Pune.",
-    "landmark": "Near Otur - Junnar Road, Bejwat",
-    "parkingAmenity": "Ample Vehicle Parking Available",
+    "name": "Rukmini Mangal Karyala (Hiral Lawns)",
+    "address": "At/Po. Agar (Khore), Tal. Junnar, Dist. Pune - 410502.",
+    "landmark": "Near HP Petrol Pump, Agar / Amrapur, Junnar",
+    "parkingAmenity": "Ample Vehicle Parking & Lush Green Lawns",
     "familyAmenity": "Cordially Invited with Family & Friends",
     "buttonText": "Get Directions (Google Map)",
     "copyAddressBtn": "Copy Address",
     "copiedToast": "Address copied to clipboard! 📋",
     "whatsappShareBtn": "Share Location on WhatsApp",
-    "mapEmbedUrl": "https://maps.google.com/maps?q=Nirgude+Junnar+Pune&t=&z=14&ie=UTF8&iwloc=&output=embed",
-    "mapShareUrl": "https://maps.google.com/?q=Rokade+Farm+Nirgude+Junnar+Pune"
+    "mapEmbedUrl": "https://maps.google.com/maps?q=Rukmini%20Mangal%20Karyala%20%28Hiral%20Lawns%29%20Agar%20Junnar&t=&z=14&ie=UTF8&iwloc=&output=embed",
+    "mapShareUrl": "https://share.google/IAyx67KcyQf00X6VQ"
   },
   "contacts": {
     "title": "Family Contacts",
@@ -143,7 +147,7 @@
     "subtitle": "A seamless symphony of cultural heritage & modern romance",
     "mosaicBtn": "Editorial Lookbook",
     "reelBtn": "Cinematic Reel",
-    "showMore": "Explore All 28+ Moments",
+    "showMore": "Explore All 29+ Moments",
     "showLess": "Show Fewer Moments",
     "flowerBtn": "Shower Petals 🌸",
     "playSlideshow": "Play Slideshow",
@@ -157,13 +161,13 @@
     "nameLabel": "Your Full Name",
     "phoneLabel": "Contact Number",
     "guestLabel": "Number of Guests Attending",
-    "wishLabel": "Leave a Blessing for Richa & Tushar",
+    "wishLabel": "Leave a Blessing for Rucha & Tushar",
     "submitBtn": "Confirm Attendance & Send Blessing",
     "whatsappBtn": "Send Blessings via WhatsApp",
     "successMsg": "Thank you! Your RSVP has been recorded. The Bankar & Hajare families eagerly await welcoming you!"
   },
   "footer": {
-    "names": "Richa & Tushar",
+    "names": "Rucha & Tushar",
     "date": "27 . 12 . 2026",
     "families": "Cordially Invited by: Samasta Bankar & Hajare Families and Relatives.",
     "shareWhatsAppBtn": "Share Invitation via WhatsApp",
@@ -171,8 +175,7 @@
     "backToTop": "Back to Top"
   },
   "share": {
-    "venueMessage": "📍 Rokade Farm Mangal Karyalaya (Richa & Tushar Wedding Venue)\nAddress: Bejwat, Nirgude, Tal. Junnar, Dist. Pune.\nGoogle Maps Link: https://maps.google.com/?q=Rokade+Farm+Nirgude+Junnar+Pune",
-    "weddingMessage": "💐 ॥ Wedding Ceremony Cordial Invitation ॥ 💐\n\nChi. Sou. Kankshita Richa & Chi. Tushar cordially invite you to their Wedding Ceremony on Sunday, 27th December 2026 at 10:30 AM at Rokade Farm, Bejwat.\n\nView our wedding invitation and details here:\n"
+    "venueMessage": "📍 Rukmini Mangal Karyala (Hiral Lawns) (Rucha & Tushar Wedding Venue)\nAddress: At/Po. Agar (Khore), Near HP Petrol Pump, Tal. Junnar, Dist. Pune.\nGoogle Maps Link: https://share.google/IAyx67KcyQf00X6VQ",
+    "weddingMessage": "💐 ॥ Wedding Ceremony Cordial Invitation ॥ 💐\n\nChi. Sou. Kankshita Rucha & Chi. Tushar cordially invite you to their Wedding Ceremony on Sunday, 27th December 2026 at 10:30 AM at Rukmini Mangal Karyala (Hiral Lawns), Agar.\n\nView our wedding invitation and details here:\n"
   }
 }
-

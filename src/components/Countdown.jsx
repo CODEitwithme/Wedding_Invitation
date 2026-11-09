@@ -5,6 +5,7 @@ export const Countdown = ({ t }) => {
     days: 0,
     hours: 0,
     minutes: 0,
+    seconds: 0,
   });
 
   useEffect(() => {
@@ -19,9 +20,10 @@ export const Countdown = ({ t }) => {
           days: Math.floor(difference / (1000 * 60 * 60 * 24)),
           hours: Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
           minutes: Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60)),
+          seconds: Math.floor((difference % (1000 * 60)) / 1000),
         });
       } else {
-        setTimeLeft({ days: 0, hours: 0, minutes: 0 });
+        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
       }
     };
 
@@ -49,26 +51,27 @@ export const Countdown = ({ t }) => {
           </div>
         </div>
 
-        {/* 3 Cards Grid: Days, Hours, Minutes (Sec removed) */}
-        <div className="grid grid-cols-3 gap-2.5 sm:gap-5 md:gap-6 max-w-xl mx-auto text-center font-calligraphy">
+        {/* 4 Cards Grid - Fully responsive on 360px */}
+        <div className="grid grid-cols-4 gap-2 sm:gap-4 md:gap-6 text-center font-calligraphy">
           
           {[
             { val: timeLeft.days, label: t.countdown.days },
             { val: timeLeft.hours, label: t.countdown.hours },
             { val: timeLeft.minutes, label: t.countdown.minutes },
+            { val: timeLeft.seconds, label: t.countdown.seconds },
           ].map((item, idx) => (
             <div
               key={idx}
-              className="bg-gradient-to-b from-[#3E0A14] to-[#25050A] p-3 sm:p-5 rounded-2xl sm:rounded-3xl shadow-[0_6px_25px_rgba(0,0,0,0.4)] border border-[#D4AF37]/40 relative overflow-hidden group hover:border-[#D4AF37] transition-all"
+              className="bg-gradient-to-b from-[#3E0A14] to-[#25050A] p-2.5 sm:p-5 rounded-2xl sm:rounded-3xl shadow-[0_6px_25px_rgba(0,0,0,0.4)] border border-[#D4AF37]/40 relative overflow-hidden group hover:border-[#D4AF37] transition-all"
             >
               {/* Top Gold Accent Line */}
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-8 sm:w-12 h-[2px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent group-hover:w-16 transition-all" />
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-6 sm:w-10 h-[2px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent group-hover:w-16 transition-all" />
               
-              <div className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-bold mb-0.5 sm:mb-1 text-[#F3E5AB] tracking-tight font-serif drop-shadow-[0_2px_8px_rgba(212,175,55,0.3)]">
+              <div className="text-xl xs:text-2xl sm:text-4xl md:text-5xl font-bold mb-0.5 sm:mb-1 text-[#F3E5AB] tracking-tight font-serif drop-shadow-[0_2px_8px_rgba(212,175,55,0.3)]">
                 {String(item.val).padStart(2, '0')}
               </div>
               
-              <div className="text-[10px] xs:text-[11px] sm:text-xs font-body-calligraphy text-[#EADFC9]/90 uppercase tracking-widest font-semibold">
+              <div className="text-[9px] xs:text-[10px] sm:text-xs font-body-calligraphy text-[#EADFC9]/90 uppercase tracking-widest font-semibold">
                 {item.label}
               </div>
             </div>
@@ -79,3 +82,4 @@ export const Countdown = ({ t }) => {
     </section>
   );
 };
+
