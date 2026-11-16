@@ -10,7 +10,9 @@ export const ModernLogo = ({
   className = '' 
 }) => {
   const sizeClasses = {
+    xs: 'w-7 h-7 sm:w-8 sm:h-8 border-[1.5px]',
     sm: 'w-9 h-9 sm:w-10 sm:h-10 border-[1.5px]',
+    hero: 'w-11 h-11 xs:w-13 xs:h-13 sm:w-16 sm:h-16 md:w-20 md:h-20 border-[1.5px] sm:border-2',
     md: 'w-16 h-16 sm:w-20 sm:h-20 border-2',
     lg: 'w-24 h-24 sm:w-28 sm:h-28 border-2 sm:border-3',
     xl: 'w-32 h-32 sm:w-36 sm:h-36 border-3 sm:border-4',

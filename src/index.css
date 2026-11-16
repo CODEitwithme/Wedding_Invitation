@@ -144,3 +144,15 @@
 .pb-safe {
   padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
 }
+
+/* Graceful responsive scaling for short screens and mobile landscape */
+@media (max-height: 560px) {
+  #hero {
+    padding-top: 3.25rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+  #hero h1 {
+    font-size: 1.35rem !important;
+    line-height: 1.1 !important;
+  }
+}
