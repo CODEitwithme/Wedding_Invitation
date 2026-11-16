@@ -13,7 +13,7 @@ export const Footer = ({ t, lang = 'mr' }) => {
     const baseMessage = t.share?.weddingMessage || 
       (lang === 'mr'
         ? `💐 ॥ शुभविवाह सोहळा सस्नेह निमंत्रण ॥ 💐\n\nचि. सौ. कां. ऋचा आणि चि. तुषार यांचा शुभविवाह सोहळा रविवार, दि. २७ डिसेंबर २०२६ रोजी सकाळी १०:३० वाजता रुक्मिणी मंगल कार्यालय (हिरल लॉन्स), आगर येथे संपन्न होत आहे.\n\nलग्नपत्रिका व अधिक माहितीसाठी आमची डिजिटल पत्रिका पहा:\n`
-        : `💐 || Wedding Ceremony Cordial Invitation || 💐\n\nRucha & Tushar cordially invite you to their Wedding Ceremony on Sunday, 27th December 2026 at 10:30 AM at Rukmini Mangal Karyala (Hiral Lawns), Agar.\n\nView our wedding invitation here:\n`);
+        : `💐 || Wedding Ceremony Cordial Invitation || 💐\n\nRicha & Tushar cordially invite you to their Wedding Ceremony on Sunday, 27th December 2026 at 10:30 AM at Rukmini Mangal Karyala (Hiral Lawns), Agar.\n\nView our wedding invitation here:\n`);
     const fullText = encodeURIComponent(`${baseMessage}${url}`);
     window.open(`https://wa.me/?text=${fullText}`, '_blank');
   };
@@ -23,7 +23,7 @@ export const Footer = ({ t, lang = 'mr' }) => {
   const flowerBtnText = t.footer?.flowerBtn || t.common?.flowerBtn || (lang === 'mr' ? 'अक्षता व आशीर्वाद 🌸' : 'Shower Petals 🌸');
   const backToTopText = t.footer?.backToTop || (lang === 'mr' ? 'सुरुवातीस जा (Back to Top)' : 'Back to Top');
   const madeWithText = t.common?.madeWith || 'Made with';
-  const forCoupleText = t.common?.forCouple || (lang === 'mr' ? 'ऋचा आणि तुषार यांच्यासाठी • २०२६' : 'for Rucha & Tushar • 2026');
+  const forCoupleText = t.common?.forCouple || (lang === 'mr' ? 'ऋचा आणि तुषार यांच्यासाठी • २०२६' : 'for Richa & Tushar • 2026');
 
   return (
     <footer className="relative bg-gradient-to-b from-[#1C0306] via-[#140204] to-[#0D0103] text-[#FAF6F0] pt-16 sm:pt-20 pb-28 md:pb-16 text-center overflow-hidden">

@@ -40,7 +40,7 @@ export const ModernLogo = ({
       >
         <img
           src="/couple-logo.png"
-          alt="ऋ • त (Rucha & Tushar)"
+          alt="ऋ • त (Richa & Tushar)"
           className="w-full h-full object-cover transform scale-[1.04] transition-transform duration-500 group-hover:scale-110"
           loading="eager"
         />

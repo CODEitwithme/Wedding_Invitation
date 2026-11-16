@@ -14,7 +14,7 @@ export const Events = ({ t, lang }) => {
       endTime = '153000Z';     // 09:00 PM IST
     }
 
-    const title = encodeURIComponent(`${event.title} - Rucha & Tushar Wedding`);
+    const title = encodeURIComponent(`${event.title} - Richa & Tushar Wedding`);
     const details = encodeURIComponent(event.desc);
     const location = encodeURIComponent(event.venue);
     const dates = `${dateStr}T${startTime}/${dateStr}T${endTime}`;
@@ -61,21 +61,27 @@ export const Events = ({ t, lang }) => {
               key={event.id || index}
               className="mx-auto max-w-[540px] overflow-hidden rounded-[30px] border-[3.5px] border-[#4A0E17] bg-[#F2E7DA] shadow-[0_12px_30px_rgba(58,7,15,0.18)] ring-2 ring-[#D4AF37] ring-inset"
             >
-              <div className="relative overflow-hidden">
+              <div className="relative h-[420px] overflow-hidden sm:h-[500px]">
                 <img
                   src={event.image}
                   alt={event.title}
-                  className="h-60 w-full object-cover object-center opacity-95 sm:h-72"
+                  className="absolute inset-0 h-full w-full object-cover object-center"
                   loading="lazy"
                 />
-                <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent via-[#F5EDE2]/40 to-[#F5EDE2]" />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      'linear-gradient(to bottom, transparent 48%, rgba(245, 237, 226, 0.08) 58%, rgba(245, 237, 226, 0.55) 78%, #F5EDE2 100%)',
+                  }}
+                />
                 <div className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/70 bg-[#2B070C]/80 px-3 py-1 text-[10px] font-semibold text-[#F3E5AB] backdrop-blur-sm sm:text-xs">
                   <Sparkles className="h-3 w-3 text-[#D4AF37]" />
                   <span>{prefixText} {index + 1}</span>
                 </div>
               </div>
 
-              <div className="relative -mt-8 rounded-t-[24px] bg-[#F5EDE2] px-4 pb-4 pt-5 text-center sm:px-6 sm:pb-5 sm:pt-6">
+              <div className="bg-[#F5EDE2] px-4 pb-4 pt-2 text-center sm:px-6 sm:pb-5 sm:pt-2">
                 <h3 className="font-calligraphy text-[24px] leading-tight text-[#2B070C] sm:text-[30px]">
                   {event.title}
                 </h3>
@@ -128,4 +134,3 @@ export const Events = ({ t, lang }) => {
     </section>
   );
 };
-

@@ -2,7 +2,7 @@
   "lang": "en",
   "logo": "/logo.jpg",
   "meta": {
-    "title": "Rucha & Tushar | Wedding Ceremony",
+    "title": "Richa & Tushar | Wedding Ceremony",
     "description": "Sunday, 27th December 2026 at 10:30 AM at Rukmini Mangal Karyala (Hiral Lawns), Agar, Tal. Junnar, Dist. Pune."
   },
   "common": {
@@ -18,7 +18,7 @@
     "shareWhatsApp": "Share on WhatsApp",
     "backToTop": "Back to Top",
     "madeWith": "Made with",
-    "forCouple": "for Rucha & Tushar • 2026"
+    "forCouple": "for Richa & Tushar • 2026"
   },
   "nav": {
     "home": "Home",
@@ -32,7 +32,7 @@
     "eventTitle": "Wedding Ceremony",
     "invocation": "॥ Shri Ganeshaya Namaha ॥",
     "brideSalutation": "Chi. Sou. Kankshita",
-    "bride": "Rucha",
+    "bride": "Richa",
     "groomSalutation": "Chi.",
     "groom": "Tushar",
     "dateDay": "27 December",
@@ -48,7 +48,7 @@
     "subtitle": "A joyous harmony of two loving souls and two respected families",
     "bride": {
       "salutation": "Chi. Sou. Kankshita",
-      "name": "Rucha",
+      "name": "Richa",
       "parents": "Daughter of Mrs. Sushma & Mr. Suresh Vishnu Bankar",
       "native": "Savtanagar (Ganpati Phata), Dingore, Tal. Junnar, Dist. Pune"
     },
@@ -72,12 +72,8 @@
     "heading": "A Sacred Union of Two Hearts",
     "ribbon": "॥ Eternal Bonds of Love ॥",
     "quote": "Not merely the union of two souls,\nbut a sacred harmony of two loving hearts,\ntwo esteemed families,\nand an eternal bond cherished for lifetimes...",
-    "description": "With the loving blessings of our elders and the gracious presence of family & friends,\njoined by the Bankar and Hajare families,\nRucha & Tushar joyfully embark on this golden milestone together.",
+    "description": "With the loving blessings of our elders and the gracious presence of family & friends,\njoined by the Bankar and Hajare families,\nRicha & Tushar joyfully embark on this golden milestone together.",
     "image": "/Photo/Traditional/traditional-18.jpg",
-    "royalFrameImage": "/royal-frame.png",
-    "coupleTab": "Couple Portrait",
-    "royalFrameTab": "Royal Arch",
-    "viewFrameBtn": "Royal Invitation Arch",
     "patrikaHeading": "॥ Royal Wedding Invitation ॥",
     "inviteeConnector": "cordially invite your gracious presence to the",
     "locationBadge": "Rukmini Mangal Karyala (Hiral Lawns), Agar",
@@ -161,13 +157,13 @@
     "nameLabel": "Your Full Name",
     "phoneLabel": "Contact Number",
     "guestLabel": "Number of Guests Attending",
-    "wishLabel": "Leave a Blessing for Rucha & Tushar",
+    "wishLabel": "Leave a Blessing for Richa & Tushar",
     "submitBtn": "Confirm Attendance & Send Blessing",
     "whatsappBtn": "Send Blessings via WhatsApp",
     "successMsg": "Thank you! Your RSVP has been recorded. The Bankar & Hajare families eagerly await welcoming you!"
   },
   "footer": {
-    "names": "Rucha & Tushar",
+    "names": "Richa & Tushar",
     "date": "27 . 12 . 2026",
     "families": "Cordially Invited by: Samasta Bankar & Hajare Families and Relatives.",
     "shareWhatsAppBtn": "Share Invitation via WhatsApp",
@@ -175,7 +171,7 @@
     "backToTop": "Back to Top"
   },
   "share": {
-    "venueMessage": "📍 Rukmini Mangal Karyala (Hiral Lawns) (Rucha & Tushar Wedding Venue)\nAddress: At/Po. Agar (Khore), Near HP Petrol Pump, Tal. Junnar, Dist. Pune.\nGoogle Maps Link: https://share.google/IAyx67KcyQf00X6VQ",
-    "weddingMessage": "💐 ॥ Wedding Ceremony Cordial Invitation ॥ 💐\n\nChi. Sou. Kankshita Rucha & Chi. Tushar cordially invite you to their Wedding Ceremony on Sunday, 27th December 2026 at 10:30 AM at Rukmini Mangal Karyala (Hiral Lawns), Agar.\n\nView our wedding invitation and details here:\n"
+    "venueMessage": "📍 Rukmini Mangal Karyala (Hiral Lawns) (Richa & Tushar Wedding Venue)\nAddress: At/Po. Agar (Khore), Near HP Petrol Pump, Tal. Junnar, Dist. Pune.\nGoogle Maps Link: https://share.google/IAyx67KcyQf00X6VQ",
+    "weddingMessage": "💐 ॥ Wedding Ceremony Cordial Invitation ॥ 💐\n\nChi. Sou. Kankshita Richa & Chi. Tushar cordially invite you to their Wedding Ceremony on Sunday, 27th December 2026 at 10:30 AM at Rukmini Mangal Karyala (Hiral Lawns), Agar.\n\nView our wedding invitation and details here:\n"
   }
 }

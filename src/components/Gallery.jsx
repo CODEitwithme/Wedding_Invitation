@@ -13,17 +13,8 @@ import {
 } from 'lucide-react';
 import { triggerAkshataShower } from '../utils/confetti';
 
-// 29 Curated Blended Photos (Royal Frame, Traditional & Modern)
+// 28 Curated Blended Photos (Traditional & Modern)
 const blendedPhotos = [
-  {
-    id: 'p-royal-frame',
-    src: '/royal-frame.png',
-    aspect: 'portrait',
-    titleMr: 'राजेशाही लग्नपत्रिका व स्वागत कमान',
-    titleEn: 'Royal Wedding Arch & Lagna Patrika',
-    tagMr: 'राजेशाही कमान',
-    tagEn: 'Royal Heritage',
-  },
   {
     id: 'p1',
     src: '/Photo/Traditional/traditional-1.jpg',

@@ -1,9 +1,8 @@
-import React, { useState } from 'react';
-import { Heart, Sparkles } from 'lucide-react';
+import React from 'react';
+import { Heart } from 'lucide-react';
 import { RoyalLagnaPatrika } from './RoyalLagnaPatrika';
 
 export const Story = ({ t }) => {
-  const [activeMedia, setActiveMedia] = useState('couple'); // 'couple' | 'arch'
   const andText = t.common?.and || '&';
 
   return (
@@ -15,85 +14,31 @@ export const Story = ({ t }) => {
 
       <div className="max-w-5xl mx-auto px-3.5 sm:px-6 relative z-10">
         
-        {/* Top Story Section: Couple Photo / Royal Arch & Poetry */}
+        {/* Top Story Section: Couple Photo & Poetry */}
         <div id="story-media" className="flex flex-col md:flex-row items-center gap-8 md:gap-14 mb-14 sm:mb-20">
           
-          {/* Media Container with Interactive Toggle */}
+          {/* Couple Photo with Royal Gold Frame */}
           <div className="w-full md:w-1/2">
-            
-            {/* Interactive Switcher Tabs: Couple Portrait vs Royal Arch */}
-            <div className="flex items-center justify-center gap-2 mb-3">
-              <button
-                type="button"
-                onClick={() => setActiveMedia('couple')}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 ${
-                  activeMedia === 'couple'
-                    ? 'bg-[#4A0E17] text-[#F3E5AB] border border-[#D4AF37] shadow-sm'
-                    : 'bg-[#FFFDF9] text-[#4A3C37] border border-[#D4AF37]/40 hover:border-[#D4AF37]'
-                }`}
-              >
-                <Heart className="w-3 h-3 text-[#D4AF37]" />
-                <span>{t.story.coupleTab || 'शुभ सोयरीक'}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setActiveMedia('arch')}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 ${
-                  activeMedia === 'arch'
-                    ? 'bg-[#4A0E17] text-[#F3E5AB] border border-[#D4AF37] shadow-sm'
-                    : 'bg-[#FFFDF9] text-[#4A3C37] border border-[#D4AF37]/40 hover:border-[#D4AF37]'
-                }`}
-              >
-                <Sparkles className="w-3 h-3 text-[#D4AF37]" />
-                <span>{t.story.royalFrameTab || 'राजेशाही कमान'}</span>
-              </button>
-            </div>
-
             <div className="relative max-w-sm mx-auto md:max-w-none">
               {/* Outer decorative gold offset frame */}
               <div className="absolute -top-2.5 -left-2.5 w-full h-full border border-[#D4AF37]/50 rounded-3xl bg-[#4A0E17]/5 pointer-events-none" />
               
               <div className="relative rounded-3xl overflow-hidden shadow-[0_12px_40px_rgba(74,14,23,0.18)] border-2 border-[#D4AF37]/60 bg-[#2B070C]">
-                {activeMedia === 'couple' ? (
-                  <img
-                    src={t.story.image || "/Photo/Traditional/traditional-18.jpg"}
-                    alt={`${t.hero.bride} ${andText} ${t.hero.groom}`}
-                    className="w-full h-80 sm:h-96 md:h-[450px] object-cover object-[50%_18%] filter contrast-[103%] hover:scale-[1.02] transition-transform duration-700"
-                    loading="lazy"
-                  />
-                ) : (
-                  <div className="w-full h-80 sm:h-96 md:h-[450px] bg-[#1C0306] flex items-center justify-center p-2.5">
-                    <img
-                      src="/royal-frame.png"
-                      alt={t.story.royalFrameTab || "राजेशाही लग्नपत्रिका कमान"}
-                      className="w-full h-full object-contain filter contrast-[104%] hover:scale-[1.02] transition-transform duration-500"
-                      loading="lazy"
-                    />
-                  </div>
-                )}
+                <img
+                  src={t.story.image || "/Photo/Traditional/traditional-18.jpg"}
+                  alt={`${t.hero.bride} ${andText} ${t.hero.groom}`}
+                  className="w-full h-80 sm:h-96 md:h-[450px] object-cover object-[50%_18%] filter contrast-[103%] hover:scale-[1.02] transition-transform duration-700"
+                  loading="lazy"
+                />
                 
                 {/* Royal Bottom Name Banner */}
                 <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#2B070C] via-[#2B070C]/70 to-transparent p-4 sm:p-5 text-center">
-                  {activeMedia === 'couple' ? (
-                    <>
-                      <span className="font-serif text-lg sm:text-xl font-bold tracking-wide text-[#F3E5AB] drop-shadow">
-                        {t.hero.bride} {andText} {t.hero.groom}
-                      </span>
-                      <p className="text-[10px] text-[#EADFC9] tracking-widest uppercase mt-0.5">
-                        {t.story.ribbon}
-                      </p>
-                    </>
-                  ) : (
-                    <>
-                      <span className="font-serif text-lg sm:text-xl font-bold tracking-wide text-[#F3E5AB] drop-shadow">
-                        {t.story.royalFrameTab || 'राजेशाही लग्नपत्रिका कमान'}
-                      </span>
-                      <p className="text-[10px] text-[#EADFC9] tracking-widest uppercase mt-0.5">
-                        {t.story.patrikaHeading}
-                      </p>
-                    </>
-                  )}
+                  <span className="font-serif text-lg sm:text-xl font-bold tracking-wide text-[#F3E5AB] drop-shadow">
+                    {t.hero.bride} {andText} {t.hero.groom}
+                  </span>
+                  <p className="text-[10px] text-[#EADFC9] tracking-widest uppercase mt-0.5">
+                    {t.story.ribbon}
+                  </p>
                 </div>
               </div>
             </div>
