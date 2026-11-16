@@ -1,0 +1,382 @@
+/* ==========================================================================
+   TRADITIONAL MAHARASHTRIAN WEDDING INVITATION (लग्नपत्रिका) STYLES
+   - Deep Maroon (#4A0E17, #2B070C) & Antique Gold (#D4AF37, #C5A059)
+   - Real Printed Kankotri Paper Texture & Subtle Shadows
+   - Fluid Responsive Typography using CSS clamp()
+   ========================================================================== */
+
+.traditional-invitation-wrapper {
+  width: 100%;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+}
+
+/* Master Royal Invitation Card Container */
+.royal-invitation-card {
+  position: relative;
+  width: 100%;
+  background-color: #EBDCCD;
+  border-radius: 32px 32px 24px 24px;
+  border: 3px solid #4A0E17;
+  outline: 1.5px solid #D4AF37;
+  outline-offset: -5px;
+  box-shadow: 
+    0 10px 30px rgba(43, 7, 12, 0.18),
+    0 25px 60px rgba(74, 14, 23, 0.28),
+    inset 0 0 40px rgba(114, 27, 39, 0.05);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+@media (max-width: 480px) {
+  .royal-invitation-card {
+    border-radius: 24px 24px 18px 18px;
+    border-width: 2.5px;
+    outline-offset: -4px;
+  }
+}
+
+/* 1. Header Arch Banner */
+.invitation-header-arch {
+  position: relative;
+  width: 100%;
+  line-height: 0;
+  user-select: none;
+  pointer-events: none;
+}
+
+.invitation-header-arch img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 2. Side Pillars (Continuous Vertical Gold Columns) */
+.invitation-body-container {
+  position: relative;
+  width: 100%;
+  background-color: #EBDCCD;
+  padding-left: clamp(22px, 6vw, 42px);
+  padding-right: clamp(22px, 6vw, 42px);
+  padding-top: 2px;
+  padding-bottom: 8px;
+  text-align: center;
+  color: #2B070C;
+  flex: 1 1 auto;
+}
+
+.invitation-pillar-left {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: clamp(16px, 4.5vw, 24px);
+  background-image: url('/assets/invitation-pillar-left.png');
+  background-repeat: repeat-y;
+  background-size: 100% auto;
+  background-position: left top;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.invitation-pillar-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: clamp(16px, 4.5vw, 24px);
+  background-image: url('/assets/invitation-pillar-right.png');
+  background-repeat: repeat-y;
+  background-size: 100% auto;
+  background-position: right top;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 3. Ganesh & Religious Heading Section */
+.ganesh-heading-section {
+  position: relative;
+  z-index: 2;
+  margin-top: -8px;
+  margin-bottom: 14px;
+}
+
+.shree-ganesh-title {
+  font-family: 'Rozha One', 'Noto Serif Devanagari', 'Tillana', serif;
+  font-size: clamp(0.95rem, 3.2vw, 1.25rem);
+  font-weight: 700;
+  color: #631722;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.7);
+}
+
+.akshata-nimantran-subtitle {
+  font-family: 'Rozha One', 'Yatra One', 'Noto Serif Devanagari', serif;
+  font-size: clamp(0.72rem, 2.2vw, 0.88rem);
+  font-weight: 600;
+  color: #8C6D37;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.ganesh-emblem-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+
+.ganesh-coin {
+  width: clamp(48px, 12vw, 62px);
+  height: clamp(48px, 12vw, 62px);
+  border-radius: 50%;
+  border: 2px solid #D4AF37;
+  box-shadow: 0 3px 12px rgba(74, 14, 23, 0.15);
+  background: radial-gradient(circle at 35% 35%, #FFFDF9 0%, #F5ECE0 100%);
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ganesh-coin img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 4. Couple Information Cream Box */
+.couple-details-box {
+  position: relative;
+  z-index: 2;
+  background-color: rgba(255, 253, 249, 0.94);
+  border: 1.5px solid #D4AF37;
+  border-radius: 18px;
+  padding: clamp(12px, 3.5vw, 20px) clamp(10px, 3vw, 18px);
+  box-shadow: 
+    0 4px 18px rgba(74, 14, 23, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  margin-bottom: 14px;
+}
+
+.couple-inner-border {
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 14px;
+  pointer-events: none;
+}
+
+.person-salutation {
+  font-family: 'Yatra One', 'Noto Serif Devanagari', sans-serif;
+  font-size: clamp(0.72rem, 2.2vw, 0.84rem);
+  font-weight: 700;
+  color: #721B27;
+  letter-spacing: 0.08em;
+  display: block;
+}
+
+.person-name {
+  font-family: 'Rozha One', 'Noto Serif Devanagari', serif;
+  font-size: clamp(1.65rem, 5.5vw, 2.35rem);
+  font-weight: 700;
+  color: #2B070C;
+  line-height: 1.15;
+  margin-top: 2px;
+  margin-bottom: 4px;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.6);
+}
+
+.person-parents {
+  font-family: 'Yatra One', 'Noto Serif Devanagari', sans-serif;
+  font-size: clamp(0.75rem, 2.4vw, 0.88rem);
+  font-weight: 600;
+  color: #362C28;
+  line-height: 1.35;
+}
+
+.person-address {
+  font-family: 'Yatra One', 'Noto Serif Devanagari', sans-serif;
+  font-size: clamp(0.68rem, 2vw, 0.78rem);
+  color: #7A6F66;
+  margin-top: 2px;
+  line-height: 1.3;
+}
+
+/* Auspicious Shubhmangal Savdhan Divider */
+.shubhmangal-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #D4AF37, transparent);
+  max-width: 60px;
+}
+
+.shubhmangal-pill {
+  padding: 3px 12px;
+  border-radius: 9999px;
+  background-color: #4A0E17;
+  color: #F3E5AB;
+  border: 1px solid #D4AF37;
+  font-family: 'Rozha One', 'Noto Serif Devanagari', serif;
+  font-size: clamp(0.68rem, 2vw, 0.8rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 6px rgba(74, 14, 23, 0.2);
+}
+
+/* 5. Wedding Ceremony Details Section */
+.wedding-details-section {
+  position: relative;
+  z-index: 2;
+  margin-top: 4px;
+}
+
+.invitee-connector {
+  font-family: 'Yatra One', 'Noto Serif Devanagari', sans-serif;
+  font-size: clamp(0.7rem, 2.1vw, 0.82rem);
+  font-weight: 600;
+  color: #721B27;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  display: block;
+}
+
+.ceremony-main-title {
+  font-family: 'Rozha One', 'Noto Serif Devanagari', serif;
+  font-size: clamp(1.2rem, 3.8vw, 1.65rem);
+  font-weight: 700;
+  color: #2B070C;
+  letter-spacing: 0.05em;
+  margin-top: 3px;
+  margin-bottom: 8px;
+}
+
+.muhurt-ribbon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #4A0E17 0%, #36070E 100%);
+  color: #F3E5AB;
+  border: 1px solid #D4AF37;
+  font-family: 'Yatra One', 'Noto Serif Devanagari', sans-serif;
+  font-size: clamp(0.72rem, 2.2vw, 0.84rem);
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(74, 14, 23, 0.25);
+  margin-bottom: 8px;
+}
+
+.venue-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  background-color: #FFFDF9;
+  border: 1px solid #D4AF37;
+  color: #3E0A14;
+  font-family: 'Yatra One', 'Noto Serif Devanagari', sans-serif;
+  font-size: clamp(0.7rem, 2.1vw, 0.82rem);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(74, 14, 23, 0.08);
+  transition: all 0.2s ease;
+  margin-top: 4px;
+}
+
+.venue-card-link:hover {
+  background-color: #4A0E17;
+  color: #F3E5AB;
+  transform: translateY(-1px);
+}
+
+.venue-address-text {
+  font-family: 'Yatra One', 'Noto Serif Devanagari', sans-serif;
+  font-size: clamp(0.65rem, 1.9vw, 0.74rem);
+  color: #7A6F66;
+  margin-top: 4px;
+  line-height: 1.35;
+}
+
+/* 6. Family & Contact Details Section */
+.family-details-section {
+  position: relative;
+  z-index: 2;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(212, 175, 55, 0.5);
+}
+
+.family-invitation-text {
+  font-family: 'Yatra One', 'Noto Serif Devanagari', sans-serif;
+  font-size: clamp(0.7rem, 2.1vw, 0.82rem);
+  font-weight: 600;
+  color: #721B27;
+  letter-spacing: 0.02em;
+  margin-bottom: 10px;
+}
+
+.family-contacts-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.contact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background-color: rgba(255, 253, 249, 0.8);
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  color: #2B070C;
+  font-family: 'Yatra One', 'Noto Serif Devanagari', sans-serif;
+  font-size: clamp(0.66rem, 1.9vw, 0.76rem);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.contact-pill:hover {
+  background-color: #4A0E17;
+  color: #F3E5AB;
+}
+
+/* 7. Bottom Palace & Elephants Artwork */
+.invitation-palace-bottom {
+  position: relative;
+  width: 100%;
+  line-height: 0;
+  user-select: none;
+  pointer-events: none;
+}
+
+.invitation-palace-bottom img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
