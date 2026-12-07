@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { ChevronDown, Calendar, Clock, Sparkles } from 'lucide-react';
 import { ModernLogo } from './ModernLogo';
 
-export const Hero = ({ t, lang }) => {
+export const Hero = memo(({ t, lang }) => {
   const andText = t.common?.and || (lang === 'mr' ? 'आणि' : '&');
   const invocationText = t.hero?.invocation || t.common?.shreeGanesh || '॥ श्री गणेशाय नमः ॥';
   const scrollText = t.hero?.scrollDown || (lang === 'mr' ? 'खाली पहा' : 'Scroll Down');
@@ -10,7 +10,7 @@ export const Hero = ({ t, lang }) => {
   return (
     <section 
       id="hero" 
-      className="relative min-h-[100dvh] h-[100dvh] flex flex-col justify-between items-center overflow-hidden pt-14 xs:pt-16 sm:pt-20 pb-3 xs:pb-4 sm:pb-6"
+      className="relative min-h-[100dvh] flex flex-col justify-between items-center overflow-hidden pt-16 xs:pt-18 sm:pt-20 pb-20 md:pb-6"
     >
       
       {/* Background Image with Royal Maroon Luxury Vignette */}
@@ -25,9 +25,10 @@ export const Hero = ({ t, lang }) => {
           <img
             src={t.hero.bgImageMobile || "/Photo/Traditional/traditional-2.jpg"}
             alt={`${t.hero.bride} ${andText} ${t.hero.groom}`}
-            className="w-full h-full object-cover object-top sm:object-[50%_0%] filter contrast-[103%]"
+            className="w-full h-full object-cover object-top sm:object-[50%_0%]"
             loading="eager"
             fetchPriority="high"
+            decoding="sync"
           />
         </picture>
 
@@ -38,7 +39,7 @@ export const Hero = ({ t, lang }) => {
       </div>
 
       {/* Decorative Royal Palace Jharokha Arch Framing */}
-      <div className="absolute inset-2.5 top-14 sm:top-18 sm:inset-6 border border-[#D4AF37]/30 rounded-[28px] sm:rounded-[44px] pointer-events-none z-10 flex flex-col justify-between p-3 sm:p-5">
+      <div className="absolute inset-2.5 top-16 sm:top-20 sm:inset-6 border border-[#D4AF37]/30 rounded-[28px] sm:rounded-[44px] pointer-events-none z-10 flex flex-col justify-between p-3 sm:p-5">
         <div className="flex justify-between items-center text-[#D4AF37]/60 text-xs px-1">
           <span className="text-[10px] sm:text-xs">❖</span>
           <span className="text-[10px] sm:text-xs">❖</span>
@@ -110,14 +111,14 @@ export const Hero = ({ t, lang }) => {
       <div className="relative z-20 text-center text-[#FAF6F0] px-4 max-w-xl mx-auto w-full flex flex-col items-center shrink-0">
         
         {/* Date & Time Glassmorphic Badge */}
-        <div className="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-4 px-3.5 sm:px-6 py-1.5 sm:py-2 rounded-full bg-[#200509]/85 backdrop-blur-md border border-[#D4AF37]/50 text-[11px] sm:text-sm font-medium text-[#F3E5AB] shadow-[0_4px_25px_rgba(0,0,0,0.5)] mb-2 sm:mb-3 font-body-calligraphy">
+        <div className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 sm:gap-4 px-3.5 sm:px-6 py-1.5 sm:py-2 rounded-2xl sm:rounded-full bg-[#200509]/85 backdrop-blur-md border border-[#D4AF37]/50 text-[11px] sm:text-sm font-medium text-[#F3E5AB] shadow-[0_4px_25px_rgba(0,0,0,0.5)] mb-2 sm:mb-3 font-body-calligraphy max-w-full">
           <div className="flex items-center gap-1.5">
-            <Calendar className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-[#D4AF37]" />
+            <Calendar className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-[#D4AF37] shrink-0" />
             <span>{t.hero.dateDay} {t.hero.dateYear}</span>
           </div>
-          <span className="w-1 h-1 bg-[#D4AF37] rounded-full hidden xs:inline-block"></span>
+          <span className="w-1 h-1 bg-[#D4AF37] rounded-full hidden sm:inline-block"></span>
           <div className="flex items-center gap-1.5">
-            <Clock className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-[#D4AF37]" />
+            <Clock className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-[#D4AF37] shrink-0" />
             <span>{t.hero.time}</span>
           </div>
         </div>
@@ -142,6 +143,6 @@ export const Hero = ({ t, lang }) => {
 
     </section>
   );
-};
+});
 
 export default Hero;

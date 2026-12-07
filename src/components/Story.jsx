@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { Heart } from 'lucide-react';
 import { RoyalLagnaPatrika } from './RoyalLagnaPatrika';
 
-export const Story = ({ t }) => {
+export const Story = memo(({ t }) => {
   const andText = t.common?.and || '&';
 
   return (
@@ -29,6 +29,7 @@ export const Story = ({ t }) => {
                   alt={`${t.hero.bride} ${andText} ${t.hero.groom}`}
                   className="w-full h-80 sm:h-96 md:h-[450px] object-cover object-[50%_18%] filter contrast-[103%] hover:scale-[1.02] transition-transform duration-700"
                   loading="lazy"
+                  decoding="async"
                 />
                 
                 {/* Royal Bottom Name Banner */}
@@ -86,6 +87,6 @@ export const Story = ({ t }) => {
       </div>
     </section>
   );
-};
+});
 
 export default Story;

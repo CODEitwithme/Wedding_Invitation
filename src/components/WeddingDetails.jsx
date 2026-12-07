@@ -31,7 +31,7 @@ export const WeddingDetails = ({ t, lang = 'mr' }) => {
         <span>{hero.dateFull || 'रविवार, दि. २७/१२/२०२६'}</span>
         <span className="text-[#D4AF37]">•</span>
         <Clock className="w-3.5 h-3.5 text-[#D4AF37]" />
-        <span>{hero.time || 'सकाळी १०:३० वा. (शुभमुहूर्त)'}</span>
+        <span>{hero.time || 'दुपारी ३ वा. ३३ मि. (शुभमुहूर्त)'}</span>
       </div>
 
       {/* 4. Wedding Venue Link & Address */}
@@ -44,12 +44,12 @@ export const WeddingDetails = ({ t, lang = 'mr' }) => {
           title="Google Maps दिशानिर्देश"
         >
           <MapPin className="w-3.5 h-3.5 text-[#721B27]" />
-          <span>{venue.name || 'रुक्मिणी मंगल कार्यालय (हिरल लॉन्स)'}, आगर</span>
+          <span>{t.story?.locationBadge || venue.name || 'रुक्मिणी पॅलेस मंगल कार्यालय, आगर खोरे'}</span>
           <Navigation className="w-3 h-3 text-[#D4AF37]" />
         </a>
 
         <p className="venue-address-text">
-          {venue.address || 'मु. पो. आगर (खोर), ता. जुन्नर, जि. पुणे'}
+          {venue.address || 'मु. पो. आगर खोरे, ता. जुन्नर, जि. पुणे - ४१०५०२.'}
         </p>
       </div>
     </div>

@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, memo } from 'react';
 
-export const Countdown = ({ t }) => {
+export const Countdown = memo(({ t }) => {
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
     hours: 0,
@@ -12,19 +12,26 @@ export const Countdown = ({ t }) => {
     const targetDate = new Date(t.countdown.targetIso).getTime();
 
     const update = () => {
-      const now = new Date().getTime();
+      const now = Date.now();
       const difference = targetDate - now;
 
-      if (difference > 0) {
-        setTimeLeft({
-          days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-          hours: Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
-          minutes: Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60)),
-          seconds: Math.floor((difference % (1000 * 60)) / 1000),
-        });
-      } else {
-        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
-      }
+      const next = difference > 0
+        ? {
+            days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+            hours: Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+            minutes: Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60)),
+            seconds: Math.floor((difference % (1000 * 60)) / 1000),
+          }
+        : { days: 0, hours: 0, minutes: 0, seconds: 0 };
+
+      setTimeLeft((prev) =>
+        prev.days === next.days &&
+        prev.hours === next.hours &&
+        prev.minutes === next.minutes &&
+        prev.seconds === next.seconds
+          ? prev
+          : next
+      );
     };
 
     update();
@@ -62,19 +69,18 @@ export const Countdown = ({ t }) => {
           ].map((item, idx) => (
             <div
               key={idx}
-              className="bg-gradient-to-b from-[#3E0A14] to-[#25050A] p-2.5 sm:p-5 rounded-2xl sm:rounded-3xl shadow-[0_6px_25px_rgba(0,0,0,0.4)] border border-[#D4AF37]/40 relative overflow-hidden group hover:border-[#D4AF37] card-royal-lift transition-all"
+              className="bg-gradient-to-b from-[#3E0A14] to-[#25050A] p-2 xs:p-2.5 sm:p-5 rounded-2xl sm:rounded-3xl shadow-[0_6px_25px_rgba(0,0,0,0.4)] border border-[#D4AF37]/40 relative overflow-hidden group hover:border-[#D4AF37] card-royal-lift transition-all"
             >
               {/* Top Gold Accent Line */}
               <div className="absolute top-0 left-1/2 -translate-x-1/2 w-6 sm:w-10 h-[2px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent group-hover:w-16 transition-all" />
               
               <div 
-                key={item.val}
-                className="animate-digit-tick text-xl xs:text-2xl sm:text-4xl md:text-5xl font-bold mb-0.5 sm:mb-1 text-[#F3E5AB] tracking-tight font-serif drop-shadow-[0_2px_8px_rgba(212,175,55,0.3)]"
+                className="text-lg xs:text-2xl sm:text-4xl md:text-5xl font-bold mb-0.5 sm:mb-1 text-[#F3E5AB] tracking-tight font-serif tabular-nums drop-shadow-[0_2px_8px_rgba(212,175,55,0.3)] transition-colors duration-200"
               >
                 {String(item.val).padStart(2, '0')}
               </div>
               
-              <div className="text-[9px] xs:text-[10px] sm:text-xs font-body-calligraphy text-[#EADFC9]/90 uppercase tracking-widest font-semibold">
+              <div className="text-[9.5px] xs:text-[10px] sm:text-xs font-body-calligraphy text-[#EADFC9]/90 uppercase tracking-normal xs:tracking-wider sm:tracking-widest font-semibold truncate">
                 {item.label}
               </div>
             </div>
@@ -84,5 +90,5 @@ export const Countdown = ({ t }) => {
       </div>
     </section>
   );
-};
+});
 

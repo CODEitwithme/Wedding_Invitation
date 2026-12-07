@@ -1,14 +1,14 @@
-import React, { useState } from 'react';
+import React, { useState, memo } from 'react';
 import { Map, Navigation, Car, HeartHandshake, Share2, Copy, Check, Phone, MessageCircle } from 'lucide-react';
 import { triggerMiniPetalShower } from '../utils/confetti';
 
-export const Venue = ({ t, lang }) => {
+export const Venue = memo(({ t, lang }) => {
   const [copied, setCopied] = useState(false);
 
   const handleShareLocation = (e) => {
     triggerMiniPetalShower(e);
     const text = encodeURIComponent(
-      t.share?.venueMessage || 
+      t.share?.venueMessage ||
       `📍 ${t.venue.name} (${t.hero.bride} & ${t.hero.groom})\n${t.venue.address}\nGoogle Maps: ${t.venue.mapShareUrl}`
     );
     window.open(`https://wa.me/?text=${text}`, '_blank');
@@ -17,10 +17,30 @@ export const Venue = ({ t, lang }) => {
   const handleCopyAddress = (e) => {
     triggerMiniPetalShower(e);
     const fullText = `${t.venue.name}, ${t.venue.address} (${t.venue.landmark})`;
-    navigator.clipboard.writeText(fullText).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
-    });
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(fullText)
+        .then(() => {
+          setCopied(true);
+          setTimeout(() => setCopied(false), 2500);
+        })
+        .catch(() => {
+          // Graceful fallback if clipboard permission is denied
+          const textarea = document.createElement('textarea');
+          textarea.value = fullText;
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          try {
+            if (document.execCommand('copy')) {
+              setCopied(true);
+              setTimeout(() => setCopied(false), 2500);
+            }
+          } finally {
+            document.body.removeChild(textarea);
+          }
+        });
+    }
   };
 
   const badgeText = t.venue?.badge || (lang === 'mr' ? '॥ कार्यस्थळ ॥' : '॥ Venue & Location ॥');
@@ -91,14 +111,14 @@ export const Venue = ({ t, lang }) => {
                   📍 {t.venue.landmark}
                 </p>
 
-                <div className="mt-4 flex flex-wrap items-center justify-center gap-3 border-t border-[#D4AF37]/30 pt-3 text-[10px] text-[#7A6F66] sm:text-xs">
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 border-t border-[#D4AF37]/30 pt-3 text-[10px] text-[#7A6F66] sm:text-xs">
                   <span className="flex items-center gap-1.5">
-                    <Car className="h-3.5 w-3.5 text-[#D4AF37]" />
+                    <Car className="h-3.5 w-3.5 text-[#D4AF37] shrink-0" />
                     {t.venue.parkingAmenity}
                   </span>
-                  <span className="text-[#D4AF37]">•</span>
+                  <span className="text-[#D4AF37] hidden sm:inline">•</span>
                   <span className="flex items-center gap-1.5">
-                    <HeartHandshake className="h-3.5 w-3.5 text-[#D4AF37]" />
+                    <HeartHandshake className="h-3.5 w-3.5 text-[#D4AF37] shrink-0" />
                     {t.venue.familyAmenity}
                   </span>
                 </div>
@@ -109,27 +129,27 @@ export const Venue = ({ t, lang }) => {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => triggerMiniPetalShower(e)}
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[#D4AF37] bg-[#4A0E17] px-5 py-3 text-[10px] font-bold text-[#F3E5AB] shadow-md transition hover:bg-[#5C131E] active:scale-95 sm:px-7 sm:text-sm"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[#D4AF37] bg-[#4A0E17] px-5 py-2.5 sm:py-3 text-[11px] font-bold text-[#F3E5AB] shadow-md transition hover:bg-[#5C131E] active:scale-95 sm:px-7 sm:text-sm"
                   >
-                    <Navigation className="h-4 w-4 text-[#D4AF37]" />
+                    <Navigation className="h-4 w-4 text-[#D4AF37] shrink-0" />
                     <span>{t.venue.buttonText}</span>
                   </a>
 
                   <button
                     onClick={(e) => handleCopyAddress(e)}
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[#D4AF37]/70 bg-[#FAF6F0] px-4 py-3 text-[10px] font-bold text-[#2B070C] shadow-sm transition hover:bg-[#F3E5AB]/40 active:scale-95 sm:px-6 sm:text-sm"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[#D4AF37]/70 bg-[#FAF6F0] px-4 py-2.5 sm:py-3 text-[11px] font-bold text-[#2B070C] shadow-sm transition hover:bg-[#F3E5AB]/40 active:scale-95 sm:px-6 sm:text-sm"
                     title={copyBtnText}
                   >
-                    {copied ? <Check className="h-4 w-4 text-green-600" /> : <Copy className="h-4 w-4 text-[#D4AF37]" />}
+                    {copied ? <Check className="h-4 w-4 text-green-600 shrink-0" /> : <Copy className="h-4 w-4 text-[#D4AF37] shrink-0" />}
                     <span>{copied ? copiedToast : copyBtnText}</span>
                   </button>
 
                   <button
                     onClick={(e) => handleShareLocation(e)}
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[#D4AF37]/70 bg-[#FAF6F0] px-4 py-3 text-[10px] font-bold text-[#2B070C] shadow-sm transition hover:bg-[#F3E5AB]/40 active:scale-95 sm:px-6 sm:text-sm"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[#D4AF37]/70 bg-[#FAF6F0] px-4 py-2.5 sm:py-3 text-[11px] font-bold text-[#2B070C] shadow-sm transition hover:bg-[#F3E5AB]/40 active:scale-95 sm:px-6 sm:text-sm"
                     title={shareBtnText}
                   >
-                    <Share2 className="h-4 w-4 text-[#D4AF37]" />
+                    <Share2 className="h-4 w-4 text-[#D4AF37] shrink-0" />
                     <span>{shareBtnText}</span>
                   </button>
                 </div>
@@ -168,15 +188,23 @@ export const Venue = ({ t, lang }) => {
                     </div>
                   </div>
 
-                  <div className="flex justify-center">
+                  <div className="flex flex-wrap items-center justify-center gap-2">
+                    <a
+                      href={`tel:${contact.phone}`}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37] bg-[#4A0E17] px-4 py-2 text-[10px] font-bold text-[#F3E5AB] shadow-sm transition hover:bg-[#5C131E] sm:text-xs"
+                    >
+                      <Phone className="h-3.5 w-3.5 text-[#D4AF37] shrink-0" />
+                      <span>{callBtnText}</span>
+                    </a>
+
                     <a
                       href={`https://wa.me/${contact.phone.replace(/[^0-9]/g, '')}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37] bg-[#4A0E17] px-4 py-2 text-[10px] font-bold text-[#F3E5AB] shadow-sm transition hover:bg-[#5C131E] sm:text-xs"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#25D366]/60 bg-[#25D366]/10 px-4 py-2 text-[10px] font-bold text-[#146c35] shadow-sm transition hover:bg-[#25D366] hover:text-white sm:text-xs"
                     >
-                      <MessageCircle className="h-3.5 w-3.5 text-[#D4AF37]" />
-                      <span>{callBtnText}</span>
+                      <MessageCircle className="h-3.5 w-3.5 shrink-0" />
+                      <span>{whatsappBtnText}</span>
                     </a>
                   </div>
                 </div>
@@ -187,5 +215,5 @@ export const Venue = ({ t, lang }) => {
       </div>
     </section>
   );
-};
+});
 

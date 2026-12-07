@@ -3,7 +3,7 @@
   "logo": "/logo.jpg",
   "meta": {
     "title": "Richa & Tushar | Wedding Ceremony",
-    "description": "Sunday, 27th December 2026 at 10:30 AM at Rukmini Mangal Karyala (Hiral Lawns), Agar, Tal. Junnar, Dist. Pune."
+    "description": "Sunday, 27th December 2026 at 3:33 PM at Rukmini Palace Mangal Karyalay, At/Po. Agar Khore, Tal. Junnar, Dist. Pune - 410502."
   },
   "common": {
     "and": "&",
@@ -38,7 +38,7 @@
     "dateDay": "27 December",
     "dateYear": "2026",
     "dateFull": "Sunday, 27th December 2026",
-    "time": "10:30 AM Morning (Auspicious Muhurat)",
+    "time": "3:33 PM Afternoon (Auspicious Muhurat)",
     "bgImageDesktop": "/Photo/Traditional/traditional-3.jpg",
     "bgImageMobile": "/Photo/Traditional/traditional-2.jpg",
     "scrollDown": "Scroll Down"
@@ -49,14 +49,14 @@
     "bride": {
       "salutation": "Chi. Sou. Kankshita",
       "name": "Richa",
-      "parents": "Daughter of Mrs. Sushma & Mr. Suresh Vishnu Bankar",
+      "parents": "Eldest Daughter of Mrs. Sushma & Mr. Suresh Vishnu Bankar",
       "native": "Savtanagar (Ganpati Phata), Dingore, Tal. Junnar, Dist. Pune"
     },
     "groom": {
       "salutation": "Chi.",
       "name": "Tushar",
-      "parents": "Son of Mrs. Shobha & Mr. Tukaram Bhimaji Hajare",
-      "native": "Kanersar, Tal. Khed, Dist. Pune"
+      "parents": "Eldest Son of Mrs. Shobha & Mr. Tukaram Bhimaji Hajare",
+      "native": "Kanhersar, Tal. Khed, Dist. Pune"
     }
   },
   "countdown": {
@@ -65,7 +65,7 @@
     "hours": "Hours",
     "minutes": "Minutes",
     "seconds": "Seconds",
-    "targetIso": "2026-12-27T10:30:00+05:30"
+    "targetIso": "2026-12-27T15:33:00+05:30"
   },
   "story": {
     "badge": "Our Bond",
@@ -76,7 +76,7 @@
     "image": "/Photo/Traditional/traditional-18.jpg",
     "patrikaHeading": "॥ Royal Wedding Invitation ॥",
     "inviteeConnector": "cordially invite your gracious presence to the",
-    "locationBadge": "Rukmini Mangal Karyala (Hiral Lawns), Agar",
+    "locationBadge": "Rukmini Palace Mangal Karyalay, Agar Khore",
     "invitationBlessing": "Cordially Invited by: Samasta Bankar & Hajare Families and Relatives."
   },
   "events": {
@@ -91,9 +91,9 @@
       {
         "id": "haldi",
         "title": "॥ Haldi Ceremony ॥",
-        "date": "Saturday, 26th December 2026",
-        "time": "05:00 PM Evening",
-        "venue": "Respective Residences (Dingore / Kanersar)",
+        "date": "Sunday, 27th December 2026",
+        "time": "10:00 AM Morning",
+        "venue": "Rukmini Palace Mangal Karyalay, Agar Khore (Wedding Venue)",
         "desc": "Anointing with turmeric amidst traditional Mangalashtaka and joyful Dhol beats.",
         "image": "/Photo/Mordern/modern-6.jpeg",
         "badgeIcon": "flower"
@@ -102,8 +102,8 @@
         "id": "vivah",
         "title": "॥ Royal Wedding Ceremony ॥",
         "date": "Sunday, 27th December 2026",
-        "time": "10:30 AM Morning (Auspicious Muhurat)",
-        "venue": "Rukmini Mangal Karyala (Hiral Lawns), Agar",
+        "time": "3:33 PM Afternoon (Auspicious Muhurat)",
+        "venue": "Rukmini Palace Mangal Karyalay, Agar Khore",
         "desc": "The sacred wedding rituals, Saptapadi, and exchange of garlands at the auspicious Muhurat. Your gracious presence and blessings are cordially requested.",
         "image": "/Photo/Traditional/traditional-1.jpg",
         "badgeIcon": "sparkles",
@@ -115,8 +115,8 @@
     "badge": "॥ Venue & Location ॥",
     "title": "Venue & Location",
     "subtitle": "Your gracious presence will make our celebration complete",
-    "name": "Rukmini Mangal Karyala (Hiral Lawns)",
-    "address": "At/Po. Agar (Khore), Tal. Junnar, Dist. Pune - 410502.",
+    "name": "Rukmini Palace Mangal Karyalay",
+    "address": "At/Po. Agar Khore, Tal. Junnar, Dist. Pune - 410502.",
     "landmark": "Near HP Petrol Pump, Agar / Amrapur, Junnar",
     "parkingAmenity": "Ample Vehicle Parking & Lush Green Lawns",
     "familyAmenity": "Cordially Invited with Family & Friends",
@@ -124,7 +124,7 @@
     "copyAddressBtn": "Copy Address",
     "copiedToast": "Address copied to clipboard! 📋",
     "whatsappShareBtn": "Share Location on WhatsApp",
-    "mapEmbedUrl": "https://maps.google.com/maps?q=Rukmini%20Mangal%20Karyala%20%28Hiral%20Lawns%29%20Agar%20Junnar&t=&z=14&ie=UTF8&iwloc=&output=embed",
+    "mapEmbedUrl": "https://maps.google.com/maps?q=Rukmini%20Palace%20Mangal%20Karyalay%20Agar%20Khore%20Junnar&t=&z=14&ie=UTF8&iwloc=&output=embed",
     "mapShareUrl": "https://share.google/IAyx67KcyQf00X6VQ"
   },
   "contacts": {
@@ -132,7 +132,7 @@
     "subtitle": "For directions, assistance, or inquiries",
     "items": [
       { "name": "Mr. Suresh Bankar", "relation": "Bride's Father (Dingore)", "phone": "+919511689879" },
-      { "name": "Mr. Tukaram Hajare", "relation": "Groom's Father (Kanersar)", "phone": "+919822000000" }
+      { "name": "Mr. Tukaram Hajare", "relation": "Groom's Father (Kanhersar)", "phone": "+919822000000" }
     ],
     "callBtn": "Call",
     "whatsappBtn": "WhatsApp"
@@ -171,7 +171,7 @@
     "backToTop": "Back to Top"
   },
   "share": {
-    "venueMessage": "📍 Rukmini Mangal Karyala (Hiral Lawns) (Richa & Tushar Wedding Venue)\nAddress: At/Po. Agar (Khore), Near HP Petrol Pump, Tal. Junnar, Dist. Pune.\nGoogle Maps Link: https://share.google/IAyx67KcyQf00X6VQ",
-    "weddingMessage": "💐 ॥ Wedding Ceremony Cordial Invitation ॥ 💐\n\nChi. Sou. Kankshita Richa & Chi. Tushar cordially invite you to their Wedding Ceremony on Sunday, 27th December 2026 at 10:30 AM at Rukmini Mangal Karyala (Hiral Lawns), Agar.\n\nView our wedding invitation and details here:\n"
+    "venueMessage": "📍 Rukmini Palace Mangal Karyalay (Richa & Tushar Wedding Venue)\nAddress: At/Po. Agar Khore, Near HP Petrol Pump, Tal. Junnar, Dist. Pune - 410502.\nGoogle Maps Link: https://share.google/IAyx67KcyQf00X6VQ",
+    "weddingMessage": "💐 || Wedding Ceremony Cordial Invitation || 💐\n\nChi. Sou. Kankshita Richa & Chi. Tushar cordially invite you to their Wedding Ceremony on Sunday, 27th December 2026 at 3:33 PM at Rukmini Palace Mangal Karyalay, At/Po. Agar Khore, Tal. Junnar, Dist. Pune.\n\nView our wedding invitation and details here:\n"
   }
 }

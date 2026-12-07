@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { Film, Play, Pause, Download, Sparkles, Share2, Eye } from 'lucide-react';
+import { Play, Download, Sparkles, Share2, Eye } from 'lucide-react';
 
 export function VideoInvitations({ lang = 'mr' }) {
   const [activeTab, setActiveTab] = useState(0);
@@ -82,11 +82,11 @@ export function VideoInvitations({ lang = 'mr' }) {
           <Sparkles className="w-4 h-4 text-[#D4AF37]" />
           {lang === 'mr' ? 'व्हिडिओ निमंत्रण पत्रिका' : 'Animated Video Invitations'}
         </div>
-        <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#2B070C] tracking-wide mb-2">
+        <h2 className="text-2xl sm:text-4xl font-serif font-bold text-[#2B070C] tracking-wide mb-2">
           {lang === 'mr' ? '३ विशेष अॅनिमेटेड लग्नपत्रिका व्हिडिओ' : '3 Exclusive Animated Wedding Videos'}
         </h2>
         <p className="text-sm sm:text-base text-[#553020] max-w-2xl mx-auto font-sans opacity-90">
-          {lang === 'mr' 
+          {lang === 'mr'
             ? 'ऋचा आणि तुषार यांच्या लग्नपत्रिकेचे ३ खास व्हर्जन्स - प्रत्येक व्हिडिओची वेगळी कथा, संगीत व डिझाइन!'
             : 'Explore 3 distinct animated wedding invitation videos featuring Richa & Tushar with custom music and storytelling!'}
         </p>
@@ -100,17 +100,16 @@ export function VideoInvitations({ lang = 'mr' }) {
             <button
               key={vid.id}
               onClick={() => handleTabChange(idx)}
-              className={`p-4 rounded-2xl text-left transition-all duration-300 border flex flex-col justify-between cursor-pointer ${
-                isSelected
-                  ? 'bg-gradient-to-br from-[#FFFDF9] to-[#F9EFE2] border-[#D4AF37] shadow-lg shadow-[#D4AF37]/20 ring-2 ring-[#D4AF37]/50'
-                  : 'bg-white/70 hover:bg-white/95 border-[#D4AF37]/25 hover:border-[#D4AF37]/60 shadow-sm'
-              }`}
+              className={`p-3.5 sm:p-4 rounded-2xl text-left transition-all duration-300 border flex flex-col justify-between cursor-pointer ${isSelected
+                ? 'bg-gradient-to-br from-[#FFFDF9] to-[#F9EFE2] border-[#D4AF37] shadow-lg shadow-[#D4AF37]/20 ring-2 ring-[#D4AF37]/50'
+                : 'bg-white/70 hover:bg-white/95 border-[#D4AF37]/25 hover:border-[#D4AF37]/60 shadow-sm'
+                }`}
             >
               <div>
                 <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold border mb-2 ${vid.badgeBorder}`}>
                   {lang === 'mr' ? vid.themeBadgeMr : vid.themeBadgeEn}
                 </span>
-                <h3 className="font-serif font-bold text-base text-[#2B070C] leading-snug">
+                <h3 className="font-serif font-bold text-sm sm:text-base text-[#2B070C] leading-snug">
                   {lang === 'mr' ? vid.titleMr : vid.titleEn}
                 </h3>
                 <p className="text-xs text-[#553020]/80 mt-1 line-clamp-2">
@@ -137,6 +136,7 @@ export function VideoInvitations({ lang = 'mr' }) {
         {/* Video Canvas Container */}
         <div className="relative aspect-[9/16] rounded-2xl overflow-hidden bg-black shadow-inner">
           <video
+            key={current.id}
             ref={videoRef}
             src={current.src}
             poster={current.poster}
@@ -150,7 +150,7 @@ export function VideoInvitations({ lang = 'mr' }) {
 
           {/* Big Play Button Overlay when paused */}
           {!isPlaying && (
-            <div 
+            <div
               onClick={togglePlay}
               className="absolute inset-0 bg-black/30 flex items-center justify-center cursor-pointer transition-opacity hover:bg-black/20"
             >
@@ -187,7 +187,7 @@ export function VideoInvitations({ lang = 'mr' }) {
       <div className="mt-8 text-center">
         <a
           href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
-            (lang === 'mr' 
+            (lang === 'mr'
               ? '🌸 शुभविवाह निमंत्रण - ऋचा आणि तुषार! आमचे विशेष लग्नपत्रिका व्हिडिओ येथे पहा: '
               : '🌸 Wedding Invitation - Richa & Tushar! Watch our animated wedding videos here: ') +
             (typeof window !== 'undefined' ? window.location.href : '')

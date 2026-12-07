@@ -1,11 +1,20 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, memo } from 'react';
 import { Sparkles, MailOpen, ArrowRight } from 'lucide-react';
 import { triggerAkshataShower } from '../utils/confetti';
 import { ModernLogo } from './ModernLogo';
 
-export const RoyalEnvelope = ({ t, lang = 'mr', onOpen }) => {
+export const RoyalEnvelope = memo(({ t, lang = 'mr', onOpen }) => {
   const [isOpening, setIsOpening] = useState(false);
   const [isDismissed, setIsDismissed] = useState(false);
+
+  useEffect(() => {
+    if (isDismissed) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isDismissed]);
 
   const andText = t.common?.and || (lang === 'mr' ? 'आणि' : '&');
   const invocation = t.hero?.invocation || t.common?.shreeGanesh || '॥ श्री गणेशाय नमः ॥';
@@ -37,16 +46,16 @@ export const RoyalEnvelope = ({ t, lang = 'mr', onOpen }) => {
   return (
     <aside 
       aria-label="Wedding Invitation Envelope"
-      className={`fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#160205] transition-all duration-700 select-none overflow-y-auto ${
-        isOpening ? 'opacity-0 scale-105 pointer-events-none' : 'opacity-100 scale-100'
+      className={`fixed inset-0 z-50 flex justify-center items-start p-3 sm:p-6 bg-[#160205] transition-opacity duration-700 select-none overflow-y-auto overflow-x-hidden ${
+        isOpening ? 'opacity-0 scale-105 pointer-events-none' : 'opacity-100'
       }`}
     >
       {/* 1. Grand Royal Palace Velvet Backdrop */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,#3D0710_0%,#240409_55%,#110103_100%)] pointer-events-none" />
+      <div className="fixed inset-0 bg-[radial-gradient(ellipse_at_50%_45%,#3D0710_0%,#240409_55%,#110103_100%)] pointer-events-none" />
       
       {/* 2. Celestial Sacred Mandala Sunburst Watermark Behind Envelope */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-20">
-        <svg viewBox="0 0 800 800" className="w-[850px] h-[850px] text-[#D4AF37] animate-spin-very-slow" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <div className="fixed inset-0 flex items-center justify-center pointer-events-none opacity-20 overflow-hidden">
+        <svg viewBox="0 0 800 800" className="w-[850px] h-[850px] text-[#D4AF37]" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="400" cy="400" r="380" stroke="currentColor" strokeWidth="1.5" strokeDasharray="6 6" />
           <circle cx="400" cy="400" r="340" stroke="currentColor" strokeWidth="1" />
           <circle cx="400" cy="400" r="280" stroke="currentColor" strokeWidth="1.5" strokeDasharray="8 8" />
@@ -88,10 +97,11 @@ export const RoyalEnvelope = ({ t, lang = 'mr', onOpen }) => {
         <div className="p-2.5 rounded-2xl bg-gradient-to-b from-[#FFFDF9] via-[#FAF5ED] to-[#F5ECE0] border-2 border-[#D4AF37] shadow-[0_20px_50px_rgba(0,0,0,0.65),0_0_25px_rgba(212,175,55,0.2)] max-w-[240px]">
           <div className="w-[210px] h-[290px] rounded-xl overflow-hidden border border-[#D4AF37]/60 bg-[#2B070C]">
             <img
-              src="/Photo/Traditional/traditional-2.jpg"
+              src="/Photo/Traditional/envelope-flank-left.jpg"
               alt="Richa & Tushar Traditional Moment"
-              className="w-full h-full object-cover object-[50%_20%] filter contrast-[104%]"
+              className="w-full h-full object-cover object-[50%_20%]"
               loading="eager"
+              decoding="async"
             />
           </div>
           <div className="text-center pt-2 pb-0.5">
@@ -110,10 +120,11 @@ export const RoyalEnvelope = ({ t, lang = 'mr', onOpen }) => {
         <div className="p-2.5 rounded-2xl bg-gradient-to-b from-[#FFFDF9] via-[#FAF5ED] to-[#F5ECE0] border-2 border-[#D4AF37] shadow-[0_20px_50px_rgba(0,0,0,0.65),0_0_25px_rgba(212,175,55,0.2)] max-w-[240px]">
           <div className="w-[210px] h-[290px] rounded-xl overflow-hidden border border-[#D4AF37]/60 bg-[#2B070C]">
             <img
-              src="/Photo/Traditional/traditional-1.jpg"
+              src="/Photo/Traditional/envelope-flank-right.jpg"
               alt="Richa & Tushar Traditional Grace"
-              className="w-full h-full object-cover object-center filter contrast-[104%]"
+              className="w-full h-full object-cover object-center"
               loading="eager"
+              decoding="async"
             />
           </div>
           <div className="text-center pt-2 pb-0.5">
@@ -131,20 +142,20 @@ export const RoyalEnvelope = ({ t, lang = 'mr', onOpen }) => {
       <div className="relative z-20 w-full max-w-[480px] sm:max-w-[520px] my-auto bg-gradient-to-b from-[#FFFDF9] via-[#FAF4EA] to-[#F5EADB] border-[3.5px] border-[#4A0E17] rounded-[32px] sm:rounded-[38px] shadow-[0_25px_70px_rgba(0,0,0,0.7),0_0_0_1.5px_rgba(212,175,55,0.7),inset_0_0_35px_rgba(212,175,55,0.12)] overflow-hidden transition-all duration-500 text-center ring-2 ring-[#D4AF37] ring-inset foil-shimmer">
         
         {/* TOP DECORATIVE SECTION: Royal Paithani Zari Header Band */}
-        <div className="relative w-full py-3 px-4 bg-gradient-to-r from-[#2B070C] via-[#4A0E17] to-[#2B070C] border-b-2 border-[#D4AF37] flex items-center justify-between">
-          <span className="text-[#D4AF37] text-xs">❖</span>
-          <div className="flex items-center gap-2">
-            <span className="h-px w-5 sm:w-8 bg-gradient-to-r from-transparent to-[#D4AF37]" />
-            <span className="text-[10px] sm:text-xs tracking-[0.25em] uppercase text-[#F3E5AB] font-serif font-bold">
+        <div className="relative w-full py-2.5 sm:py-3 px-3 sm:px-4 bg-gradient-to-r from-[#2B070C] via-[#4A0E17] to-[#2B070C] border-b-2 border-[#D4AF37] flex items-center justify-between gap-2">
+          <span className="text-[#D4AF37] text-xs shrink-0">❖</span>
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+            <span className="hidden xs:inline-block h-px w-4 sm:w-8 bg-gradient-to-r from-transparent to-[#D4AF37] shrink-0" />
+            <span className="text-[9.5px] sm:text-xs tracking-[0.12em] sm:tracking-[0.25em] uppercase text-[#F3E5AB] font-serif font-bold truncate">
               ॥ शुभविवाह निमंत्रण पत्रिका ॥
             </span>
-            <span className="h-px w-5 sm:w-8 bg-gradient-to-l from-transparent to-[#D4AF37]" />
+            <span className="hidden xs:inline-block h-px w-4 sm:w-8 bg-gradient-to-l from-transparent to-[#D4AF37] shrink-0" />
           </div>
-          <span className="text-[#D4AF37] text-xs">❖</span>
+          <span className="text-[#D4AF37] text-xs shrink-0">❖</span>
         </div>
 
         {/* INVITATION CONTENT CONTAINER */}
-        <div className="px-4 py-4 sm:px-7 sm:py-6 relative">
+        <div className="px-4 py-4 sm:px-7 sm:py-6 relative z-10">
           
           {/* Ornate Inner Double Hairline Frame */}
           <div className="absolute inset-2.5 border border-[#D4AF37]/40 rounded-[24px] sm:rounded-[28px] pointer-events-none" />
@@ -182,15 +193,17 @@ export const RoyalEnvelope = ({ t, lang = 'mr', onOpen }) => {
           </div>
 
           {/* 2. ROYAL COUPLE PORTRAIT ARCHED PHOTO */}
-          <div className="relative z-10 mx-auto w-36 h-44 xs:w-40 xs:h-48 sm:w-44 sm:h-52 my-2.5 rounded-[22px] overflow-hidden border-2 border-[#D4AF37] shadow-[0_8px_25px_rgba(74,14,23,0.3)] bg-[#2B070C] group">
+          <div className="relative z-10 mx-auto w-40 h-52 xs:w-44 xs:h-56 sm:w-52 sm:h-64 my-2.5 rounded-[22px] overflow-hidden border-2 border-[#D4AF37] shadow-[0_8px_25px_rgba(74,14,23,0.3)] bg-[#2B070C]">
             <img
-              src={t.story?.image || "/Photo/Traditional/traditional-18.jpg"}
+              src="/Photo/Traditional/envelope-portrait.jpg"
               alt={`${t.hero?.bride || 'ऋचा'} ${andText} ${t.hero?.groom || 'तुषार'}`}
-              className="w-full h-full object-cover object-[50%_18%] filter contrast-[104%] group-hover:scale-105 transition-transform duration-700"
+              className="w-full h-full object-cover object-[50%_15%]"
               loading="eager"
+              fetchPriority="high"
+              decoding="sync"
             />
             {/* Soft Ambient Vignette */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#2B070C]/75 via-transparent to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#2B070C]/55 via-transparent to-transparent pointer-events-none" />
             
             {/* Inner Golden Hairline Ring */}
             <div className="absolute inset-1.5 border border-[#D4AF37]/50 rounded-[18px] pointer-events-none" />
@@ -252,10 +265,10 @@ export const RoyalEnvelope = ({ t, lang = 'mr', onOpen }) => {
           </div>
 
           {/* 5. Auspicious Muhurat Pill Ribbon */}
-          <div className="relative z-10 my-2.5 inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1 rounded-full bg-[#FAF0E4] border border-[#D4AF37]/80 text-[10px] sm:text-[11px] font-semibold text-[#4A0E17] shadow-sm">
+          <div className="relative z-10 my-2.5 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-3.5 py-1.5 rounded-2xl sm:rounded-full bg-[#FAF0E4] border border-[#D4AF37]/80 text-[10px] sm:text-[11px] font-semibold text-[#4A0E17] shadow-sm max-w-full">
             <span>📅 {t.hero?.dateFull || 'रविवार, दि. २७/१२/२०२६'}</span>
-            <span className="text-[#D4AF37]">•</span>
-            <span>⏰ {t.hero?.time || 'सकाळी १०:३० वा. (शुभमुहूर्त)'}</span>
+            <span className="text-[#D4AF37] hidden sm:inline">•</span>
+            <span>⏰ {t.hero?.time || 'दुपारी ३ वा. ३३ मि. (शुभमुहूर्त)'}</span>
           </div>
 
           {/* 6. Traditional Palace Pavilion Artwork Illustration */}
@@ -265,6 +278,7 @@ export const RoyalEnvelope = ({ t, lang = 'mr', onOpen }) => {
               alt="Palace Pavilion Art"
               className="w-40 sm:w-48 mx-auto h-auto block filter contrast-[104%]"
               loading="lazy"
+              decoding="async"
             />
           </div>
 
@@ -293,6 +307,6 @@ export const RoyalEnvelope = ({ t, lang = 'mr', onOpen }) => {
       </div>
     </aside>
   );
-};
+});
 
 export default RoyalEnvelope;

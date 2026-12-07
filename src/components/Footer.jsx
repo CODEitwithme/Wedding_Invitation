@@ -1,9 +1,9 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { ArrowUp, Sparkles, Heart, MessageCircle } from 'lucide-react';
 import { triggerAkshataShower } from '../utils/confetti';
 import { ModernLogo } from './ModernLogo';
 
-export const Footer = ({ t, lang = 'mr' }) => {
+export const Footer = memo(({ t, lang = 'mr' }) => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -12,8 +12,8 @@ export const Footer = ({ t, lang = 'mr' }) => {
     const url = window.location.href;
     const baseMessage = t.share?.weddingMessage || 
       (lang === 'mr'
-        ? `💐 ॥ शुभविवाह सोहळा सस्नेह निमंत्रण ॥ 💐\n\nचि. सौ. कां. ऋचा आणि चि. तुषार यांचा शुभविवाह सोहळा रविवार, दि. २७ डिसेंबर २०२६ रोजी सकाळी १०:३० वाजता रुक्मिणी मंगल कार्यालय (हिरल लॉन्स), आगर येथे संपन्न होत आहे.\n\nलग्नपत्रिका व अधिक माहितीसाठी आमची डिजिटल पत्रिका पहा:\n`
-        : `💐 || Wedding Ceremony Cordial Invitation || 💐\n\nRicha & Tushar cordially invite you to their Wedding Ceremony on Sunday, 27th December 2026 at 10:30 AM at Rukmini Mangal Karyala (Hiral Lawns), Agar.\n\nView our wedding invitation here:\n`);
+        ? `💐 ॥ शुभविवाह सोहळा सस्नेह निमंत्रण ॥ 💐\n\nचि. सौ. कां. ऋचा आणि चि. तुषार यांचा शुभविवाह सोहळा रविवार, दि. २७ डिसेंबर २०२६ रोजी दुपारी ३ वा. ३३ मि. रुक्मिणी पॅलेस मंगल कार्यालय, मु. पो. आगर खोरे, ता. जुन्नर, जि. पुणे येथे संपन्न होत आहे.\n\nलग्नपत्रिका व अधिक माहितीसाठी आमची डिजिटल पत्रिका पहा:\n`
+        : `💐 || Wedding Ceremony Cordial Invitation || 💐\n\nRicha & Tushar cordially invite you to their Wedding Ceremony on Sunday, 27th December 2026 at 3:33 PM at Rukmini Palace Mangal Karyalay, At/Po. Agar Khore, Tal. Junnar, Dist. Pune.\n\nView our wedding invitation here:\n`);
     const fullText = encodeURIComponent(`${baseMessage}${url}`);
     window.open(`https://wa.me/?text=${fullText}`, '_blank');
   };
@@ -26,7 +26,7 @@ export const Footer = ({ t, lang = 'mr' }) => {
   const forCoupleText = t.common?.forCouple || (lang === 'mr' ? 'ऋचा आणि तुषार यांच्यासाठी • २०२६' : 'for Richa & Tushar • 2026');
 
   return (
-    <footer className="relative bg-gradient-to-b from-[#1C0306] via-[#140204] to-[#0D0103] text-[#FAF6F0] pt-16 sm:pt-20 pb-28 md:pb-16 text-center overflow-hidden">
+    <footer className="relative bg-gradient-to-b from-[#1C0306] via-[#140204] to-[#0D0103] text-[#FAF6F0] pt-16 sm:pt-20 pb-28 md:pb-16 text-center">
       
       {/* Seamless Organic Top Wave / Arch Divider blending from #FAF6F0 */}
       <div className="absolute top-0 inset-x-0 -translate-y-[99%] overflow-hidden leading-none pointer-events-none">
@@ -42,8 +42,10 @@ export const Footer = ({ t, lang = 'mr' }) => {
       {/* Decorative Gold Crest Hairline */}
       <div className="absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#D4AF37]/60 to-transparent pointer-events-none" />
 
-      {/* Ambient Deep Gold Glow */}
-      <div className="absolute top-10 left-1/2 -translate-x-1/2 w-96 h-36 bg-[#D4AF37]/10 rounded-full blur-[90px] pointer-events-none" />
+      {/* Ambient Deep Gold Glow (contained so it never causes horizontal overflow) */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-10 left-1/2 -translate-x-1/2 w-96 h-36 bg-[#D4AF37]/10 rounded-full blur-[90px]" />
+      </div>
 
       <div className="max-w-4xl mx-auto px-4 relative z-10 reveal-on-scroll">
         
@@ -116,6 +118,6 @@ export const Footer = ({ t, lang = 'mr' }) => {
       </div>
     </footer>
   );
-};
+});
 
 export default Footer;

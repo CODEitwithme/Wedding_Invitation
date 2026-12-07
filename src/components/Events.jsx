@@ -1,18 +1,18 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { Calendar, Clock, MapPin, Sparkles, CalendarPlus, ExternalLink } from 'lucide-react';
 import { triggerMiniPetalShower } from '../utils/confetti';
 
-export const Events = ({ t, lang }) => {
+export const Events = memo(({ t, lang }) => {
   const eventList = t.events?.items || t.events || [];
 
   const createGoogleCalendarLink = (event) => {
     const isDay27 = event.date.includes('27') || event.date.includes('२७');
     const dateStr = isDay27 ? '20261227' : '20261226';
-    let startTime = '050000Z'; // 10:30 AM IST
-    let endTime = '090000Z';   // 02:30 PM IST
-    if (event.id === 'haldi') { 
-      startTime = '113000Z';   // 05:00 PM IST
-      endTime = '153000Z';     // 09:00 PM IST
+    let startTime = '100300Z'; // 03:33 PM IST
+    let endTime = '130000Z';   // 06:30 PM IST
+    if (event.id === 'haldi') {
+      startTime = '043000Z';   // 10:00 AM IST
+      endTime = '063000Z';     // 12:00 PM IST
     }
 
     const title = encodeURIComponent(`${event.title} - Richa & Tushar Wedding`);
@@ -25,10 +25,9 @@ export const Events = ({ t, lang }) => {
 
   const badgeText = t.events?.badge || (lang === 'mr' ? '॥ कार्यक्रम पत्रिका ॥' : '॥ Ceremony Schedule ॥');
   const titleText = t.events?.title || t.eventsTitle || 'Ceremonies';
-  const subtitleText = t.events?.subtitle || (lang === 'mr' 
+  const subtitleText = t.events?.subtitle || (lang === 'mr'
     ? 'आनंद, उत्साह आणि पारंपरिक रीतीरिवाजांचा मंगल सोहळा'
     : 'A celebratory schedule of joyous customs and timeless traditions');
-  const mainEventText = t.events?.mainEvent || (lang === 'mr' ? 'मुख्य सोहळा' : 'Main Ceremony');
   const prefixText = t.events?.eventNumberPrefix || (lang === 'mr' ? 'क्रमांक' : 'Event');
   const addToCalText = t.events?.addToCalendar || (lang === 'mr' ? 'कॅलेंडरमध्ये जोडा' : 'Add to Calendar');
   const viewDirText = t.events?.viewDirections || (lang === 'mr' ? 'दिशा पहा (Maps)' : 'Directions (Maps)');
@@ -62,12 +61,13 @@ export const Events = ({ t, lang }) => {
               key={event.id || index}
               className={`mx-auto max-w-[540px] overflow-hidden rounded-[30px] border-[3.5px] border-[#4A0E17] bg-[#F2E7DA] shadow-[0_12px_30px_rgba(58,7,15,0.18)] ring-2 ring-[#D4AF37] ring-inset card-royal-lift reveal-on-scroll reveal-stagger-${(index % 3) + 1}`}
             >
-              <div className="relative h-[420px] overflow-hidden sm:h-[500px]">
+              <div className="relative h-[340px] xs:h-[400px] sm:h-[480px] overflow-hidden">
                 <img
                   src={event.image}
                   alt={event.title}
-                  className="absolute inset-0 h-full w-full object-cover object-center"
+                  className="absolute inset-0 h-full w-full object-cover object-[50%_22%]"
                   loading="lazy"
+                  decoding="async"
                 />
                 <div
                   className="absolute inset-0"
@@ -89,15 +89,15 @@ export const Events = ({ t, lang }) => {
 
                 <div className="mt-4 space-y-2 text-[11px] text-[#4A3C37] sm:text-[13px]">
                   <div className="flex items-center justify-center gap-2 font-semibold text-[#721B27]">
-                    <Calendar className="h-4 w-4 text-[#D4AF37]" />
+                    <Calendar className="h-4 w-4 text-[#D4AF37] shrink-0" />
                     <span>{event.date}</span>
                   </div>
                   <div className="flex items-center justify-center gap-2 font-semibold text-[#721B27]">
-                    <Clock className="h-4 w-4 text-[#D4AF37]" />
+                    <Clock className="h-4 w-4 text-[#D4AF37] shrink-0" />
                     <span>{event.time}</span>
                   </div>
                   <div className="flex items-center justify-center gap-2 text-[#5C504A]">
-                    <MapPin className="h-4 w-4 text-[#D4AF37]" />
+                    <MapPin className="h-4 w-4 text-[#D4AF37] shrink-0" />
                     <span>{event.venue}</span>
                   </div>
                 </div>
@@ -136,4 +136,4 @@ export const Events = ({ t, lang }) => {
       </div>
     </section>
   );
-};
+});

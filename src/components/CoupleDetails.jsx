@@ -25,7 +25,7 @@ export const CoupleDetails = ({ t }) => {
           {bride.name || 'ऋचा'}
         </h1>
         <p className="person-parents">
-          {bride.parents || 'सौ. सुषमा व श्री. सुरेश विष्णू बनकर यांची सुकन्या'}
+          {bride.parents || 'सौ. सुषमा व श्री. सुरेश विष्णू बनकर यांची ज्येष्ठ सुकन्या'}
         </p>
         <p className="person-address">
           {bride.native || 'रा. सावतानगर (गणपती फाटा) डिंगोरे, ता. जुन्नर, जि. पुणे'}
@@ -54,10 +54,10 @@ export const CoupleDetails = ({ t }) => {
           {groom.name || 'तुषार'}
         </h1>
         <p className="person-parents">
-          {groom.parents || 'सौ. शोभा व श्री. तुकाराम भिमाजी हजारे यांचे चिरंजीव'}
+          {groom.parents || 'सौ. शोभा व श्री. तुकाराम भिमाजी हजारे यांचे ज्येष्ठ चिरंजीव'}
         </p>
         <p className="person-address">
-          {groom.native || 'रा. कनेरसर, ता. खेड, जि. पुणे'}
+          {groom.native || 'रा. कन्हेरसर, ता. खेड, जि. पुणे'}
         </p>
       </div>
     </div>

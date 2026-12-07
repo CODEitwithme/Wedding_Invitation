@@ -5,9 +5,9 @@ import { triggerMiniPetalShower } from '../utils/confetti';
 
 export const RoyalLagnaPatrika = ({ t, lang = 'mr' }) => {
   return (
-    <div className="relative w-full max-w-[540px] mx-auto my-6 overflow-hidden rounded-[32px] border-[3.5px] border-[#4A0E17] bg-[#F2E7DA] shadow-[0_10px_35px_rgba(58,7,15,0.18)] ring-2 ring-[#D4AF37] ring-inset card-royal-lift">
-      <div className="px-4 py-5 sm:px-8 sm:py-6">
-        <div className="rounded-[20px] border-[1.5px] border-[#D4AF37]/80 bg-[#F5EDE2] px-4 py-4 shadow-[inset_0_0_0_1px_rgba(212,175,55,0.15)] sm:px-6">
+    <div className="relative w-full max-w-[540px] mx-auto my-6 overflow-hidden rounded-[26px] sm:rounded-[32px] border-[3px] sm:border-[3.5px] border-[#4A0E17] bg-[#F2E7DA] shadow-[0_10px_35px_rgba(58,7,15,0.18)] ring-2 ring-[#D4AF37] ring-inset card-royal-lift">
+      <div className="px-2.5 py-3.5 sm:px-8 sm:py-6">
+        <div className="rounded-[18px] sm:rounded-[20px] border-[1.5px] border-[#D4AF37]/80 bg-[#F5EDE2] px-3 py-4 shadow-[inset_0_0_0_1px_rgba(212,175,55,0.15)] sm:px-6">
           <div className="text-center">
             <h2 className="font-calligraphy text-sm font-bold tracking-[0.18em] text-[#4A0E17] sm:text-lg">
               {t.common?.shreeGanesh || '॥ श्री गणेशाय नमः ॥'}
@@ -21,7 +21,7 @@ export const RoyalLagnaPatrika = ({ t, lang = 'mr' }) => {
             <ModernLogo size="sm" lang={lang} theme="light" />
           </div>
 
-          <div className="mt-4 rounded-[20px] border-[1.5px] border-[#D4AF37] bg-[#FFFDF9]/90 px-4 py-4 shadow-[0_3px_12px_rgba(74,14,23,0.05)] sm:px-5 sm:py-5">
+          <div className="mt-4 rounded-[18px] sm:rounded-[20px] border-[1.5px] border-[#D4AF37] bg-[#FFFDF9]/90 px-3 py-3.5 shadow-[0_3px_12px_rgba(74,14,23,0.05)] sm:px-5 sm:py-5">
             <div className="text-center">
               <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#721B27] sm:text-xs">
                 {t.couple.bride.salutation}
@@ -38,11 +38,11 @@ export const RoyalLagnaPatrika = ({ t, lang = 'mr' }) => {
             </div>
 
             <div className="my-3 flex items-center justify-center gap-2">
-              <span className="h-px w-10 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent sm:w-16" />
-              <span className="rounded-full bg-[#4A0E17] px-3 py-1 text-[9px] font-bold tracking-[0.12em] text-[#F3E5AB] sm:text-[10px]">
+              <span className="h-px flex-1 max-w-[40px] sm:max-w-[64px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent" />
+              <span className="shrink-0 rounded-full bg-[#4A0E17] px-3 py-1 text-[9px] font-bold tracking-[0.1em] sm:tracking-[0.12em] text-[#F3E5AB] sm:text-[10px]">
                 {t.common?.shubhmangalSavdhan || '॥ शुभमंगल सावधान ॥'}
               </span>
-              <span className="h-px w-10 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent sm:w-16" />
+              <span className="h-px flex-1 max-w-[40px] sm:max-w-[64px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent" />
             </div>
 
             <div className="text-center">
@@ -70,12 +70,16 @@ export const RoyalLagnaPatrika = ({ t, lang = 'mr' }) => {
               ॥ {t.hero.eventTitle || 'शुभविवाह'} ॥
             </h2>
 
-            <div className="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-[#4A0E17] px-3 py-2 text-[10px] font-bold text-[#F3E5AB] shadow-[0_3px_8px_rgba(74,14,23,0.15)] sm:text-xs">
-              <Calendar className="h-3.5 w-3.5 text-[#D4AF37]" />
-              <span>{t.hero.dateFull}</span>
-              <span className="text-[#D4AF37]">•</span>
-              <Clock className="h-3.5 w-3.5 text-[#D4AF37]" />
-              <span>{t.hero.time}</span>
+            <div className="mt-3 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-2xl sm:rounded-full bg-[#4A0E17] px-3.5 py-2 text-[10px] font-bold text-[#F3E5AB] shadow-[0_3px_8px_rgba(74,14,23,0.15)] sm:text-xs max-w-full">
+              <span className="inline-flex items-center gap-1.5">
+                <Calendar className="h-3.5 w-3.5 text-[#D4AF37] shrink-0" />
+                <span>{t.hero.dateFull}</span>
+              </span>
+              <span className="text-[#D4AF37] hidden sm:inline">•</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Clock className="h-3.5 w-3.5 text-[#D4AF37] shrink-0" />
+                <span>{t.hero.time}</span>
+              </span>
             </div>
 
             <div className="mt-3 flex justify-center">
@@ -84,11 +88,11 @@ export const RoyalLagnaPatrika = ({ t, lang = 'mr' }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => triggerMiniPetalShower(e)}
-                className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37] bg-[#FAF6F0] px-3 py-2 text-[10px] font-semibold text-[#3E0A14] transition hover:bg-[#4A0E17] hover:text-[#F3E5AB] active:scale-95 sm:text-xs"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl sm:rounded-full border border-[#D4AF37] bg-[#FAF6F0] px-3.5 py-2 text-[10px] font-semibold text-[#3E0A14] transition hover:bg-[#4A0E17] hover:text-[#F3E5AB] active:scale-95 sm:text-xs max-w-full text-center"
               >
-                <MapPin className="h-3.5 w-3.5 text-[#D4AF37]" />
-                <span>{t.venue.name}, आगर</span>
-                <Navigation className="h-3 w-3 text-[#D4AF37]" />
+                <MapPin className="h-3.5 w-3.5 text-[#D4AF37] shrink-0" />
+                <span>{t.story?.locationBadge || t.venue.name}</span>
+                <Navigation className="h-3 w-3 text-[#D4AF37] shrink-0" />
               </a>
             </div>
 

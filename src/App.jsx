@@ -1,10 +1,9 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { weddingData } from './data/weddingData';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Countdown } from './components/Countdown';
 import { Story } from './components/Story';
-import { VideoInvitations } from './components/VideoInvitations';
 import { Events } from './components/Events';
 import { Venue } from './components/Venue';
 import { Gallery } from './components/Gallery';
@@ -34,7 +33,7 @@ export function App() {
   const audioRef = useRef(null);
   const audioUrl = "https://cdn.pixabay.com/download/audio/2022/05/16/audio_c89d2d09bb.mp3?filename=indian-flute-and-sitar-111718.mp3";
 
-  const toggleMusic = () => {
+  const toggleMusic = useCallback(() => {
     if (!audioRef.current) return;
     if (isPlaying) {
       audioRef.current.pause();
@@ -44,7 +43,15 @@ export function App() {
         .then(() => setIsPlaying(true))
         .catch((err) => console.warn("Audio play blocked:", err));
     }
-  };
+  }, [isPlaying]);
+
+  const handleEnvelopeOpen = useCallback(() => {
+    if (!isPlaying && audioRef.current) {
+      audioRef.current.play()
+        .then(() => setIsPlaying(true))
+        .catch((err) => console.warn("Audio play blocked:", err));
+    }
+  }, [isPlaying]);
 
   useEffect(() => {
     if (audioRef.current) {
@@ -54,19 +61,19 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#FAF6F0] text-[#2B070C] selection:bg-[#D4AF37]/30 selection:text-[#2B070C] overflow-x-hidden">
-      <audio ref={audioRef} src={audioUrl} loop preload="auto" />
+      <audio
+        ref={audioRef}
+        src={audioUrl}
+        loop
+        preload="auto"
+        onError={() => setIsPlaying(false)}
+      />
 
       {/* 1. Royal Wax Seal Envelope Entrance Overlay */}
       <RoyalEnvelope
         t={t}
         lang={lang}
-        onOpen={() => {
-          if (!isPlaying && audioRef.current) {
-            audioRef.current.play()
-              .then(() => setIsPlaying(true))
-              .catch((err) => console.warn("Audio play blocked:", err));
-          }
-        }}
+        onOpen={handleEnvelopeOpen}
       />
 
       {/* 2. Ambient Falling Akshata & Petals (Pure CSS 60FPS) */}
@@ -89,9 +96,6 @@ export function App() {
 
       {/* ऋणानुबंध & Royal Lagna Patrika Card */}
       <Story t={t} />
-
-      {/* 3 Separate Animated Wedding Invitation Videos */}
-      <VideoInvitations lang={lang} />
 
       {/* Ceremonies Timeline (समारंभ) */}
       <Events t={t} lang={lang} />

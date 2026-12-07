@@ -1,13 +1,13 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { 
-  X, 
-  ZoomIn, 
-  ChevronLeft, 
-  ChevronRight, 
-  LayoutGrid, 
-  Play, 
-  Pause, 
-  Maximize2, 
+import React, { useState, useEffect, useRef, memo } from 'react';
+import {
+  X,
+  ZoomIn,
+  ChevronLeft,
+  ChevronRight,
+  LayoutGrid,
+  Play,
+  Pause,
+  Maximize2,
   Sparkles,
   SlidersHorizontal
 } from 'lucide-react';
@@ -342,14 +342,17 @@ const toMarathiNum = (num) => {
   return String(num).padStart(2, '0').split('').map(d => devanagariDigits[parseInt(d)] || d).join('');
 };
 
-export const Gallery = ({ t, lang = 'mr' }) => {
+export const Gallery = memo(({ t, lang = 'mr' }) => {
   const [lightboxIndex, setLightboxIndex] = useState(null);
+  const [lightboxSource, setLightboxSource] = useState('mosaic'); // 'mosaic' or 'carousel'
   const [viewMode, setViewMode] = useState('mosaic'); // 'mosaic' or 'carousel'
   const [carouselIndex, setCarouselIndex] = useState(0);
   const [isPlayingSlideshow, setIsPlayingSlideshow] = useState(false);
   const [showAllPhotos, setShowAllPhotos] = useState(false);
   const [touchStart, setTouchStart] = useState(null);
   const [touchEnd, setTouchEnd] = useState(null);
+
+  const lightboxPhotos = lightboxSource === 'carousel' ? horizontalReelPhotos : blendedPhotos;
 
   const thumbnailContainerRef = useRef(null);
 
@@ -385,21 +388,27 @@ export const Gallery = ({ t, lang = 'mr' }) => {
     }
   }, [carouselIndex, viewMode]);
 
-  // Lightbox keyboard navigation
+  // Lock body scroll & enable keyboard navigation while Lightbox is open
   useEffect(() => {
+    if (lightboxIndex === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const handleKeyDown = (e) => {
-      if (lightboxIndex === null) return;
       if (e.key === 'Escape') setLightboxIndex(null);
       if (e.key === 'ArrowRight') {
-        setLightboxIndex((prev) => (prev + 1) % blendedPhotos.length);
+        setLightboxIndex((prev) => (prev + 1) % lightboxPhotos.length);
       }
       if (e.key === 'ArrowLeft') {
-        setLightboxIndex((prev) => (prev - 1 + blendedPhotos.length) % blendedPhotos.length);
+        setLightboxIndex((prev) => (prev - 1 + lightboxPhotos.length) % lightboxPhotos.length);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [lightboxIndex]);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [lightboxIndex, lightboxPhotos.length]);
 
   // Lightbox touch gestures for mobile
   const handleTouchStart = (e) => {
@@ -418,17 +427,17 @@ export const Gallery = ({ t, lang = 'mr' }) => {
     const isRightSwipe = distance < -50;
 
     if (isLeftSwipe) {
-      setLightboxIndex((prev) => (prev + 1) % blendedPhotos.length);
+      setLightboxIndex((prev) => (prev + 1) % lightboxPhotos.length);
     }
     if (isRightSwipe) {
-      setLightboxIndex((prev) => (prev - 1 + blendedPhotos.length) % blendedPhotos.length);
+      setLightboxIndex((prev) => (prev - 1 + lightboxPhotos.length) % lightboxPhotos.length);
     }
   };
 
   return (
     <section id="gallery" className="py-14 sm:py-20 bg-[#FAF6F0] border-t border-[#D4AF37]/30 relative overflow-hidden">
       <div className="max-w-6xl mx-auto px-3 sm:px-6 relative z-10">
-        
+
         {/* Section Header */}
         <div className="text-center mb-8 sm:mb-12 reveal-on-scroll">
           <div className="inline-flex items-center gap-2 mb-2">
@@ -442,7 +451,7 @@ export const Gallery = ({ t, lang = 'mr' }) => {
           <h2 className="text-3xl sm:text-5xl font-calligraphy text-[#2B070C] mb-2 font-bold">
             {t.gallery.title}
           </h2>
-          
+
           <p className="text-xs sm:text-sm text-[#7A6F66] font-medium max-w-md mx-auto font-body-calligraphy">
             {t.gallery.subtitle}
           </p>
@@ -451,14 +460,13 @@ export const Gallery = ({ t, lang = 'mr' }) => {
         </div>
 
         {/* Modern Interactive View Selector (Lookbook Mosaic vs Cinematic Reel) */}
-        <div className="flex items-center justify-center gap-2 sm:gap-3 mb-8 sm:mb-10">
+        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-8 sm:mb-10">
           <button
             onClick={() => setViewMode('mosaic')}
-            className={`inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-              viewMode === 'mosaic'
-                ? 'bg-[#4A0E17] text-[#F3E5AB] border border-[#D4AF37] shadow-[0_4px_16px_rgba(74,14,23,0.3)]'
-                : 'bg-[#FFFDF9] text-[#4A3C37] border border-[#D4AF37]/40 hover:border-[#D4AF37]'
-            }`}
+            className={`inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${viewMode === 'mosaic'
+              ? 'bg-[#4A0E17] text-[#F3E5AB] border border-[#D4AF37] shadow-[0_4px_16px_rgba(74,14,23,0.3)]'
+              : 'bg-[#FFFDF9] text-[#4A3C37] border border-[#D4AF37]/40 hover:border-[#D4AF37]'
+              }`}
           >
             <LayoutGrid className="w-3.5 h-3.5 text-[#D4AF37]" />
             <span>{mosaicBtnText}</span>
@@ -469,11 +477,10 @@ export const Gallery = ({ t, lang = 'mr' }) => {
               setViewMode('carousel');
               setIsPlayingSlideshow(false);
             }}
-            className={`inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-              viewMode === 'carousel'
-                ? 'bg-[#4A0E17] text-[#F3E5AB] border border-[#D4AF37] shadow-[0_4px_16px_rgba(74,14,23,0.3)]'
-                : 'bg-[#FFFDF9] text-[#4A3C37] border border-[#D4AF37]/40 hover:border-[#D4AF37]'
-            }`}
+            className={`inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${viewMode === 'carousel'
+              ? 'bg-[#4A0E17] text-[#F3E5AB] border border-[#D4AF37] shadow-[0_4px_16px_rgba(74,14,23,0.3)]'
+              : 'bg-[#FFFDF9] text-[#4A3C37] border border-[#D4AF37]/40 hover:border-[#D4AF37]'
+              }`}
           >
             <SlidersHorizontal className="w-3.5 h-3.5 text-[#D4AF37]" />
             <span>{reelBtnText}</span>
@@ -483,18 +490,22 @@ export const Gallery = ({ t, lang = 'mr' }) => {
         {/* VIEW MODE 1: EDITORIAL LOOKBOOK MASONRY (2-columns on mobile, 3-4 on desktop) */}
         {viewMode === 'mosaic' && (
           <div>
-            <div className="columns-2 sm:columns-2 lg:columns-3 xl:columns-4 gap-2.5 sm:gap-4 space-y-2.5 sm:space-y-4">
+            <div className="columns-2 sm:columns-2 md:columns-3 xl:columns-4 gap-2.5 sm:gap-4">
               {displayedPhotos.map((photo, index) => (
                 <div
                   key={photo.id}
-                  onClick={() => setLightboxIndex(index)}
-                  className="break-inside-avoid rounded-xl sm:rounded-2xl overflow-hidden group shadow-[0_4px_16px_rgba(74,14,23,0.08)] relative cursor-pointer border border-[#D4AF37]/40 bg-[#FAF6F0] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(212,175,55,0.25)] hover:border-[#D4AF37]"
+                  onClick={() => {
+                    setLightboxSource('mosaic');
+                    setLightboxIndex(index);
+                  }}
+                  className="mb-2.5 sm:mb-4 break-inside-avoid rounded-xl sm:rounded-2xl overflow-hidden group shadow-[0_4px_16px_rgba(74,14,23,0.08)] relative cursor-pointer border border-[#D4AF37]/40 bg-[#FAF6F0] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(212,175,55,0.25)] hover:border-[#D4AF37]"
                 >
                   <img
                     src={photo.src}
                     alt={lang === 'mr' ? photo.titleMr : photo.titleEn}
-                    className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.03] filter contrast-[101%]"
+                    className="w-full h-auto object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] filter contrast-[101%]"
                     loading="lazy"
+                    decoding="async"
                   />
 
                   {/* Elegant Floating Badge on Top Left */}
@@ -543,12 +554,13 @@ export const Gallery = ({ t, lang = 'mr' }) => {
           <div className="max-w-4xl mx-auto">
             {/* Main Stage */}
             <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_12px_45px_rgba(74,14,23,0.25)] border-2 border-[#D4AF37]/60 bg-[#160205] aspect-[16/10] sm:aspect-[16/9] flex items-center justify-center group">
-              
+
               <img
                 key={horizontalReelPhotos[carouselIndex].src}
                 src={horizontalReelPhotos[carouselIndex].src}
                 alt={lang === 'mr' ? horizontalReelPhotos[carouselIndex].titleMr : horizontalReelPhotos[carouselIndex].titleEn}
                 className="w-full h-full object-cover filter contrast-[102%] animate-ken-burns"
+                decoding="async"
               />
 
               {/* Navigation Arrows */}
@@ -557,10 +569,10 @@ export const Gallery = ({ t, lang = 'mr' }) => {
                   e.stopPropagation();
                   setCarouselIndex((prev) => (prev - 1 + horizontalReelPhotos.length) % horizontalReelPhotos.length);
                 }}
-                className="absolute left-2 sm:left-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#2B070C]/80 backdrop-blur-md text-[#F3E5AB] border border-[#D4AF37]/60 hover:bg-[#4A0E17] hover:scale-105 shadow-md flex items-center justify-center transition-all cursor-pointer"
+                className="absolute left-2 sm:left-5 top-[42%] sm:top-1/2 -translate-y-1/2 w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-[#2B070C]/80 backdrop-blur-md text-[#F3E5AB] border border-[#D4AF37]/60 hover:bg-[#4A0E17] hover:scale-105 shadow-md flex items-center justify-center transition-all cursor-pointer"
                 aria-label="Previous image"
               >
-                <ChevronLeft className="w-6 h-6 text-[#D4AF37]" />
+                <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6 text-[#D4AF37]" />
               </button>
 
               <button
@@ -568,24 +580,24 @@ export const Gallery = ({ t, lang = 'mr' }) => {
                   e.stopPropagation();
                   setCarouselIndex((prev) => (prev + 1) % horizontalReelPhotos.length);
                 }}
-                className="absolute right-2 sm:right-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#2B070C]/80 backdrop-blur-md text-[#F3E5AB] border border-[#D4AF37]/60 hover:bg-[#4A0E17] hover:scale-105 shadow-md flex items-center justify-center transition-all cursor-pointer"
+                className="absolute right-2 sm:right-5 top-[42%] sm:top-1/2 -translate-y-1/2 w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-[#2B070C]/80 backdrop-blur-md text-[#F3E5AB] border border-[#D4AF37]/60 hover:bg-[#4A0E17] hover:scale-105 shadow-md flex items-center justify-center transition-all cursor-pointer"
                 aria-label="Next image"
               >
-                <ChevronRight className="w-6 h-6 text-[#D4AF37]" />
+                <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 text-[#D4AF37]" />
               </button>
 
               {/* Bottom Caption Gradient Banner */}
-              <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#140204]/95 via-[#140204]/60 to-transparent p-4 sm:p-6 text-white flex items-center justify-between">
-                <div>
-                  <h3 className="font-calligraphy text-base sm:text-2xl font-bold text-[#FFFDF9] leading-tight">
+              <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#140204]/95 via-[#140204]/60 to-transparent p-2.5 sm:p-6 text-white flex items-center justify-between gap-2">
+                <div className="min-w-0 flex-1">
+                  <h3 className="font-calligraphy text-sm sm:text-2xl font-bold text-[#FFFDF9] leading-tight truncate">
                     {lang === 'mr' ? horizontalReelPhotos[carouselIndex].titleMr : horizontalReelPhotos[carouselIndex].titleEn}
                   </h3>
-                  <p className="text-[10px] sm:text-xs text-[#EADFC9] tracking-widest uppercase mt-0.5 sm:mt-1 font-body-calligraphy">
+                  <p className="text-[9.5px] sm:text-xs text-[#EADFC9] tracking-wider sm:tracking-widest uppercase mt-0.5 sm:mt-1 font-body-calligraphy truncate">
                     {t.hero.bride} {andText} {t.hero.groom} • {t.hero.eventTitle}
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                   {/* Play / Pause Slideshow */}
                   <button
                     onClick={(e) => {
@@ -601,8 +613,8 @@ export const Gallery = ({ t, lang = 'mr' }) => {
                   {/* Fullscreen Zoom */}
                   <button
                     onClick={() => {
-                      const foundIdx = blendedPhotos.findIndex(p => p.src === horizontalReelPhotos[carouselIndex].src);
-                      setLightboxIndex(foundIdx !== -1 ? foundIdx : 0);
+                      setLightboxSource('carousel');
+                      setLightboxIndex(carouselIndex);
                     }}
                     className="p-2 sm:p-2.5 rounded-full bg-white/15 backdrop-blur-md hover:bg-white/30 text-white transition-all cursor-pointer"
                     title="Fullscreen"
@@ -614,7 +626,7 @@ export const Gallery = ({ t, lang = 'mr' }) => {
             </div>
 
             {/* Widescreen Horizontal Thumbnail Ribbon Below */}
-            <div 
+            <div
               ref={thumbnailContainerRef}
               className="flex items-center gap-2.5 overflow-x-auto py-4 px-2 mt-3 scrollbar-none"
               style={{ scrollSnapType: 'x mandatory' }}
@@ -623,17 +635,17 @@ export const Gallery = ({ t, lang = 'mr' }) => {
                 <button
                   key={photo.id}
                   onClick={() => setCarouselIndex(index)}
-                  className={`relative shrink-0 w-20 h-14 sm:w-28 sm:h-18 rounded-xl overflow-hidden transition-all duration-300 cursor-pointer ${
-                    carouselIndex === index
-                      ? 'ring-2 ring-[#D4AF37] ring-offset-2 ring-offset-[#FAF7F2] scale-105 shadow-md'
-                      : 'opacity-55 hover:opacity-90 hover:scale-100'
-                  }`}
+                  className={`relative shrink-0 snap-center w-20 h-14 sm:w-28 sm:h-18 rounded-xl overflow-hidden transition-all duration-300 cursor-pointer ${carouselIndex === index
+                    ? 'ring-2 ring-[#D4AF37] ring-offset-2 ring-offset-[#FAF7F2] scale-105 shadow-md'
+                    : 'opacity-55 hover:opacity-90 hover:scale-100'
+                    }`}
                 >
                   <img
                     src={photo.src}
                     alt={lang === 'mr' ? photo.titleMr : photo.titleEn}
                     className="w-full h-full object-cover"
                     loading="lazy"
+                    decoding="async"
                   />
                 </button>
               ))}
@@ -657,9 +669,9 @@ export const Gallery = ({ t, lang = 'mr' }) => {
             {/* Counter */}
             <div className="pointer-events-auto px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs sm:text-sm font-semibold text-[#EADFC9] shadow-sm font-serif">
               <span>
-                {lang === 'mr' 
-                  ? `${toMarathiNum(lightboxIndex + 1)} / ${toMarathiNum(blendedPhotos.length)}`
-                  : `${String(lightboxIndex + 1).padStart(2, '0')} / ${String(blendedPhotos.length).padStart(2, '0')}`}
+                {lang === 'mr'
+                  ? `${toMarathiNum(lightboxIndex + 1)} / ${toMarathiNum(lightboxPhotos.length)}`
+                  : `${String(lightboxIndex + 1).padStart(2, '0')} / ${String(lightboxPhotos.length).padStart(2, '0')}`}
               </span>
             </div>
 
@@ -691,7 +703,7 @@ export const Gallery = ({ t, lang = 'mr' }) => {
           <button
             onClick={(e) => {
               e.stopPropagation();
-              setLightboxIndex((prev) => (prev - 1 + blendedPhotos.length) % blendedPhotos.length);
+              setLightboxIndex((prev) => (prev - 1 + lightboxPhotos.length) % lightboxPhotos.length);
             }}
             className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all cursor-pointer z-50 backdrop-blur-md border border-white/15 shadow-lg active:scale-90"
             aria-label="Previous"
@@ -703,7 +715,7 @@ export const Gallery = ({ t, lang = 'mr' }) => {
           <button
             onClick={(e) => {
               e.stopPropagation();
-              setLightboxIndex((prev) => (prev + 1) % blendedPhotos.length);
+              setLightboxIndex((prev) => (prev + 1) % lightboxPhotos.length);
             }}
             className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all cursor-pointer z-50 backdrop-blur-md border border-white/15 shadow-lg active:scale-90"
             aria-label="Next"
@@ -713,23 +725,24 @@ export const Gallery = ({ t, lang = 'mr' }) => {
 
           {/* Central Image Container */}
           <div
-            className="max-w-5xl max-h-[82vh] relative flex flex-col items-center justify-center"
+            className="w-full max-w-5xl max-h-[82vh] px-10 sm:px-16 pt-12 pb-2 relative flex flex-col items-center justify-center"
             onClick={(e) => e.stopPropagation()}
           >
             <img
-              key={blendedPhotos[lightboxIndex].src}
-              src={blendedPhotos[lightboxIndex].src}
-              alt={lang === 'mr' ? blendedPhotos[lightboxIndex].titleMr : blendedPhotos[lightboxIndex].titleEn}
-              className="max-w-full max-h-[75vh] object-contain rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.5)] border border-white/15 select-none animate-ken-burns"
+              key={lightboxPhotos[lightboxIndex]?.src}
+              src={lightboxPhotos[lightboxIndex]?.src}
+              alt={lang === 'mr' ? lightboxPhotos[lightboxIndex]?.titleMr : lightboxPhotos[lightboxIndex]?.titleEn}
+              className="max-w-full max-h-[62vh] sm:max-h-[72vh] object-contain rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.5)] border border-white/15 select-none transition-opacity duration-300"
+              decoding="async"
             />
 
             {/* Bottom Caption Pill */}
-            <div className="mt-4 px-6 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-center text-white max-w-lg shadow-sm">
+            <div className="mt-3 sm:mt-4 px-4 sm:px-6 py-2 rounded-2xl sm:rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-center text-white max-w-lg shadow-sm">
               <p className="font-calligraphy text-sm sm:text-base font-semibold text-[#FFFDF9]">
-                {lang === 'mr' ? blendedPhotos[lightboxIndex].titleMr : blendedPhotos[lightboxIndex].titleEn}
+                {lang === 'mr' ? lightboxPhotos[lightboxIndex]?.titleMr : lightboxPhotos[lightboxIndex]?.titleEn}
               </p>
               <p className="text-[10px] text-[#D4AF37] tracking-widest uppercase mt-0.5 font-body-calligraphy">
-                {lang === 'mr' ? blendedPhotos[lightboxIndex].tagMr : blendedPhotos[lightboxIndex].tagEn} • {t.hero.bride} {andText} {t.hero.groom}
+                {lang === 'mr' ? lightboxPhotos[lightboxIndex]?.tagMr : lightboxPhotos[lightboxIndex]?.tagEn} • {t.hero.bride} {andText} {t.hero.groom}
               </p>
             </div>
           </div>
@@ -738,5 +751,5 @@ export const Gallery = ({ t, lang = 'mr' }) => {
 
     </section>
   );
-};
+});
 

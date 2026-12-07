@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+@theme {
+  --breakpoint-xs: 23.4375rem;
+}
+
 @layer base {
   :root {
     --royal-maroon-dark: #2B070C;
@@ -17,6 +21,10 @@
     scroll-behavior: smooth;
     scroll-padding-top: 4.5rem;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  button, a, [role="button"] {
+    touch-action: manipulation;
   }
 
   body {
@@ -180,6 +188,7 @@
 .reveal-on-scroll.is-revealed {
   opacity: 1;
   transform: translateY(0);
+  will-change: auto;
 }
 
 .reveal-stagger-1 { transition-delay: 0.04s; }
@@ -188,8 +197,18 @@
 .reveal-stagger-4 { transition-delay: 0.16s; }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-petal-drift {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-petal-drift,
+  .foil-shimmer::after {
     display: none !important;
+  }
+  .shimmer-gold,
+  .animate-ken-burns,
+  .animate-sway,
+  .animate-digit-tick {
+    animation: none !important;
   }
   .reveal-on-scroll {
     opacity: 1 !important;
@@ -300,13 +319,23 @@
 }
 
 /* Graceful responsive scaling for short screens and mobile landscape */
-@media (max-height: 560px) {
+@media (max-height: 600px) {
   #hero {
-    padding-top: 3.25rem !important;
-    padding-bottom: 0.5rem !important;
+    min-height: 100dvh;
+    height: auto !important;
+    padding-top: 4rem !important;
+    padding-bottom: 1rem !important;
+    gap: 0.75rem;
   }
   #hero h1 {
-    font-size: 1.35rem !important;
+    font-size: clamp(1.35rem, 4vw, 2.25rem) !important;
     line-height: 1.1 !important;
+  }
+}
+
+@media (max-height: 460px) and (orientation: landscape) {
+  #hero {
+    padding-top: 3.5rem !important;
+    padding-bottom: 4.5rem !important;
   }
 }
