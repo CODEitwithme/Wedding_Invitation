@@ -17,6 +17,7 @@ export const RoyalEnvelope = memo(({ t, lang = 'mr', onOpen }) => {
   }, [isDismissed]);
 
   const andText = t.common?.and || (lang === 'mr' ? 'आणि' : '&');
+  const brandName = t.common?.brandName || (lang === 'mr' ? 'ऋतबंध' : 'Rutabandha');
   const invocation = t.hero?.invocation || t.common?.shreeGanesh || '॥ श्री गणेशाय नमः ॥';
   const openBtnText = lang === 'mr' ? 'पत्रिका उघडा' : 'Open Invitation';
   const tapHint = lang === 'mr' ? 'निमंत्रण पाहण्यासाठी स्पर्श करावा' : 'Tap the royal seal to open';
@@ -147,7 +148,7 @@ export const RoyalEnvelope = memo(({ t, lang = 'mr', onOpen }) => {
           <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
             <span className="hidden xs:inline-block h-px w-4 sm:w-8 bg-gradient-to-r from-transparent to-[#D4AF37] shrink-0" />
             <span className="text-[9.5px] sm:text-xs tracking-[0.12em] sm:tracking-[0.25em] uppercase text-[#F3E5AB] font-serif font-bold truncate">
-              ॥ शुभविवाह निमंत्रण पत्रिका ॥
+              ॥ {brandName} • {lang === 'mr' ? 'शुभविवाह निमंत्रण' : 'Wedding Invitation'} ॥
             </span>
             <span className="hidden xs:inline-block h-px w-4 sm:w-8 bg-gradient-to-l from-transparent to-[#D4AF37] shrink-0" />
           </div>

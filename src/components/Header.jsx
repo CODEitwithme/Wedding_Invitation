@@ -39,6 +39,7 @@ export const Header = memo(({ lang, setLang, t, isPlaying, toggleMusic }) => {
   const musicPauseText = t.common?.musicPause || t.musicPause || 'Pause Music';
   const musicPlayText = t.common?.musicPlay || t.musicPlay || 'Play Music';
   const andText = t.common?.and || (lang === 'mr' ? 'आणि' : '&');
+  const brandName = t.common?.brandName || (lang === 'mr' ? 'ऋतबंध' : 'Rutabandha');
   const subhaVivahText = t.common?.subhaVivah || t.hero?.eventTitle || '॥ शुभविवाह ॥';
 
   return (
@@ -61,7 +62,9 @@ export const Header = memo(({ lang, setLang, t, isPlaying, toggleMusic }) => {
 
             <div className="flex flex-col min-w-0">
               <span className="font-calligraphy text-xs xs:text-sm sm:text-base font-bold tracking-wide text-[#FFFDF9] group-hover:text-[#F3E5AB] transition-colors leading-tight drop-shadow-sm truncate">
-                {t.hero.bride} {andText} {t.hero.groom}
+                <span className="text-[#F3E5AB]">{brandName}</span>
+                <span className="mx-1 text-[#D4AF37]/80 font-normal">•</span>
+                <span>{t.hero.bride} {andText} {t.hero.groom}</span>
               </span>
               <span className="text-[8px] sm:text-[9px] uppercase tracking-[0.12em] sm:tracking-[0.22em] text-[#D4AF37] font-semibold truncate">
                 {subhaVivahText}

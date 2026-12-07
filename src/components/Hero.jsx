@@ -4,6 +4,7 @@ import { ModernLogo } from './ModernLogo';
 
 export const Hero = memo(({ t, lang }) => {
   const andText = t.common?.and || (lang === 'mr' ? 'आणि' : '&');
+  const brandName = t.common?.brandName || (lang === 'mr' ? 'ऋतबंध' : 'Rutabandha');
   const invocationText = t.hero?.invocation || t.common?.shreeGanesh || '॥ श्री गणेशाय नमः ॥';
   const scrollText = t.hero?.scrollDown || (lang === 'mr' ? 'खाली पहा' : 'Scroll Down');
 
@@ -77,9 +78,9 @@ export const Hero = memo(({ t, lang }) => {
         </div>
 
         {/* Event Seal Pill */}
-        <div className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-0.5 rounded-full bg-[#3E0A14]/85 backdrop-blur-md border border-[#D4AF37]/60 text-[9px] xs:text-[10px] sm:text-xs text-[#F3E5AB] font-semibold tracking-wider mb-1 sm:mb-1.5 shadow-[0_2px_12px_rgba(0,0,0,0.35)] font-calligraphy">
+        <div className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-0.5 rounded-full bg-[#3E0A14]/85 backdrop-blur-md border border-[#D4AF37]/60 text-[9px] xs:text-[10px] sm:text-xs text-[#F3E5AB] font-semibold tracking-wider mb-1 sm:mb-1.5 shadow-[0_2px_12px_rgba(0,0,0,0.35)] font-calligraphy">
           <Sparkles className="w-2.5 h-2.5 text-[#D4AF37]" />
-          <span>{t.hero.eventTitle}</span>
+          <span>{brandName} • {t.hero.eventTitle}</span>
           <Sparkles className="w-2.5 h-2.5 text-[#D4AF37]" />
         </div>
 

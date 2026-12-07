@@ -58,7 +58,7 @@ export const Footer = memo(({ t, lang = 'mr' }) => {
         <div className="flex items-center justify-center gap-3 mb-3 text-[#D4AF37]">
           <span className="h-[1px] w-8 sm:w-16 bg-gradient-to-r from-transparent to-[#D4AF37]" />
           <span className="font-calligraphy text-xs sm:text-sm tracking-[0.25em] text-[#F3E5AB] uppercase">
-            {invitationBadge}
+            {t.common?.brandName || (lang === 'mr' ? 'ऋतबंध' : 'Rutabandha')} • {invitationBadge}
           </span>
           <span className="h-[1px] w-8 sm:w-16 bg-gradient-to-l from-transparent to-[#D4AF37]" />
         </div>
