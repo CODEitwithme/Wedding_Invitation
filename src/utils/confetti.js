@@ -51,3 +51,23 @@ export const triggerAkshataShower = () => {
     colors,
   });
 };
+
+/**
+ * Gentle localized petal burst on button clicks (Calendar, Maps, Copy Address)
+ */
+export const triggerMiniPetalShower = (event) => {
+  const x = event?.clientX ? event.clientX / window.innerWidth : 0.5;
+  const y = event?.clientY ? event.clientY / window.innerHeight : 0.6;
+  const colors = ['#D4AF37', '#FFA500', '#FF4D6D', '#800020', '#FFF8DC'];
+
+  confetti({
+    particleCount: 35,
+    spread: 60,
+    startVelocity: 28,
+    decay: 0.93,
+    scalar: 1.1,
+    origin: { x, y },
+    colors,
+    zIndex: 9999,
+  });
+};

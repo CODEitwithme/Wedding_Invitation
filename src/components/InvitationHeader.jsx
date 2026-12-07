@@ -2,19 +2,16 @@ import React from 'react';
 
 /**
  * Top Decorative Section:
- * Features traditional floral artwork in maroon, red, gold and cream,
- * an ornamental Mughal/Rajasthani-style arch design in the center,
- * symmetrical floral decorations, gold patterns, and hanging chandeliers (jhumkas).
+ * Royal Maroon & Gold Paithani Header Band
  */
 export const InvitationHeader = () => {
   return (
-    <div className="invitation-header-arch">
-      <img
-        src="/assets/invitation-arch-header.png"
-        alt="Traditional Maharashtrian Wedding Royal Arch Header"
-        className="w-full h-auto block filter contrast-[104%]"
-        loading="eager"
-      />
+    <div className="relative w-full py-3 px-4 bg-gradient-to-r from-[#2B070C] via-[#4A0E17] to-[#2B070C] border-b-2 border-[#D4AF37] flex items-center justify-between select-none">
+      <span className="text-[#D4AF37] text-xs">❖</span>
+      <span className="text-[10px] sm:text-xs tracking-[0.25em] uppercase text-[#F3E5AB] font-serif font-bold">
+        ॥ शुभविवाह निमंत्रण पत्रिका ॥
+      </span>
+      <span className="text-[#D4AF37] text-xs">❖</span>
     </div>
   );
 };

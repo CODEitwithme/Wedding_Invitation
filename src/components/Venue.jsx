@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { Map, Navigation, Car, HeartHandshake, Share2, Copy, Check, Phone, MessageCircle } from 'lucide-react';
+import { triggerMiniPetalShower } from '../utils/confetti';
 
 export const Venue = ({ t, lang }) => {
   const [copied, setCopied] = useState(false);
 
-  const handleShareLocation = () => {
+  const handleShareLocation = (e) => {
+    triggerMiniPetalShower(e);
     const text = encodeURIComponent(
       t.share?.venueMessage || 
       `📍 ${t.venue.name} (${t.hero.bride} & ${t.hero.groom})\n${t.venue.address}\nGoogle Maps: ${t.venue.mapShareUrl}`
@@ -12,7 +14,8 @@ export const Venue = ({ t, lang }) => {
     window.open(`https://wa.me/?text=${text}`, '_blank');
   };
 
-  const handleCopyAddress = () => {
+  const handleCopyAddress = (e) => {
+    triggerMiniPetalShower(e);
     const fullText = `${t.venue.name}, ${t.venue.address} (${t.venue.landmark})`;
     navigator.clipboard.writeText(fullText).then(() => {
       setCopied(true);
@@ -34,7 +37,7 @@ export const Venue = ({ t, lang }) => {
   return (
     <section id="venue" className="relative overflow-hidden border-t border-[#D4AF37]/30 bg-[#FAF6F0] py-14 sm:py-20">
       <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6">
-        <div className="mb-8 text-center sm:mb-12">
+        <div className="mb-8 text-center sm:mb-12 reveal-on-scroll">
           <div className="mb-2 inline-flex items-center gap-2">
             <span className="h-px w-6 bg-[#D4AF37]" />
             <span className="font-calligraphy text-[11px] font-semibold tracking-[0.22em] text-[#721B27] uppercase sm:text-xs">
@@ -52,7 +55,7 @@ export const Venue = ({ t, lang }) => {
           </p>
         </div>
 
-        <div className="mx-auto max-w-[620px] overflow-hidden rounded-[30px] border-[3.5px] border-[#4A0E17] bg-[#F2E7DA] shadow-[0_10px_35px_rgba(58,7,15,0.18)] ring-2 ring-[#D4AF37] ring-inset">
+        <div className="mx-auto max-w-[620px] overflow-hidden rounded-[30px] border-[3.5px] border-[#4A0E17] bg-[#F2E7DA] shadow-[0_10px_35px_rgba(58,7,15,0.18)] ring-2 ring-[#D4AF37] ring-inset card-royal-lift reveal-on-scroll reveal-stagger-1">
           <div className="px-4 py-4 sm:px-6 sm:py-6">
             <div className="rounded-[22px] border-[1.5px] border-[#D4AF37]/80 bg-[#F5EDE2] p-3 shadow-[inset_0_0_0_1px_rgba(212,175,55,0.12)] sm:p-5">
               <div className="relative h-56 overflow-hidden rounded-[18px] border border-[#D4AF37]/50 bg-[#FAF6F0] sm:h-72">
@@ -105,15 +108,16 @@ export const Venue = ({ t, lang }) => {
                     href={t.venue.mapShareUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[#D4AF37] bg-[#4A0E17] px-5 py-3 text-[10px] font-bold text-[#F3E5AB] shadow-md transition hover:bg-[#5C131E] sm:px-7 sm:text-sm"
+                    onClick={(e) => triggerMiniPetalShower(e)}
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[#D4AF37] bg-[#4A0E17] px-5 py-3 text-[10px] font-bold text-[#F3E5AB] shadow-md transition hover:bg-[#5C131E] active:scale-95 sm:px-7 sm:text-sm"
                   >
                     <Navigation className="h-4 w-4 text-[#D4AF37]" />
                     <span>{t.venue.buttonText}</span>
                   </a>
 
                   <button
-                    onClick={handleCopyAddress}
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[#D4AF37]/70 bg-[#FAF6F0] px-4 py-3 text-[10px] font-bold text-[#2B070C] shadow-sm transition hover:bg-[#F3E5AB]/40 sm:px-6 sm:text-sm"
+                    onClick={(e) => handleCopyAddress(e)}
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[#D4AF37]/70 bg-[#FAF6F0] px-4 py-3 text-[10px] font-bold text-[#2B070C] shadow-sm transition hover:bg-[#F3E5AB]/40 active:scale-95 sm:px-6 sm:text-sm"
                     title={copyBtnText}
                   >
                     {copied ? <Check className="h-4 w-4 text-green-600" /> : <Copy className="h-4 w-4 text-[#D4AF37]" />}
@@ -121,8 +125,8 @@ export const Venue = ({ t, lang }) => {
                   </button>
 
                   <button
-                    onClick={handleShareLocation}
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[#D4AF37]/70 bg-[#FAF6F0] px-4 py-3 text-[10px] font-bold text-[#2B070C] shadow-sm transition hover:bg-[#F3E5AB]/40 sm:px-6 sm:text-sm"
+                    onClick={(e) => handleShareLocation(e)}
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[#D4AF37]/70 bg-[#FAF6F0] px-4 py-3 text-[10px] font-bold text-[#2B070C] shadow-sm transition hover:bg-[#F3E5AB]/40 active:scale-95 sm:px-6 sm:text-sm"
                     title={shareBtnText}
                   >
                     <Share2 className="h-4 w-4 text-[#D4AF37]" />
@@ -135,7 +139,7 @@ export const Venue = ({ t, lang }) => {
         </div>
 
         {contactList.length > 0 && (
-          <div className="mx-auto mt-8 max-w-[620px] rounded-[26px] border-[3px] border-[#4A0E17] bg-[#F2E7DA] p-4 shadow-[0_10px_30px_rgba(58,7,15,0.12)] ring-2 ring-[#D4AF37] ring-inset sm:p-6">
+          <div className="mx-auto mt-8 max-w-[620px] rounded-[26px] border-[3px] border-[#4A0E17] bg-[#F2E7DA] p-4 shadow-[0_10px_30px_rgba(58,7,15,0.12)] ring-2 ring-[#D4AF37] ring-inset sm:p-6 reveal-on-scroll reveal-stagger-2">
             <div className="mb-5 text-center">
               <div className="mb-2 inline-flex items-center gap-2">
                 <span className="h-px w-6 bg-[#D4AF37]" />

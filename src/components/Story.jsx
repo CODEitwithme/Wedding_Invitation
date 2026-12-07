@@ -15,7 +15,7 @@ export const Story = ({ t }) => {
       <div className="max-w-5xl mx-auto px-3.5 sm:px-6 relative z-10">
         
         {/* Top Story Section: Couple Photo & Poetry */}
-        <div id="story-media" className="flex flex-col md:flex-row items-center gap-8 md:gap-14 mb-14 sm:mb-20">
+        <div id="story-media" className="flex flex-col md:flex-row items-center gap-8 md:gap-14 mb-14 sm:mb-20 reveal-on-scroll">
           
           {/* Couple Photo with Royal Gold Frame */}
           <div className="w-full md:w-1/2">
@@ -23,7 +23,7 @@ export const Story = ({ t }) => {
               {/* Outer decorative gold offset frame */}
               <div className="absolute -top-2.5 -left-2.5 w-full h-full border border-[#D4AF37]/50 rounded-3xl bg-[#4A0E17]/5 pointer-events-none" />
               
-              <div className="relative rounded-3xl overflow-hidden shadow-[0_12px_40px_rgba(74,14,23,0.18)] border-2 border-[#D4AF37]/60 bg-[#2B070C]">
+              <div className="relative rounded-3xl overflow-hidden shadow-[0_12px_40px_rgba(74,14,23,0.18)] border-2 border-[#D4AF37]/60 bg-[#2B070C] card-royal-lift">
                 <img
                   src={t.story.image || "/Photo/Traditional/traditional-18.jpg"}
                   alt={`${t.hero.bride} ${andText} ${t.hero.groom}`}
@@ -79,7 +79,9 @@ export const Story = ({ t }) => {
         </div>
 
         {/* AUTHENTIC ROYAL MAHARASHTRIAN LAGNA PATRIKA ARCH CARD */}
-        <RoyalLagnaPatrika t={t} lang={t.lang || 'mr'} />
+        <div className="reveal-on-scroll">
+          <RoyalLagnaPatrika t={t} lang={t.lang || 'mr'} />
+        </div>
 
       </div>
     </section>

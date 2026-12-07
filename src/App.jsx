@@ -4,15 +4,22 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Countdown } from './components/Countdown';
 import { Story } from './components/Story';
+import { VideoInvitations } from './components/VideoInvitations';
 import { Events } from './components/Events';
 import { Venue } from './components/Venue';
 import { Gallery } from './components/Gallery';
 import { Footer } from './components/Footer';
 import { BottomNav } from './components/BottomNav';
+import { RoyalEnvelope } from './components/RoyalEnvelope';
+import { AmbientPetals } from './components/AmbientPetals';
+import { useScrollReveal } from './utils/useScrollReveal';
 
 export function App() {
   const [lang, setLang] = useState('mr'); // Marathi by default
   const t = weddingData[lang] || weddingData.mr;
+
+  // Initialize smooth scroll reveal on component mount
+  useScrollReveal();
 
   // Dynamically update document title and lang attribute when language changes
   useEffect(() => {
@@ -49,6 +56,22 @@ export function App() {
     <div className="min-h-screen bg-[#FAF6F0] text-[#2B070C] selection:bg-[#D4AF37]/30 selection:text-[#2B070C] overflow-x-hidden">
       <audio ref={audioRef} src={audioUrl} loop preload="auto" />
 
+      {/* 1. Royal Wax Seal Envelope Entrance Overlay */}
+      <RoyalEnvelope
+        t={t}
+        lang={lang}
+        onOpen={() => {
+          if (!isPlaying && audioRef.current) {
+            audioRef.current.play()
+              .then(() => setIsPlaying(true))
+              .catch((err) => console.warn("Audio play blocked:", err));
+          }
+        }}
+      />
+
+      {/* 2. Ambient Falling Akshata & Petals (Pure CSS 60FPS) */}
+      <AmbientPetals />
+
       {/* Royal Navigation Header (Top) */}
       <Header
         lang={lang}
@@ -66,6 +89,9 @@ export function App() {
 
       {/* ऋणानुबंध & Royal Lagna Patrika Card */}
       <Story t={t} />
+
+      {/* 3 Separate Animated Wedding Invitation Videos */}
+      <VideoInvitations lang={lang} />
 
       {/* Ceremonies Timeline (समारंभ) */}
       <Events t={t} lang={lang} />

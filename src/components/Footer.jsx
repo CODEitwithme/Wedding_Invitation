@@ -45,7 +45,7 @@ export const Footer = ({ t, lang = 'mr' }) => {
       {/* Ambient Deep Gold Glow */}
       <div className="absolute top-10 left-1/2 -translate-x-1/2 w-96 h-36 bg-[#D4AF37]/10 rounded-full blur-[90px] pointer-events-none" />
 
-      <div className="max-w-4xl mx-auto px-4 relative z-10">
+      <div className="max-w-4xl mx-auto px-4 relative z-10 reveal-on-scroll">
         
         {/* Modern Wedding Monogram Crest */}
         <div className="flex justify-center mb-5">

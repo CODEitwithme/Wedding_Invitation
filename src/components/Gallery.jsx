@@ -430,7 +430,7 @@ export const Gallery = ({ t, lang = 'mr' }) => {
       <div className="max-w-6xl mx-auto px-3 sm:px-6 relative z-10">
         
         {/* Section Header */}
-        <div className="text-center mb-8 sm:mb-12">
+        <div className="text-center mb-8 sm:mb-12 reveal-on-scroll">
           <div className="inline-flex items-center gap-2 mb-2">
             <span className="h-[1px] w-6 bg-[#D4AF37]" />
             <span className="text-[11px] sm:text-xs tracking-[0.3em] uppercase text-[#721B27] font-semibold font-calligraphy">
@@ -545,9 +545,10 @@ export const Gallery = ({ t, lang = 'mr' }) => {
             <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_12px_45px_rgba(74,14,23,0.25)] border-2 border-[#D4AF37]/60 bg-[#160205] aspect-[16/10] sm:aspect-[16/9] flex items-center justify-center group">
               
               <img
+                key={horizontalReelPhotos[carouselIndex].src}
                 src={horizontalReelPhotos[carouselIndex].src}
                 alt={lang === 'mr' ? horizontalReelPhotos[carouselIndex].titleMr : horizontalReelPhotos[carouselIndex].titleEn}
-                className="w-full h-full object-cover filter contrast-[102%]"
+                className="w-full h-full object-cover filter contrast-[102%] animate-ken-burns"
               />
 
               {/* Navigation Arrows */}
@@ -716,9 +717,10 @@ export const Gallery = ({ t, lang = 'mr' }) => {
             onClick={(e) => e.stopPropagation()}
           >
             <img
+              key={blendedPhotos[lightboxIndex].src}
               src={blendedPhotos[lightboxIndex].src}
               alt={lang === 'mr' ? blendedPhotos[lightboxIndex].titleMr : blendedPhotos[lightboxIndex].titleEn}
-              className="max-w-full max-h-[75vh] object-contain rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.5)] border border-white/15 select-none"
+              className="max-w-full max-h-[75vh] object-contain rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.5)] border border-white/15 select-none animate-ken-burns"
             />
 
             {/* Bottom Caption Pill */}

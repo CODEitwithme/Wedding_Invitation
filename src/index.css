@@ -140,9 +140,163 @@
   scrollbar-width: none;
 }
 
+/* Ambient Petal Drift Animation */
+@keyframes petalDrift {
+  0% {
+    transform: translate3d(0, -40px, 0) rotate(0deg) scale(0.85);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(24px, 50vh, 0) rotate(180deg) scale(1);
+    opacity: 0.9;
+  }
+  90% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(-20px, 105vh, 0) rotate(360deg) scale(0.8);
+    opacity: 0;
+  }
+}
+
+.animate-petal-drift {
+  animation-name: petalDrift;
+  animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+/* Scroll Reveal Stagger Effect - Fast & Silky */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.42s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-stagger-1 { transition-delay: 0.04s; }
+.reveal-stagger-2 { transition-delay: 0.08s; }
+.reveal-stagger-3 { transition-delay: 0.12s; }
+.reveal-stagger-4 { transition-delay: 0.16s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-petal-drift {
+    display: none !important;
+  }
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 /* Mobile Safe Area Bottom Padding */
 .pb-safe {
   padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+
+/* Metallic Gold Foil Sheen Animation */
+@keyframes foilSheen {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.foil-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.foil-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 250%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    transparent 40%,
+    rgba(252, 246, 186, 0.35) 48%,
+    rgba(212, 175, 55, 0.6) 52%,
+    rgba(252, 246, 186, 0.35) 56%,
+    transparent 64%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: foilSheen 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+/* Countdown Digit Tick / Micro-Pulse */
+@keyframes digitTick {
+  0% {
+    transform: translateY(-4px) scale(0.96);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-digit-tick {
+  animation: digitTick 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Cinematic Ken Burns Effect */
+@keyframes kenBurns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.045);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurns 12s ease-out forwards;
+  will-change: transform;
+}
+
+/* Gentle Sway for Traditional Motifs */
+@keyframes gentleSway {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  35% {
+    transform: rotate(-3.5deg);
+  }
+  75% {
+    transform: rotate(3.5deg);
+  }
+}
+
+.animate-sway {
+  animation: gentleSway 5s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* 3D Royal Card Lift & Ambient Glow on Hover */
+.card-royal-lift {
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.35s ease;
+}
+
+.card-royal-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(74, 14, 23, 0.25), 0 0 0 1px rgba(212, 175, 55, 0.45);
 }
 
 /* Graceful responsive scaling for short screens and mobile landscape */

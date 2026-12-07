@@ -1,98 +1,298 @@
 import React, { useState } from 'react';
-import { GaneshaIcon, TutariIcon, PaithaniBorder } from './Icons';
-import { MailOpen, Sparkles, ChevronDown } from 'lucide-react';
+import { Sparkles, MailOpen, ArrowRight } from 'lucide-react';
 import { triggerAkshataShower } from '../utils/confetti';
+import { ModernLogo } from './ModernLogo';
 
-export const RoyalEnvelope = ({ t, onOpen }) => {
-  const [isOpen, setIsOpen] = useState(false);
+export const RoyalEnvelope = ({ t, lang = 'mr', onOpen }) => {
+  const [isOpening, setIsOpening] = useState(false);
+  const [isDismissed, setIsDismissed] = useState(false);
+
+  const andText = t.common?.and || (lang === 'mr' ? 'आणि' : '&');
+  const invocation = t.hero?.invocation || t.common?.shreeGanesh || '॥ श्री गणेशाय नमः ॥';
+  const openBtnText = lang === 'mr' ? 'पत्रिका उघडा' : 'Open Invitation';
+  const tapHint = lang === 'mr' ? 'निमंत्रण पाहण्यासाठी स्पर्श करावा' : 'Tap the royal seal to open';
+  const skipText = lang === 'mr' ? 'थेट पत्रिका पहा' : 'Skip to Invitation';
+  const subhaVivahText = t.common?.weddingCeremony || t.hero?.eventTitle || 'शुभविवाह सोहळा';
+  const ribbonText = t.story?.ribbon || (lang === 'mr' ? '॥ ऋणानुबंधाच्या गाठी ॥' : '॥ Sacred Union of Two Souls ॥');
 
   const handleOpen = () => {
-    setIsOpen(true);
+    if (isOpening) return;
+    setIsOpening(true);
     triggerAkshataShower();
     if (onOpen) onOpen();
-    const heroEl = document.getElementById('hero');
-    if (heroEl) {
-      setTimeout(() => {
+
+    setTimeout(() => {
+      setIsDismissed(true);
+      const heroEl = document.getElementById('hero');
+      if (heroEl) {
         heroEl.scrollIntoView({ behavior: 'smooth' });
-      }, 400);
-    }
+      }
+    }, 700);
   };
 
-  if (isOpen) {
-    return null; // Envelope opened, content revealed
+  if (isDismissed) {
+    return null;
   }
 
   return (
-    <div className="relative z-30 py-10 px-4 flex flex-col items-center justify-center bg-gradient-to-b from-[#FAF7F2] via-[#F6ECE6] to-[#FAF7F2]">
+    <aside 
+      aria-label="Wedding Invitation Envelope"
+      className={`fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#160205] transition-all duration-700 select-none overflow-y-auto ${
+        isOpening ? 'opacity-0 scale-105 pointer-events-none' : 'opacity-100 scale-100'
+      }`}
+    >
+      {/* 1. Grand Royal Palace Velvet Backdrop */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,#3D0710_0%,#240409_55%,#110103_100%)] pointer-events-none" />
       
-      {/* Decorative Pastel Envelope Container */}
-      <div className="relative w-full max-w-2xl bg-gradient-to-br from-[#FFFDF9] via-[#FAF2EE] to-[#F5E6DF] border-2 border-[#C5A059] rounded-2xl shadow-[0_15px_45px_rgba(160,110,95,0.15),inset_0_0_40px_rgba(255,255,255,0.9)] overflow-hidden transition-all duration-500 p-6 sm:p-10 text-center">
-        
-        {/* Paithani Motif Corner Accents */}
-        <div className="absolute top-3 left-3 w-10 h-10 border-t-2 border-l-2 border-[#C5A059]" />
-        <div className="absolute top-3 right-3 w-10 h-10 border-t-2 border-r-2 border-[#C5A059]" />
-        <div className="absolute bottom-3 left-3 w-10 h-10 border-b-2 border-l-2 border-[#C5A059]" />
-        <div className="absolute bottom-3 right-3 w-10 h-10 border-b-2 border-r-2 border-[#C5A059]" />
+      {/* 2. Celestial Sacred Mandala Sunburst Watermark Behind Envelope */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-20">
+        <svg viewBox="0 0 800 800" className="w-[850px] h-[850px] text-[#D4AF37] animate-spin-very-slow" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="400" cy="400" r="380" stroke="currentColor" strokeWidth="1.5" strokeDasharray="6 6" />
+          <circle cx="400" cy="400" r="340" stroke="currentColor" strokeWidth="1" />
+          <circle cx="400" cy="400" r="280" stroke="currentColor" strokeWidth="1.5" strokeDasharray="8 8" />
+          <circle cx="400" cy="400" r="220" stroke="currentColor" strokeWidth="1" />
+          {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg) => (
+            <g key={deg} transform={`rotate(${deg} 400 400)`}>
+              <line x1="400" y1="60" x2="400" y2="180" stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.8" />
+              <polygon points="400,45 406,65 394,65" fill="currentColor" fillOpacity="0.7" />
+              <circle cx="400" cy="180" r="3" fill="currentColor" />
+            </g>
+          ))}
+          {[15, 45, 75, 105, 135, 165, 195, 225, 255, 285, 315, 345].map((deg) => (
+            <g key={deg} transform={`rotate(${deg} 400 400)`}>
+              <path d="M400 240 Q425 300 400 360 Q375 300 400 240 Z" stroke="currentColor" strokeWidth="1.2" fill="currentColor" fillOpacity="0.08" />
+            </g>
+          ))}
+        </svg>
+      </div>
 
-        {/* Sacred Invocation Header */}
-        <div className="flex flex-col items-center mb-5">
-          <GaneshaIcon className="w-16 h-16 sm:w-20 sm:h-20 text-[#A67C1E] filter drop-shadow-[0_2px_8px_rgba(197,160,89,0.35)] animate-pulse" />
-          <h2 className="font-marathi-title text-xl sm:text-2xl text-[#7A4E0B] font-bold tracking-wider mt-3">
-            {t.shlokaPrimary}
-          </h2>
-          <p className="text-xs sm:text-sm text-[#8B6520] tracking-wide mt-1 font-medium italic">
-            {t.shlokaSecondary}
-          </p>
+      {/* 3. Outer Palace Ornamental Border (Frames Desktop Display) */}
+      <div className="hidden lg:flex absolute inset-5 border border-[#D4AF37]/25 rounded-[36px] pointer-events-none flex-col justify-between p-4 z-0">
+        <div className="flex justify-between items-center text-[#D4AF37]/60 text-sm">
+          <span>❖</span>
+          <span className="text-[10px] tracking-[0.3em] uppercase text-[#F3E5AB]/60 font-serif">॥ शुभमंगल सावधान ॥</span>
+          <span>❖</span>
+        </div>
+        <div className="flex justify-between items-center text-[#D4AF37]/60 text-sm">
+          <span>❖</span>
+          <span className="text-[10px] tracking-[0.3em] uppercase text-[#F3E5AB]/60 font-serif">॥ बनकर आणि हजारे परिवार ॥</span>
+          <span>❖</span>
+        </div>
+      </div>
+
+      {/* 4. Ambient Warm Spotlight Glow on Envelope */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-[#D4AF37]/10 rounded-full blur-[100px] pointer-events-none" />
+
+      {/* 5. DESKTOP FLANKING PHOTO 1 (LEFT SIDE) */}
+      <div className="hidden xl:flex flex-col items-center absolute left-8 2xl:left-20 top-1/2 -translate-y-1/2 z-10 pointer-events-none -rotate-3 transition-transform duration-700 hover:rotate-0">
+        <div className="p-2.5 rounded-2xl bg-gradient-to-b from-[#FFFDF9] via-[#FAF5ED] to-[#F5ECE0] border-2 border-[#D4AF37] shadow-[0_20px_50px_rgba(0,0,0,0.65),0_0_25px_rgba(212,175,55,0.2)] max-w-[240px]">
+          <div className="w-[210px] h-[290px] rounded-xl overflow-hidden border border-[#D4AF37]/60 bg-[#2B070C]">
+            <img
+              src="/Photo/Traditional/traditional-2.jpg"
+              alt="Richa & Tushar Traditional Moment"
+              className="w-full h-full object-cover object-[50%_20%] filter contrast-[104%]"
+              loading="eager"
+            />
+          </div>
+          <div className="text-center pt-2 pb-0.5">
+            <p className="font-calligraphy text-xs font-bold text-[#4A0E17]">
+              {t.hero?.bride || 'ऋचा'} {andText} {t.hero?.groom || 'तुषार'}
+            </p>
+            <span className="text-[9px] tracking-[0.25em] uppercase text-[#8A6B3D] font-serif font-semibold">
+              ॥ शुभविवाह ॥
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* 6. DESKTOP FLANKING PHOTO 2 (RIGHT SIDE) */}
+      <div className="hidden xl:flex flex-col items-center absolute right-8 2xl:right-20 top-1/2 -translate-y-1/2 z-10 pointer-events-none rotate-3 transition-transform duration-700 hover:rotate-0">
+        <div className="p-2.5 rounded-2xl bg-gradient-to-b from-[#FFFDF9] via-[#FAF5ED] to-[#F5ECE0] border-2 border-[#D4AF37] shadow-[0_20px_50px_rgba(0,0,0,0.65),0_0_25px_rgba(212,175,55,0.2)] max-w-[240px]">
+          <div className="w-[210px] h-[290px] rounded-xl overflow-hidden border border-[#D4AF37]/60 bg-[#2B070C]">
+            <img
+              src="/Photo/Traditional/traditional-1.jpg"
+              alt="Richa & Tushar Traditional Grace"
+              className="w-full h-full object-cover object-center filter contrast-[104%]"
+              loading="eager"
+            />
+          </div>
+          <div className="text-center pt-2 pb-0.5">
+            <p className="font-calligraphy text-xs font-bold text-[#4A0E17]">
+              {t.hero?.dateDay || '२७ डिसेंबर'} {t.hero?.dateYear || '२०२६'}
+            </p>
+            <span className="text-[9px] tracking-[0.25em] uppercase text-[#8A6B3D] font-serif font-semibold">
+              ॥ ऋणानुबंध ॥
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* 7. MASTER ROYAL MAHARASHTRIAN ENVELOPE CARD (CENTER) */}
+      <div className="relative z-20 w-full max-w-[480px] sm:max-w-[520px] my-auto bg-gradient-to-b from-[#FFFDF9] via-[#FAF4EA] to-[#F5EADB] border-[3.5px] border-[#4A0E17] rounded-[32px] sm:rounded-[38px] shadow-[0_25px_70px_rgba(0,0,0,0.7),0_0_0_1.5px_rgba(212,175,55,0.7),inset_0_0_35px_rgba(212,175,55,0.12)] overflow-hidden transition-all duration-500 text-center ring-2 ring-[#D4AF37] ring-inset foil-shimmer">
+        
+        {/* TOP DECORATIVE SECTION: Royal Paithani Zari Header Band */}
+        <div className="relative w-full py-3 px-4 bg-gradient-to-r from-[#2B070C] via-[#4A0E17] to-[#2B070C] border-b-2 border-[#D4AF37] flex items-center justify-between">
+          <span className="text-[#D4AF37] text-xs">❖</span>
+          <div className="flex items-center gap-2">
+            <span className="h-px w-5 sm:w-8 bg-gradient-to-r from-transparent to-[#D4AF37]" />
+            <span className="text-[10px] sm:text-xs tracking-[0.25em] uppercase text-[#F3E5AB] font-serif font-bold">
+              ॥ शुभविवाह निमंत्रण पत्रिका ॥
+            </span>
+            <span className="h-px w-5 sm:w-8 bg-gradient-to-l from-transparent to-[#D4AF37]" />
+          </div>
+          <span className="text-[#D4AF37] text-xs">❖</span>
         </div>
 
-        <PaithaniBorder />
-
-        {/* Middle Seal & Couple Teaser */}
-        <div className="my-8 flex flex-col items-center">
-          <div className="text-xs uppercase tracking-[0.25em] text-[#8B6520] font-bold mb-2">
-            ॥ शुभविवाह निमंत्रण पत्रिका ॥
-          </div>
+        {/* INVITATION CONTENT CONTAINER */}
+        <div className="px-4 py-4 sm:px-7 sm:py-6 relative">
           
-          <h1 className="font-marathi-title text-3xl sm:text-5xl text-[#3D2329] font-extrabold tracking-wide mb-3">
-            {t.groom.name} <span className="text-[#A67C1E] font-serif text-2xl sm:text-4xl">&</span> {t.bride.name}
-          </h1>
+          {/* Ornate Inner Double Hairline Frame */}
+          <div className="absolute inset-2.5 border border-[#D4AF37]/40 rounded-[24px] sm:rounded-[28px] pointer-events-none" />
+          
+          {/* Corner Filigree Gems */}
+          <span className="absolute top-3.5 left-3.5 text-[#D4AF37] text-xs">❖</span>
+          <span className="absolute top-3.5 right-3.5 text-[#D4AF37] text-xs">❖</span>
+          <span className="absolute bottom-3.5 left-3.5 text-[#D4AF37] text-xs">❖</span>
+          <span className="absolute bottom-3.5 right-3.5 text-[#D4AF37] text-xs">❖</span>
 
-          <div className="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-[#FFFDF9] border border-[#C5A059]/60 text-xs sm:text-sm text-[#7A4E0B] font-semibold shadow-sm">
-            <span>📅 {t.weddingDate}</span>
-            <span>•</span>
-            <span>⏰ {t.muhuratTime}</span>
-          </div>
+          {/* 1. Auspicious Shree Ganesh Icon & Title */}
+          <div className="relative z-10 flex flex-col items-center mb-2">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 mb-1 p-1 rounded-full bg-[#FAF0E4] border border-[#D4AF37]/60 shadow-sm flex items-center justify-center">
+              <img
+                src="/assets/ganesh-symbol.png"
+                alt="Shree Ganesh Symbol"
+                className="w-6 h-6 sm:w-7 sm:h-7 object-contain filter drop-shadow-[0_1px_3px_rgba(74,14,23,0.3)]"
+                loading="eager"
+              />
+            </div>
 
-          {/* Golden Rose Wax Seal Stamp Button */}
-          <div className="mt-8">
-            <button
-              onClick={handleOpen}
-              className="group relative inline-flex items-center justify-center gap-3 px-8 py-3.5 rounded-full bg-gradient-to-r from-[#DFBE76] via-[#F2DEAA] to-[#C59B27] text-[#3D2329] font-bold text-sm sm:text-base tracking-wider uppercase shadow-[0_6px_25px_rgba(197,160,89,0.4)] hover:shadow-[0_8px_30px_rgba(197,160,89,0.6)] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
-            >
-              <MailOpen className="w-5 h-5 text-[#3D2329] group-hover:rotate-12 transition-transform" />
-              <span>{t.envelopeOpenBtn}</span>
-              <Sparkles className="w-4 h-4 text-[#3D2329] animate-bounce" />
-            </button>
-            <div className="text-[11px] text-[#7A5C61] mt-2 font-medium">
-              (पत्रिकेचे वाचन करण्यासाठी येथे स्पर्श करावा)
+            <div className="flex items-center justify-center gap-2 mb-1">
+              <span className="h-[1px] w-5 sm:w-10 bg-gradient-to-r from-transparent to-[#D4AF37]" />
+              <h2 className="font-calligraphy text-xs sm:text-sm font-bold tracking-[0.22em] text-[#4A0E17] uppercase">
+                {invocation}
+              </h2>
+              <span className="h-[1px] w-5 sm:w-10 bg-gradient-to-l from-transparent to-[#D4AF37]" />
+            </div>
+
+            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#4A0E17] text-[#F3E5AB] text-[9.5px] sm:text-[10.5px] font-semibold tracking-wider shadow-sm font-calligraphy">
+              <Sparkles className="w-2.5 h-2.5 text-[#D4AF37]" />
+              <span>॥ {subhaVivahText} ॥</span>
+              <Sparkles className="w-2.5 h-2.5 text-[#D4AF37]" />
             </div>
           </div>
-        </div>
 
-        <div className="flex justify-center items-center gap-4 text-[#A67C1E]/80 text-xs mt-4">
-          <TutariIcon className="w-8 h-8 opacity-70" />
-          <span className="italic font-marathi-body text-[#7A5C61] font-semibold">{t.invitationGreeting}</span>
-          <TutariIcon className="w-8 h-8 opacity-70 -scale-x-100" />
+          {/* 2. ROYAL COUPLE PORTRAIT ARCHED PHOTO */}
+          <div className="relative z-10 mx-auto w-36 h-44 xs:w-40 xs:h-48 sm:w-44 sm:h-52 my-2.5 rounded-[22px] overflow-hidden border-2 border-[#D4AF37] shadow-[0_8px_25px_rgba(74,14,23,0.3)] bg-[#2B070C] group">
+            <img
+              src={t.story?.image || "/Photo/Traditional/traditional-18.jpg"}
+              alt={`${t.hero?.bride || 'ऋचा'} ${andText} ${t.hero?.groom || 'तुषार'}`}
+              className="w-full h-full object-cover object-[50%_18%] filter contrast-[104%] group-hover:scale-105 transition-transform duration-700"
+              loading="eager"
+            />
+            {/* Soft Ambient Vignette */}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#2B070C]/75 via-transparent to-transparent pointer-events-none" />
+            
+            {/* Inner Golden Hairline Ring */}
+            <div className="absolute inset-1.5 border border-[#D4AF37]/50 rounded-[18px] pointer-events-none" />
+          </div>
+
+          {/* 3. 3D ROYAL WAX SEAL MEDALLION (Overlapping center point) */}
+          <div className="relative z-20 -mt-6 sm:-mt-7 mb-2 flex flex-col items-center">
+            
+            <button
+              onClick={handleOpen}
+              aria-label={openBtnText}
+              className="group relative cursor-pointer focus:outline-none transition-transform duration-300 hover:scale-105 active:scale-95"
+            >
+              {/* Pulsing Golden Aura Halo */}
+              <div className="absolute -inset-3.5 rounded-full bg-gradient-to-tr from-[#D4AF37]/45 via-[#FCF6BA]/50 to-[#AA771C]/30 blur-md opacity-90 group-hover:opacity-100 animate-pulse pointer-events-none" />
+              
+              {/* Outer Carved Golden Beaded Frame */}
+              <div className="relative p-1 rounded-full bg-gradient-to-tr from-[#BF953F] via-[#FCF6BA] to-[#B38728] shadow-[0_8px_25px_rgba(74,14,23,0.45),0_0_0_1.5px_rgba(212,175,55,0.8)]">
+                {/* 3D Wax Seal Rim in Deep Velvet Maroon */}
+                <div className="rounded-full p-0.5 bg-[#2B070C] ring-2 ring-[#D4AF37] shadow-[inset_0_2px_8px_rgba(0,0,0,0.8)]">
+                  <ModernLogo size="hero" lang={lang} theme="dark" />
+                </div>
+              </div>
+
+              {/* Shimmering Wax Ribbon Pill */}
+              <div className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-0.5 rounded-full bg-gradient-to-r from-[#4A0E17] via-[#721B27] to-[#4A0E17] text-[#F3E5AB] border border-[#D4AF37] text-[9px] sm:text-[10px] font-bold tracking-wider shadow-md flex items-center gap-1 group-hover:border-[#FCF6BA] transition-colors">
+                <Sparkles className="w-2.5 h-2.5 text-[#D4AF37]" />
+                <span>{openBtnText}</span>
+                <Sparkles className="w-2.5 h-2.5 text-[#D4AF37]" />
+              </div>
+            </button>
+
+            <p className="text-[9.5px] sm:text-[10.5px] text-[#8A6B3D] font-medium tracking-wide mt-3.5 italic">
+              ({tapHint})
+            </p>
+          </div>
+
+          {/* 4. Grand Couple Typography in Calligraphy */}
+          <div className="relative z-10 my-2 text-center">
+            <div className="text-[9.5px] sm:text-[10px] uppercase tracking-[0.22em] text-[#721B27] font-semibold mb-0.5">
+              {ribbonText}
+            </div>
+
+            <h1 className="font-calligraphy text-2xl xs:text-3xl sm:text-4xl text-[#2B070C] font-bold leading-tight drop-shadow-sm">
+              <span>{t.hero?.bride || t.couple?.bride?.name}</span>
+              <span className="text-[#8A6B3D] font-light text-xl xs:text-2xl sm:text-3xl mx-2 font-serif">
+                {andText}
+              </span>
+              <span>{t.hero?.groom || t.couple?.groom?.name}</span>
+            </h1>
+
+            {/* Traditional Calligraphic Swash Flourish */}
+            <div className="flex justify-center mt-1 opacity-85 animate-sway">
+              <svg viewBox="0 0 200 24" className="w-28 sm:w-36 h-3 text-[#D4AF37]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 12 C45 22 75 2 100 12 C125 22 155 2 190 12 C165 22 135 22 100 12 C65 2 35 2 10 12 Z" fill="currentColor" />
+                <circle cx="100" cy="12" r="2.5" fill="#4A0E17" stroke="#D4AF37" strokeWidth="1" />
+              </svg>
+            </div>
+          </div>
+
+          {/* 5. Auspicious Muhurat Pill Ribbon */}
+          <div className="relative z-10 my-2.5 inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1 rounded-full bg-[#FAF0E4] border border-[#D4AF37]/80 text-[10px] sm:text-[11px] font-semibold text-[#4A0E17] shadow-sm">
+            <span>📅 {t.hero?.dateFull || 'रविवार, दि. २७/१२/२०२६'}</span>
+            <span className="text-[#D4AF37]">•</span>
+            <span>⏰ {t.hero?.time || 'सकाळी १०:३० वा. (शुभमुहूर्त)'}</span>
+          </div>
+
+          {/* 6. Traditional Palace Pavilion Artwork Illustration */}
+          <div className="relative w-full overflow-hidden opacity-80 mt-1 select-none pointer-events-none">
+            <img
+              src="/assets/invitation-palace-bottom.png"
+              alt="Palace Pavilion Art"
+              className="w-40 sm:w-48 mx-auto h-auto block filter contrast-[104%]"
+              loading="lazy"
+            />
+          </div>
+
+          {/* 7. Primary Regal CTA Button */}
+          <div className="relative z-10 mt-2 sm:mt-3 flex flex-col items-center gap-1.5">
+            <button
+              onClick={handleOpen}
+              className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-3 rounded-full bg-gradient-to-r from-[#4A0E17] via-[#6B1422] to-[#4A0E17] text-[#FFFDF9] font-bold text-xs sm:text-sm tracking-wider uppercase shadow-[0_8px_25px_rgba(74,14,23,0.45)] hover:shadow-[0_10px_30px_rgba(74,14,23,0.6)] hover:scale-[1.03] active:scale-98 transition-all duration-300 border border-[#D4AF37] cursor-pointer"
+            >
+              <MailOpen className="w-4 h-4 text-[#F3E5AB] group-hover:rotate-12 transition-transform duration-300" />
+              <span>{openBtnText}</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#D4AF37] group-hover:translate-x-1.5 transition-transform duration-300" />
+            </button>
+
+            {/* Quick Skip Link */}
+            <button
+              onClick={handleOpen}
+              className="text-[10px] text-[#7A6F66] hover:text-[#4A0E17] tracking-wider transition-colors pt-0.5 cursor-pointer underline underline-offset-4"
+            >
+              {skipText}
+            </button>
+          </div>
+
         </div>
 
       </div>
-
-      {/* Gentle indicator to scroll */}
-      <div className="flex flex-col items-center mt-6 text-[#8B6520] text-xs font-semibold">
-        <span>खाली स्क्रोल करा किंवा पत्रिका उघडा</span>
-        <ChevronDown className="w-4 h-4 animate-bounce mt-1" />
-      </div>
-
-    </div>
+    </aside>
   );
 };
+
+export default RoyalEnvelope;

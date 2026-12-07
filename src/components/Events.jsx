@@ -1,5 +1,6 @@
 import React from 'react';
 import { Calendar, Clock, MapPin, Sparkles, CalendarPlus, ExternalLink } from 'lucide-react';
+import { triggerMiniPetalShower } from '../utils/confetti';
 
 export const Events = ({ t, lang }) => {
   const eventList = t.events?.items || t.events || [];
@@ -37,7 +38,7 @@ export const Events = ({ t, lang }) => {
       <div className="absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#D4AF37]/5 blur-3xl" />
 
       <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6">
-        <div className="mb-8 text-center sm:mb-12">
+        <div className="mb-8 text-center sm:mb-12 reveal-on-scroll">
           <div className="mb-2 inline-flex items-center gap-2">
             <span className="h-px w-6 bg-[#D4AF37]" />
             <span className="font-calligraphy text-[11px] font-semibold tracking-[0.22em] text-[#721B27] uppercase sm:text-xs">
@@ -59,7 +60,7 @@ export const Events = ({ t, lang }) => {
           {eventList.map((event, index) => (
             <div
               key={event.id || index}
-              className="mx-auto max-w-[540px] overflow-hidden rounded-[30px] border-[3.5px] border-[#4A0E17] bg-[#F2E7DA] shadow-[0_12px_30px_rgba(58,7,15,0.18)] ring-2 ring-[#D4AF37] ring-inset"
+              className={`mx-auto max-w-[540px] overflow-hidden rounded-[30px] border-[3.5px] border-[#4A0E17] bg-[#F2E7DA] shadow-[0_12px_30px_rgba(58,7,15,0.18)] ring-2 ring-[#D4AF37] ring-inset card-royal-lift reveal-on-scroll reveal-stagger-${(index % 3) + 1}`}
             >
               <div className="relative h-[420px] overflow-hidden sm:h-[500px]">
                 <img
@@ -110,7 +111,8 @@ export const Events = ({ t, lang }) => {
                     href={createGoogleCalendarLink(event)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37] bg-[#FAF6F0] px-3 py-2 text-[10px] font-semibold text-[#2B070C] transition hover:bg-[#4A0E17] hover:text-[#F3E5AB] sm:text-xs"
+                    onClick={(e) => triggerMiniPetalShower(e)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37] bg-[#FAF6F0] px-3 py-2 text-[10px] font-semibold text-[#2B070C] transition hover:bg-[#4A0E17] hover:text-[#F3E5AB] active:scale-95 sm:text-xs"
                   >
                     <CalendarPlus className="h-3.5 w-3.5 text-[#D4AF37]" />
                     <span>{addToCalText}</span>
@@ -120,7 +122,8 @@ export const Events = ({ t, lang }) => {
                     href={t.venue.mapShareUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37] bg-[#FAF6F0] px-3 py-2 text-[10px] font-semibold text-[#2B070C] transition hover:bg-[#4A0E17] hover:text-[#F3E5AB] sm:text-xs"
+                    onClick={(e) => triggerMiniPetalShower(e)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37] bg-[#FAF6F0] px-3 py-2 text-[10px] font-semibold text-[#2B070C] transition hover:bg-[#4A0E17] hover:text-[#F3E5AB] active:scale-95 sm:text-xs"
                   >
                     <ExternalLink className="h-3.5 w-3.5 text-[#D4AF37]" />
                     <span>{viewDirText}</span>

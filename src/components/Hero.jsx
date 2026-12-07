@@ -93,7 +93,7 @@ export const Hero = ({ t, lang }) => {
           </h1>
 
           {/* Calligraphic Flourish Swash Ribbon */}
-          <div className="flex justify-center -mt-0.5 sm:-mt-1 opacity-85">
+          <div className="flex justify-center -mt-0.5 sm:-mt-1 opacity-85 animate-sway">
             <svg viewBox="0 0 300 35" className="w-24 xs:w-28 sm:w-44 h-3 sm:h-5 text-[#D4AF37]" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M20 18 C65 34 110 5 150 18 C190 31 235 2 280 18 C250 34 205 32 150 18 C95 4 48 5 20 18 Z" fill="currentColor" fillOpacity="0.85" />
               <circle cx="150" cy="18" r="3.5" fill="#F3E5AB" stroke="#D4AF37" strokeWidth="1.5" />

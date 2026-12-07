@@ -38,7 +38,7 @@ export const Countdown = ({ t }) => {
       {/* Background Subtle Gold Shimmer */}
       <div className="absolute inset-0 bg-radial-gradient from-[#4A0E17]/40 via-transparent to-transparent pointer-events-none" />
 
-      <div className="max-w-4xl mx-auto px-3 sm:px-6 relative z-10">
+      <div className="max-w-4xl mx-auto px-3 sm:px-6 relative z-10 reveal-on-scroll">
         
         {/* Section Heading */}
         <div className="text-center mb-4 sm:mb-6">
@@ -62,12 +62,15 @@ export const Countdown = ({ t }) => {
           ].map((item, idx) => (
             <div
               key={idx}
-              className="bg-gradient-to-b from-[#3E0A14] to-[#25050A] p-2.5 sm:p-5 rounded-2xl sm:rounded-3xl shadow-[0_6px_25px_rgba(0,0,0,0.4)] border border-[#D4AF37]/40 relative overflow-hidden group hover:border-[#D4AF37] transition-all"
+              className="bg-gradient-to-b from-[#3E0A14] to-[#25050A] p-2.5 sm:p-5 rounded-2xl sm:rounded-3xl shadow-[0_6px_25px_rgba(0,0,0,0.4)] border border-[#D4AF37]/40 relative overflow-hidden group hover:border-[#D4AF37] card-royal-lift transition-all"
             >
               {/* Top Gold Accent Line */}
               <div className="absolute top-0 left-1/2 -translate-x-1/2 w-6 sm:w-10 h-[2px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent group-hover:w-16 transition-all" />
               
-              <div className="text-xl xs:text-2xl sm:text-4xl md:text-5xl font-bold mb-0.5 sm:mb-1 text-[#F3E5AB] tracking-tight font-serif drop-shadow-[0_2px_8px_rgba(212,175,55,0.3)]">
+              <div 
+                key={item.val}
+                className="animate-digit-tick text-xl xs:text-2xl sm:text-4xl md:text-5xl font-bold mb-0.5 sm:mb-1 text-[#F3E5AB] tracking-tight font-serif drop-shadow-[0_2px_8px_rgba(212,175,55,0.3)]"
+              >
                 {String(item.val).padStart(2, '0')}
               </div>
               

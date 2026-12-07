@@ -1,10 +1,11 @@
 import React from 'react';
 import { Calendar, Clock, MapPin, Navigation } from 'lucide-react';
 import { ModernLogo } from './ModernLogo';
+import { triggerMiniPetalShower } from '../utils/confetti';
 
 export const RoyalLagnaPatrika = ({ t, lang = 'mr' }) => {
   return (
-    <div className="relative w-full max-w-[540px] mx-auto my-6 overflow-hidden rounded-[32px] border-[3.5px] border-[#4A0E17] bg-[#F2E7DA] shadow-[0_10px_35px_rgba(58,7,15,0.18)] ring-2 ring-[#D4AF37] ring-inset">
+    <div className="relative w-full max-w-[540px] mx-auto my-6 overflow-hidden rounded-[32px] border-[3.5px] border-[#4A0E17] bg-[#F2E7DA] shadow-[0_10px_35px_rgba(58,7,15,0.18)] ring-2 ring-[#D4AF37] ring-inset card-royal-lift">
       <div className="px-4 py-5 sm:px-8 sm:py-6">
         <div className="rounded-[20px] border-[1.5px] border-[#D4AF37]/80 bg-[#F5EDE2] px-4 py-4 shadow-[inset_0_0_0_1px_rgba(212,175,55,0.15)] sm:px-6">
           <div className="text-center">
@@ -82,7 +83,8 @@ export const RoyalLagnaPatrika = ({ t, lang = 'mr' }) => {
                 href={t.venue.mapShareUrl || 'https://share.google/IAyx67KcyQf00X6VQ'}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37] bg-[#FAF6F0] px-3 py-2 text-[10px] font-semibold text-[#3E0A14] transition hover:bg-[#4A0E17] hover:text-[#F3E5AB] sm:text-xs"
+                onClick={(e) => triggerMiniPetalShower(e)}
+                className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37] bg-[#FAF6F0] px-3 py-2 text-[10px] font-semibold text-[#3E0A14] transition hover:bg-[#4A0E17] hover:text-[#F3E5AB] active:scale-95 sm:text-xs"
               >
                 <MapPin className="h-3.5 w-3.5 text-[#D4AF37]" />
                 <span>{t.venue.name}, आगर</span>
