@@ -12,8 +12,8 @@ export const Footer = memo(({ t, lang = 'mr' }) => {
     const url = window.location.href;
     const baseMessage = t.share?.weddingMessage || 
       (lang === 'mr'
-        ? `💐 ॥ शुभविवाह सोहळा सस्नेह निमंत्रण ॥ 💐\n\nचि. सौ. कां. ऋचा आणि चि. तुषार यांचा शुभविवाह सोहळा रविवार, दि. २७ डिसेंबर २०२६ रोजी दुपारी ३ वा. ३३ मि. रुक्मिणी पॅलेस मंगल कार्यालय, मु. पो. आगर खोरे, ता. जुन्नर, जि. पुणे येथे संपन्न होत आहे.\n\nलग्नपत्रिका व अधिक माहितीसाठी आमची डिजिटल पत्रिका पहा:\n`
-        : `💐 || Wedding Ceremony Cordial Invitation || 💐\n\nRicha & Tushar cordially invite you to their Wedding Ceremony on Sunday, 27th December 2026 at 3:33 PM at Rukmini Palace Mangal Karyalay, At/Po. Agar Khore, Tal. Junnar, Dist. Pune.\n\nView our wedding invitation here:\n`);
+        ? `💐 ॥ ऋतबंध • शुभविवाह सोहळा सस्नेह निमंत्रण ॥ 💐\n\nचि. सौ. कां. ऋचा आणि चि. तुषार यांचा शुभविवाह सोहळा रविवार, दि. २७ डिसेंबर २०२६ रोजी दुपारी ३ वा. ३३ मि. रुक्मिणी पॅलेस मंगल कार्यालय, मु. पो. आगर खोरे, ता. जुन्नर, जि. पुणे येथे संपन्न होत आहे.\n\nलग्नपत्रिका व अधिक माहितीसाठी आमची डिजिटल पत्रिका पहा:\n`
+        : `💐 || Rutabandha • Wedding Ceremony Cordial Invitation || 💐\n\nRicha & Tushar cordially invite you to their Wedding Ceremony on Sunday, 27th December 2026 at 3:33 PM at Rukmini Palace Mangal Karyalay, At/Po. Agar Khore, Tal. Junnar, Dist. Pune.\n\nView our wedding invitation here:\n`);
     const fullText = encodeURIComponent(`${baseMessage}${url}`);
     window.open(`https://wa.me/?text=${fullText}`, '_blank');
   };

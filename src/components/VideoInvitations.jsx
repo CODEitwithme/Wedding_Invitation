@@ -188,8 +188,8 @@ export function VideoInvitations({ lang = 'mr' }) {
         <a
           href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
             (lang === 'mr'
-              ? '🌸 शुभविवाह निमंत्रण - ऋचा आणि तुषार! आमचे विशेष लग्नपत्रिका व्हिडिओ येथे पहा: '
-              : '🌸 Wedding Invitation - Richa & Tushar! Watch our animated wedding videos here: ') +
+              ? '🌸 ऋतबंध • शुभविवाह निमंत्रण - ऋचा आणि तुषार! आमचे विशेष लग्नपत्रिका व्हिडिओ येथे पहा: '
+              : '🌸 Rutabandha • Wedding Invitation - Richa & Tushar! Watch our animated wedding videos here: ') +
             (typeof window !== 'undefined' ? window.location.href : '')
           )}`}
           target="_blank"
