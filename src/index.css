@@ -28,7 +28,7 @@
   }
 
   body {
-    font-family: 'Yatra One', 'Eczar', 'Noto Sans Marathi', 'Outfit', sans-serif;
+    font-family: 'Noto Sans Marathi', 'Tiro Devanagari Marathi', 'Outfit', sans-serif;
     overflow-x: hidden;
     background-color: #FAF6F0;
     color: #2B070C;
@@ -39,30 +39,59 @@
     background-position: 0 0, 12px 12px;
   }
 
-  /* Titles & Important Text: AMS Akruti Calligraphy Style (Rozha One / Tillana) */
+  /* Titles & Important Text: Crisp Calligraphic Marathi Serif (Eczar / Tiro Devanagari Marathi) */
   h1, h2, h3, .font-serif, .font-serif-marathi, .font-calligraphy, .font-ams-akruti {
-    font-family: 'Rozha One', 'Tillana', 'Tiro Devanagari Marathi', Georgia, serif !important;
+    font-family: 'Eczar', 'Tiro Devanagari Marathi', 'Noto Sans Marathi', Georgia, serif !important;
     font-weight: 700;
-    letter-spacing: 0.02em;
+    letter-spacing: 0;
   }
 
-  /* Rest of Marathi Text: AMS Aaditya / शब्दमाला Calligraphy Style (Yatra One / Eczar) */
+  /* Body & UI Text: Clean Connected Devanagari (Noto Sans Marathi / Tiro Devanagari Marathi) */
   p, span, a, button, label, input, select, textarea, .font-body-calligraphy, .font-ams-aaditya {
-    font-family: 'Yatra One', 'Eczar', 'Noto Sans Marathi', 'Outfit', sans-serif;
-    letter-spacing: 0.015em;
+    font-family: 'Noto Sans Marathi', 'Tiro Devanagari Marathi', 'Outfit', sans-serif;
+    letter-spacing: 0;
   }
 
   .font-ams-akruti {
-    font-family: 'Rozha One', 'Tillana', 'Tiro Devanagari Marathi', Georgia, serif !important;
+    font-family: 'Eczar', 'Tiro Devanagari Marathi', 'Noto Sans Marathi', Georgia, serif !important;
   }
 
   .font-ams-aaditya {
-    font-family: 'Yatra One', 'Eczar', 'Noto Sans Marathi', 'Outfit', sans-serif !important;
+    font-family: 'Noto Sans Marathi', 'Tiro Devanagari Marathi', 'Outfit', sans-serif !important;
   }
 
   .font-flourish {
-    font-family: 'Tillana', 'Rozha One', cursive;
+    font-family: 'Eczar', 'Tillana', 'Tiro Devanagari Marathi', serif;
   }
+}
+
+/* Devanagari / Marathi scripts must never have positive letter-spacing,
+   as tracking splits the shirorekha bar and breaks conjuncts (जोडाक्षरे). */
+html[lang="mr"] *,
+html[lang="mr"] [class*="tracking-"] {
+  letter-spacing: 0 !important;
+  font-feature-settings: "kern" 1, "liga" 1, "clig" 1;
+  font-variant-ligatures: normal;
+}
+
+html[lang="en"] h1,
+html[lang="en"] h2,
+html[lang="en"] h3,
+html[lang="en"] .font-serif,
+html[lang="en"] .font-calligraphy {
+  font-family: 'Cormorant Garamond', 'Cinzel', Georgia, serif !important;
+}
+
+html[lang="en"] p,
+html[lang="en"] span,
+html[lang="en"] a,
+html[lang="en"] button,
+html[lang="en"] label,
+html[lang="en"] input,
+html[lang="en"] select,
+html[lang="en"] textarea,
+html[lang="en"] .font-body-calligraphy {
+  font-family: 'Outfit', 'Cormorant Garamond', sans-serif;
 }
 
 /* Calligraphic Swash Ribbon Underline (Like AMS Akruti) */

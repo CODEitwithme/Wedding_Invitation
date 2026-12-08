@@ -106,22 +106,22 @@
 }
 
 .shree-ganesh-title {
-  font-family: 'Rozha One', 'Noto Serif Devanagari', 'Tillana', serif;
+  font-family: 'Eczar', 'Tiro Devanagari Marathi', 'Noto Sans Marathi', serif;
   font-size: clamp(0.95rem, 3.2vw, 1.25rem);
   font-weight: 700;
   color: #631722;
-  letter-spacing: 0.16em;
+  letter-spacing: 0;
   text-transform: uppercase;
   margin-bottom: 2px;
   text-shadow: 0 1px 1px rgba(255, 255, 255, 0.7);
 }
 
 .akshata-nimantran-subtitle {
-  font-family: 'Rozha One', 'Yatra One', 'Noto Serif Devanagari', serif;
+  font-family: 'Noto Sans Marathi', 'Tiro Devanagari Marathi', sans-serif;
   font-size: clamp(0.72rem, 2.2vw, 0.88rem);
   font-weight: 600;
   color: #8C6D37;
-  letter-spacing: 0.14em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
@@ -176,40 +176,40 @@
 }
 
 .person-salutation {
-  font-family: 'Yatra One', 'Noto Serif Devanagari', sans-serif;
+  font-family: 'Noto Sans Marathi', 'Tiro Devanagari Marathi', sans-serif;
   font-size: clamp(0.72rem, 2.2vw, 0.84rem);
   font-weight: 700;
   color: #721B27;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   display: block;
 }
 
 .person-name {
-  font-family: 'Rozha One', 'Noto Serif Devanagari', serif;
+  font-family: 'Eczar', 'Tiro Devanagari Marathi', 'Noto Sans Marathi', serif;
   font-size: clamp(1.65rem, 5.5vw, 2.35rem);
   font-weight: 700;
   color: #2B070C;
   line-height: 1.15;
   margin-top: 2px;
   margin-bottom: 4px;
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
   text-shadow: 0 1px 1px rgba(255, 255, 255, 0.6);
 }
 
 .person-parents {
-  font-family: 'Yatra One', 'Noto Serif Devanagari', sans-serif;
+  font-family: 'Noto Sans Marathi', 'Tiro Devanagari Marathi', sans-serif;
   font-size: clamp(0.75rem, 2.4vw, 0.88rem);
   font-weight: 600;
   color: #362C28;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 .person-address {
-  font-family: 'Yatra One', 'Noto Serif Devanagari', sans-serif;
+  font-family: 'Noto Sans Marathi', 'Tiro Devanagari Marathi', sans-serif;
   font-size: clamp(0.68rem, 2vw, 0.78rem);
   color: #7A6F66;
   margin-top: 2px;
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
 /* Auspicious Shubhmangal Savdhan Divider */
@@ -235,10 +235,10 @@
   background-color: #4A0E17;
   color: #F3E5AB;
   border: 1px solid #D4AF37;
-  font-family: 'Rozha One', 'Noto Serif Devanagari', serif;
+  font-family: 'Eczar', 'Tiro Devanagari Marathi', 'Noto Sans Marathi', serif;
   font-size: clamp(0.68rem, 2vw, 0.8rem);
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0;
   text-transform: uppercase;
   box-shadow: 0 2px 6px rgba(74, 14, 23, 0.2);
 }
@@ -251,21 +251,21 @@
 }
 
 .invitee-connector {
-  font-family: 'Yatra One', 'Noto Serif Devanagari', sans-serif;
+  font-family: 'Noto Sans Marathi', 'Tiro Devanagari Marathi', sans-serif;
   font-size: clamp(0.7rem, 2.1vw, 0.82rem);
   font-weight: 600;
   color: #721B27;
-  letter-spacing: 0.16em;
+  letter-spacing: 0;
   text-transform: uppercase;
   display: block;
 }
 
 .ceremony-main-title {
-  font-family: 'Rozha One', 'Noto Serif Devanagari', serif;
+  font-family: 'Eczar', 'Tiro Devanagari Marathi', 'Noto Sans Marathi', serif;
   font-size: clamp(1.2rem, 3.8vw, 1.65rem);
   font-weight: 700;
   color: #2B070C;
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
   margin-top: 3px;
   margin-bottom: 8px;
 }
@@ -281,7 +281,7 @@
   background: linear-gradient(135deg, #4A0E17 0%, #36070E 100%);
   color: #F3E5AB;
   border: 1px solid #D4AF37;
-  font-family: 'Yatra One', 'Noto Serif Devanagari', sans-serif;
+  font-family: 'Noto Sans Marathi', 'Tiro Devanagari Marathi', sans-serif;
   font-size: clamp(0.72rem, 2.2vw, 0.84rem);
   font-weight: 700;
   box-shadow: 0 3px 10px rgba(74, 14, 23, 0.25);
@@ -297,7 +297,7 @@
   background-color: #FFFDF9;
   border: 1px solid #D4AF37;
   color: #3E0A14;
-  font-family: 'Yatra One', 'Noto Serif Devanagari', sans-serif;
+  font-family: 'Noto Sans Marathi', 'Tiro Devanagari Marathi', sans-serif;
   font-size: clamp(0.7rem, 2.1vw, 0.82rem);
   font-weight: 600;
   text-decoration: none;
@@ -313,7 +313,7 @@
 }
 
 .venue-address-text {
-  font-family: 'Yatra One', 'Noto Serif Devanagari', sans-serif;
+  font-family: 'Noto Sans Marathi', 'Tiro Devanagari Marathi', sans-serif;
   font-size: clamp(0.65rem, 1.9vw, 0.74rem);
   color: #7A6F66;
   margin-top: 4px;
@@ -330,11 +330,11 @@
 }
 
 .family-invitation-text {
-  font-family: 'Yatra One', 'Noto Serif Devanagari', sans-serif;
+  font-family: 'Noto Sans Marathi', 'Tiro Devanagari Marathi', sans-serif;
   font-size: clamp(0.7rem, 2.1vw, 0.82rem);
   font-weight: 600;
   color: #721B27;
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
   margin-bottom: 10px;
 }
 
@@ -355,7 +355,7 @@
   background-color: rgba(255, 253, 249, 0.8);
   border: 1px solid rgba(212, 175, 55, 0.6);
   color: #2B070C;
-  font-family: 'Yatra One', 'Noto Serif Devanagari', sans-serif;
+  font-family: 'Noto Sans Marathi', 'Tiro Devanagari Marathi', sans-serif;
   font-size: clamp(0.66rem, 1.9vw, 0.76rem);
   text-decoration: none;
   transition: all 0.2s ease;

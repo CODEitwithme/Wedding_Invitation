@@ -20,7 +20,7 @@ export const Footer = memo(({ t, lang = 'mr' }) => {
 
   const invitationBadge = t.common?.cordialInvitation || (lang === 'mr' ? '॥ सस्नेह निमंत्रण ॥' : '॥ CORDIAL INVITATION ॥');
   const shareBtnText = t.footer?.shareWhatsAppBtn || (lang === 'mr' ? 'WhatsApp वर निमंत्रण शेअर करा' : 'Share on WhatsApp');
-  const flowerBtnText = t.footer?.flowerBtn || t.common?.flowerBtn || (lang === 'mr' ? 'अक्षता व आशीर्वाद 🌸' : 'Shower Petals 🌸');
+  const flowerBtnText = t.footer?.flowerBtn || t.common?.flowerBtn || (lang === 'mr' ? 'अक्षता व आशिर्वाद 🌸' : 'Shower Petals 🌸');
   const backToTopText = t.footer?.backToTop || (lang === 'mr' ? 'सुरुवातीस जा (Back to Top)' : 'Back to Top');
   const madeWithText = t.common?.madeWith || 'Made with';
   const forCoupleText = t.common?.forCouple || (lang === 'mr' ? 'ऋचा आणि तुषार यांच्यासाठी • २०२६' : 'for Richa & Tushar • 2026');

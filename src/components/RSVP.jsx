@@ -22,7 +22,7 @@ export const RSVP = ({ t, lang = 'mr' }) => {
   const handleWhatsAppWish = () => {
     const text = encodeURIComponent(
       lang === 'mr'
-        ? `💐 ॥ सस्नेह शुभाशीर्वाद ॥ 💐\n\nप्रिय ऋचा आणि तुषार,\n\n${formData.wish ? formData.wish : 'शुभविवाह सोहळ्याच्या हार्दिक शुभेच्छा! आपले भावी वैवाहिक जीवन सुख, समृद्धी आणि आनंदाने परिपूर्ण जावो हीच सदिच्छा!'}\n\n- सस्नेह: ${formData.name || 'आप्तेष्ट'}`
+        ? `💐 ॥ सस्नेह शुभाशिर्वाद ॥ 💐\n\nप्रिय ऋचा आणि तुषार,\n\n${formData.wish ? formData.wish : 'शुभविवाह सोहळ्याच्या हार्दिक शुभेच्छा! आपले भावी वैवाहिक जीवन सुख, समृद्धी आणि आनंदाने परिपूर्ण जावो हीच सदिच्छा!'}\n\n- सस्नेह: ${formData.name || 'आप्तेष्ट'}`
         : `💐 || Warmest Wedding Blessings || 💐\n\nDear Richa & Tushar,\n\n${formData.wish ? formData.wish : 'Wishing you a lifetime of love, joy, and togetherness on your wedding day!'}\n\n- From: ${formData.name || 'Well-wisher'}`
     );
     window.open(`https://wa.me/?text=${text}`, '_blank');
@@ -46,7 +46,7 @@ export const RSVP = ({ t, lang = 'mr' }) => {
           <div className="inline-flex items-center gap-2 mb-2">
             <span className="h-[1px] w-6 bg-[#D4AF37]" />
             <span className="text-[11px] sm:text-xs tracking-[0.3em] uppercase text-[#721B27] font-semibold font-calligraphy">
-              {t.rsvp?.badge || (lang === 'mr' ? '॥ उपस्थिती व शुभाशीर्वाद ॥' : '॥ RSVP & Blessings ॥')}
+              {t.rsvp?.badge || (lang === 'mr' ? '॥ उपस्थिती व शुभाशिर्वाद ॥' : '॥ RSVP & Blessings ॥')}
             </span>
             <span className="h-[1px] w-6 bg-[#D4AF37]" />
           </div>
@@ -154,7 +154,7 @@ export const RSVP = ({ t, lang = 'mr' }) => {
                   rows="3"
                   value={formData.wish}
                   onChange={(e) => setFormData({ ...formData, wish: e.target.value })}
-                  placeholder={lang === 'mr' ? 'ऋचा आणि तुषार यांच्या भावी वाटचालीस आपले मंगल आशीर्वाद येथे लिहा...' : 'Write your warm blessings for Richa & Tushar here...'}
+                  placeholder={lang === 'mr' ? 'ऋचा आणि तुषार यांच्या भावी वाटचालीस आपले मंगल आशिर्वाद येथे लिहा...' : 'Write your warm blessings for Richa & Tushar here...'}
                   className="w-full px-4 py-2.5 sm:py-3 rounded-xl bg-[#FAF6F0] border border-[#D4AF37]/50 text-[#2B070C] placeholder:text-[#A89A8E] focus:outline-none focus:border-[#721B27] focus:ring-1 focus:ring-[#721B27]"
                 />
               </div>
