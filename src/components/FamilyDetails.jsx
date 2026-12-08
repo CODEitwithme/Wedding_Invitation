@@ -42,9 +42,9 @@ export const FamilyDetails = ({ t }) => {
       {/* Decorative Bottom Royal Ganapati Artwork */}
       <div className="invitation-palace-bottom py-3">
         <img
-          src="/assets/ganapati-royal.jpg"
+          src="/assets/ganapati-royal.png"
           alt="Shree Ganesh Royal Illustration"
-          className="w-56 sm:w-64 mx-auto h-auto block mix-blend-multiply filter contrast-[104%]"
+          className="w-56 sm:w-64 mx-auto h-auto block drop-shadow-[0_2px_8px_rgba(74,14,23,0.12)]"
           loading="lazy"
         />
       </div>

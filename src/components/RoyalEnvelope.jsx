@@ -273,11 +273,12 @@ export const RoyalEnvelope = memo(({ t, lang = 'mr', onOpen }) => {
           </div>
 
           {/* 6. Traditional Royal Ganapati Artwork Illustration */}
-          <div className="relative w-full overflow-hidden mt-1.5 mb-1 select-none pointer-events-none">
+          <div className="relative w-full my-2 select-none pointer-events-none flex items-center justify-center">
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.16)_0%,transparent_68%)] pointer-events-none" />
             <img
-              src="/assets/ganapati-royal.jpg"
+              src="/assets/ganapati-royal.png"
               alt="Shree Ganesh Royal Illustration"
-              className="w-48 sm:w-56 mx-auto h-auto block mix-blend-multiply filter contrast-[104%]"
+              className="relative w-52 sm:w-64 mx-auto h-auto block drop-shadow-[0_2px_8px_rgba(74,14,23,0.12)]"
               loading="eager"
               decoding="async"
             />
