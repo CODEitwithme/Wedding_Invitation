@@ -17,7 +17,7 @@ export const RoyalEnvelope = memo(({ t, lang = 'mr', onOpen }) => {
   }, [isDismissed]);
 
   const andText = t.common?.and || (lang === 'mr' ? 'आणि' : '&');
-  const brandName = t.common?.brandName || (lang === 'mr' ? 'ऋतबंध' : 'Rutabandha');
+  const brandName = t.common?.brandName || (lang === 'mr' ? 'ऋतबंध' : 'Ritabandh');
   const invocation = t.hero?.invocation || t.common?.shreeGanesh || '॥ श्री गणेशाय नमः ॥';
   const openBtnText = lang === 'mr' ? 'पत्रिका उघडा' : 'Open Invitation';
   const tapHint = lang === 'mr' ? 'निमंत्रण पाहण्यासाठी स्पर्श करावा' : 'Tap the royal seal to open';

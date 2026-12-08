@@ -39,7 +39,7 @@ export const Header = memo(({ lang, setLang, t, isPlaying, toggleMusic }) => {
   const musicPauseText = t.common?.musicPause || t.musicPause || 'Pause Music';
   const musicPlayText = t.common?.musicPlay || t.musicPlay || 'Play Music';
   const andText = t.common?.and || (lang === 'mr' ? 'आणि' : '&');
-  const brandName = t.common?.brandName || (lang === 'mr' ? 'ऋतबंध' : 'Rutabandha');
+  const brandName = t.common?.brandName || (lang === 'mr' ? 'ऋतबंध' : 'Ritabandh');
   const subhaVivahText = t.common?.subhaVivah || t.hero?.eventTitle || '॥ शुभविवाह ॥';
 
   return (
