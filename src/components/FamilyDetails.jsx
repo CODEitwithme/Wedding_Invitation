@@ -39,12 +39,12 @@ export const FamilyDetails = ({ t }) => {
         </div>
       </div>
 
-      {/* Decorative Bottom Palace Pavilion & Royal Elephants */}
-      <div className="invitation-palace-bottom">
+      {/* Decorative Bottom Royal Ganapati Artwork */}
+      <div className="invitation-palace-bottom py-3">
         <img
-          src="/assets/invitation-palace-bottom.png"
-          alt="Royal Palace Pavilion and Auspicious Inward-Facing Elephants"
-          className="w-full h-auto block filter contrast-[104%]"
+          src="/assets/ganapati-royal.jpg"
+          alt="Shree Ganesh Royal Illustration"
+          className="w-56 sm:w-64 mx-auto h-auto block mix-blend-multiply filter contrast-[104%]"
           loading="lazy"
         />
       </div>

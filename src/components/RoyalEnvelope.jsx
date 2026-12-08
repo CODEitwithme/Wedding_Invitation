@@ -272,13 +272,13 @@ export const RoyalEnvelope = memo(({ t, lang = 'mr', onOpen }) => {
             <span>⏰ {t.hero?.time || 'दुपारी ३ वा. ३३ मि. (शुभमुहूर्त)'}</span>
           </div>
 
-          {/* 6. Traditional Palace Pavilion Artwork Illustration */}
-          <div className="relative w-full overflow-hidden opacity-80 mt-1 select-none pointer-events-none">
+          {/* 6. Traditional Royal Ganapati Artwork Illustration */}
+          <div className="relative w-full overflow-hidden mt-1.5 mb-1 select-none pointer-events-none">
             <img
-              src="/assets/invitation-palace-bottom.png"
-              alt="Palace Pavilion Art"
-              className="w-40 sm:w-48 mx-auto h-auto block filter contrast-[104%]"
-              loading="lazy"
+              src="/assets/ganapati-royal.jpg"
+              alt="Shree Ganesh Royal Illustration"
+              className="w-48 sm:w-56 mx-auto h-auto block mix-blend-multiply filter contrast-[104%]"
+              loading="eager"
               decoding="async"
             />
           </div>
