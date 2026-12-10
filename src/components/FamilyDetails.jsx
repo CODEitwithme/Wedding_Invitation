@@ -10,8 +10,8 @@ import { Phone } from 'lucide-react';
 export const FamilyDetails = ({ t }) => {
   const familyBlessing = t.story?.invitationBlessing || t.footer?.families || 'निमंत्रक: समस्त बनकर परिवार व समस्त हजारे परिवार आणि आप्तेष्ट.';
   const contacts = t.venue?.contacts?.list || [
-    { name: 'श्री. सुरेश बनकर', role: 'वधू पिता', phone: '+919800000000' },
-    { name: 'श्री. तुकाराम हजारे', role: 'वर पिता', phone: '+919800000001' }
+    { name: 'श्री. सुरेश बनकर', role: 'वधू पिता', phone: '+919860586718' },
+    { name: 'श्री. तुकाराम हजारे', role: 'वर पिता', phone: '+919860971549' }
   ];
 
   return (
