@@ -112,22 +112,11 @@
       }
     ]
   },
-  "bhojan": {
-    "badge": "॥ Royal Wedding Feast ॥",
-    "title": "Bhojan Samarambh",
-    "subtitle": "A warm celebration of togetherness, hospitality & traditional Pangat",
+  "lunch": {
+    "title": "Lunch Time",
+    "time": "12:00 PM – 3:00 PM",
     "date": "Sunday, 27th December 2026",
-    "time": "12:00 PM to 3:00 PM",
-    "timeNote": "Wedding Feast before the Shubh Muhurat",
-    "venue": "Rukmini Palace Mangal Karyalay, Agar Khore (Wedding Venue)",
-    "quote": "Join our families for a traditional Maharashtrian wedding feast before the auspicious 3:33 PM Muhurat. Your gracious presence will make our celebration complete.",
-    "timeline": [
-      { "label": "Haldi Ceremony", "time": "10:00 AM", "active": false },
-      { "label": "Bhojan Samarambh", "time": "12:00 – 3:00 PM", "active": true },
-      { "label": "Wedding Muhurat", "time": "3:33 PM", "active": false }
-    ],
-    "addToCalendar": "Add Feast to Calendar",
-    "viewDirections": "Directions (Maps)"
+    "venue": "Rukmini Palace Mangal Karyalay, Agar Khore"
   },
   "venue": {
     "badge": "॥ Venue & Location ॥",

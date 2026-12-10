@@ -5,7 +5,7 @@ import { Hero } from './components/Hero';
 import { Countdown } from './components/Countdown';
 import { Story } from './components/Story';
 import { Events } from './components/Events';
-import { BhojanSamarambh } from './components/BhojanSamarambh';
+import { LunchInvitation } from './components/LunchInvitation';
 import { Venue } from './components/Venue';
 import { Gallery } from './components/Gallery';
 import { Footer } from './components/Footer';
@@ -101,8 +101,8 @@ export function App() {
       {/* Ceremonies Timeline (समारंभ) */}
       <Events t={t} lang={lang} />
 
-      {/* Royal Pangat / Wedding Feast (भोजन समारंभ) */}
-      <BhojanSamarambh t={t} lang={lang} />
+      {/* Minimal Lunch Time Invitation */}
+      <LunchInvitation t={t} lang={lang} />
 
       {/* Venue & Family Contacts (कार्यस्थळ व संपर्क) */}
       <Venue t={t} lang={lang} />
