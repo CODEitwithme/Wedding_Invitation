@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef, memo } from 'react';
+import React, { useState, useEffect, useRef, useCallback, memo } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   X,
   ZoomIn,
@@ -9,7 +10,9 @@ import {
   Pause,
   Maximize2,
   Sparkles,
-  SlidersHorizontal
+  SlidersHorizontal,
+  Volume2,
+  VolumeX
 } from 'lucide-react';
 import { triggerAkshataShower } from '../utils/confetti';
 
@@ -342,12 +345,27 @@ const toMarathiNum = (num) => {
   return String(num).padStart(2, '0').split('').map(d => devanagariDigits[parseInt(d)] || d).join('');
 };
 
-export const Gallery = memo(({ t, lang = 'mr' }) => {
+const REEL_AUDIO_SRC = encodeURI('/assets/Din Shagna Da Lyrical Video Phillauri Anushka Sharma, Diljit Dosanjh Jasleen Royal.mp3');
+const REEL_AUDIO_START_SEC = 45;
+
+const getReelMotionPreset = (index) => {
+  const presets = [
+    { initial: { scale: 1, x: '0%' }, animate: { scale: 1.07, x: '0%' } },
+    { initial: { scale: 1.07, x: '0%' }, animate: { scale: 1, x: '0%' } },
+    { initial: { scale: 1.06, x: '1.5%' }, animate: { scale: 1.06, x: '-1.5%' } },
+    { initial: { scale: 1.06, x: '-1.5%' }, animate: { scale: 1.06, x: '1.5%' } },
+  ];
+  return presets[index % presets.length];
+};
+
+export const Gallery = memo(({ t, lang = 'mr', onReelPlay }) => {
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const [lightboxSource, setLightboxSource] = useState('mosaic'); // 'mosaic' or 'carousel'
   const [viewMode, setViewMode] = useState('mosaic'); // 'mosaic' or 'carousel'
   const [carouselIndex, setCarouselIndex] = useState(0);
   const [isPlayingSlideshow, setIsPlayingSlideshow] = useState(false);
+  const [isReelMuted, setIsReelMuted] = useState(false);
+  const [reelAudioFailed, setReelAudioFailed] = useState(false);
   const [showAllPhotos, setShowAllPhotos] = useState(false);
   const [touchStart, setTouchStart] = useState(null);
   const [touchEnd, setTouchEnd] = useState(null);
@@ -355,6 +373,7 @@ export const Gallery = memo(({ t, lang = 'mr' }) => {
   const lightboxPhotos = lightboxSource === 'carousel' ? horizontalReelPhotos : blendedPhotos;
 
   const thumbnailContainerRef = useRef(null);
+  const reelAudioRef = useRef(null);
 
   const andText = t.common?.and || (lang === 'mr' ? 'आणि' : '&');
   const badgeText = t.gallery?.badge || (lang === 'mr' ? '॥ क्षणचित्रे ॥' : '॥ Precious Moments ॥');
@@ -373,17 +392,91 @@ export const Gallery = memo(({ t, lang = 'mr' }) => {
     if (isPlayingSlideshow && viewMode === 'carousel') {
       timer = setInterval(() => {
         setCarouselIndex((prev) => (prev + 1) % horizontalReelPhotos.length);
-      }, 3500);
+      }, 4000);
     }
     return () => clearInterval(timer);
   }, [isPlayingSlideshow, viewMode]);
 
-  // Center active thumbnail in ribbon
+  const ensureStartOffset = useCallback((audio) => {
+    if (!audio || audio.readyState < 1) return;
+    if (audio.currentTime < REEL_AUDIO_START_SEC) {
+      const target = audio.duration && audio.duration > REEL_AUDIO_START_SEC ? REEL_AUDIO_START_SEC : 0;
+      if (target > 0) {
+        audio.currentTime = target;
+      }
+    }
+  }, []);
+
+  const playReelAudioFromOffset = useCallback((audio) => {
+    if (!audio) return;
+    onReelPlay?.();
+    audio.volume = 0.6;
+    audio.muted = false;
+    ensureStartOffset(audio);
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise
+        .then(() => ensureStartOffset(audio))
+        .catch((err) => console.warn('Reel audio play blocked:', err));
+    }
+  }, [onReelPlay, ensureStartOffset]);
+
+  // Pause reel audio whenever slideshow stops or user leaves carousel mode
+  useEffect(() => {
+    const audio = reelAudioRef.current;
+    if (!audio) return;
+    audio.volume = 0.6;
+    audio.muted = isReelMuted;
+
+    if ((!isPlayingSlideshow || viewMode !== 'carousel' || isReelMuted) && !audio.paused) {
+      audio.pause();
+    }
+  }, [isPlayingSlideshow, viewMode, isReelMuted]);
+
+  const toggleReelSlideshow = useCallback((e) => {
+    e?.stopPropagation();
+    const next = !isPlayingSlideshow;
+    setIsPlayingSlideshow(next);
+
+    const audio = reelAudioRef.current;
+    if (!audio || reelAudioFailed) return;
+
+    if (next && !isReelMuted) {
+      playReelAudioFromOffset(audio);
+    } else if (!next && !audio.paused) {
+      audio.pause();
+    }
+  }, [isPlayingSlideshow, isReelMuted, reelAudioFailed, playReelAudioFromOffset]);
+
+  const toggleReelMute = useCallback((e) => {
+    e?.stopPropagation();
+    const nextMuted = !isReelMuted;
+    setIsReelMuted(nextMuted);
+
+    const audio = reelAudioRef.current;
+    if (!audio) return;
+    audio.muted = nextMuted;
+
+    if (!nextMuted && isPlayingSlideshow && viewMode === 'carousel' && !reelAudioFailed) {
+      playReelAudioFromOffset(audio);
+    } else if (nextMuted && !audio.paused) {
+      audio.pause();
+    }
+  }, [isReelMuted, isPlayingSlideshow, viewMode, reelAudioFailed, playReelAudioFromOffset]);
+
+  // Center active thumbnail inside its own container only (never scroll the main page)
   useEffect(() => {
     if (viewMode === 'carousel' && thumbnailContainerRef.current) {
-      const activeThumb = thumbnailContainerRef.current.children[carouselIndex];
-      if (activeThumb) {
-        activeThumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      const container = thumbnailContainerRef.current;
+      const activeThumb = container.children[carouselIndex];
+      if (!activeThumb) return;
+
+      if (container.scrollWidth > container.clientWidth) {
+        const targetLeft = activeThumb.offsetLeft - container.clientWidth / 2 + activeThumb.offsetWidth / 2;
+        container.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+      } else if (container.scrollHeight > container.clientHeight) {
+        const targetTop = activeThumb.offsetTop - container.clientHeight / 2 + activeThumb.offsetHeight / 2;
+        container.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
       }
     }
   }, [carouselIndex, viewMode]);
@@ -435,11 +528,29 @@ export const Gallery = memo(({ t, lang = 'mr' }) => {
   };
 
   return (
-    <section id="gallery" className="py-14 sm:py-20 bg-[#FAF6F0] border-t border-[#D4AF37]/30 relative overflow-hidden">
+    <section id="gallery" className="py-10 sm:py-14 bg-[#FAF6F0] border-t border-[#D4AF37]/30 relative overflow-hidden">
+      <audio
+        ref={reelAudioRef}
+        src={REEL_AUDIO_SRC}
+        preload="metadata"
+        onLoadedMetadata={(e) => ensureStartOffset(e.currentTarget)}
+        onCanPlay={(e) => {
+          if (e.currentTarget.paused) {
+            ensureStartOffset(e.currentTarget);
+          }
+        }}
+        onEnded={(e) => {
+          const audio = e.currentTarget;
+          audio.currentTime = REEL_AUDIO_START_SEC;
+          audio.play().catch(() => {});
+        }}
+        onError={() => setReelAudioFailed(true)}
+      />
+
       <div className="max-w-6xl mx-auto px-3 sm:px-6 relative z-10">
 
         {/* Section Header */}
-        <div className="text-center mb-8 sm:mb-12 reveal-on-scroll">
+        <div className="text-center mb-6 sm:mb-9 reveal-on-scroll">
           <div className="inline-flex items-center gap-2 mb-2">
             <span className="h-[1px] w-6 bg-[#D4AF37]" />
             <span className="text-[11px] sm:text-xs tracking-[0.3em] uppercase text-[#721B27] font-semibold font-calligraphy">
@@ -462,7 +573,10 @@ export const Gallery = memo(({ t, lang = 'mr' }) => {
         {/* Modern Interactive View Selector (Lookbook Mosaic vs Cinematic Reel) */}
         <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-8 sm:mb-10">
           <button
-            onClick={() => setViewMode('mosaic')}
+            onClick={() => {
+              setIsPlayingSlideshow(false);
+              setViewMode('mosaic');
+            }}
             className={`inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${viewMode === 'mosaic'
               ? 'bg-[#4A0E17] text-[#F3E5AB] border border-[#D4AF37] shadow-[0_4px_16px_rgba(74,14,23,0.3)]'
               : 'bg-[#FFFDF9] text-[#4A3C37] border border-[#D4AF37]/40 hover:border-[#D4AF37]'
@@ -475,7 +589,10 @@ export const Gallery = memo(({ t, lang = 'mr' }) => {
           <button
             onClick={() => {
               setViewMode('carousel');
-              setIsPlayingSlideshow(false);
+              setIsPlayingSlideshow(true);
+              if (!isReelMuted && !reelAudioFailed) {
+                playReelAudioFromOffset(reelAudioRef.current);
+              }
             }}
             className={`inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${viewMode === 'carousel'
               ? 'bg-[#4A0E17] text-[#F3E5AB] border border-[#D4AF37] shadow-[0_4px_16px_rgba(74,14,23,0.3)]'
@@ -549,19 +666,36 @@ export const Gallery = memo(({ t, lang = 'mr' }) => {
           </div>
         )}
 
-        {/* VIEW MODE 2: CINEMATIC SHOWCASE CAROUSEL (EXCLUSIVE WIDESCREEN HORIZONTAL PHOTOS - ZERO SIDE GAPS) */}
+        {/* VIEW MODE 2: CINEMATIC SHOWCASE CAROUSEL (Single column on <lg, Stage + Playlist Split on lg+) */}
         {viewMode === 'carousel' && (
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-4xl lg:max-w-6xl mx-auto lg:grid lg:grid-cols-12 lg:gap-6 lg:items-start">
             {/* Main Stage */}
-            <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_12px_45px_rgba(74,14,23,0.25)] border-2 border-[#D4AF37]/60 bg-[#160205] aspect-[16/10] sm:aspect-[16/9] flex items-center justify-center group">
+            <div className="lg:col-span-8 relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_12px_45px_rgba(74,14,23,0.25)] border-2 border-[#D4AF37]/60 bg-[#160205] aspect-[16/10] sm:aspect-[16/9] flex items-center justify-center group">
 
-              <img
-                key={horizontalReelPhotos[carouselIndex].src}
-                src={horizontalReelPhotos[carouselIndex].src}
-                alt={lang === 'mr' ? horizontalReelPhotos[carouselIndex].titleMr : horizontalReelPhotos[carouselIndex].titleEn}
-                className="w-full h-full object-cover filter contrast-[102%] animate-ken-burns"
-                decoding="async"
-              />
+              {/* Effect 1 & 2: Silky Crossfade Transitions + Alternating Ken Burns Film Motion */}
+              <AnimatePresence mode="sync" initial={false}>
+                {(() => {
+                  const currentPhoto = horizontalReelPhotos[carouselIndex];
+                  const motionPreset = getReelMotionPreset(carouselIndex);
+                  return (
+                    <motion.img
+                      key={currentPhoto.src}
+                      src={currentPhoto.src}
+                      alt={lang === 'mr' ? currentPhoto.titleMr : currentPhoto.titleEn}
+                      initial={{ opacity: 0, ...motionPreset.initial }}
+                      animate={{ opacity: 1, ...motionPreset.animate }}
+                      exit={{ opacity: 0 }}
+                      transition={{
+                        opacity: { duration: 0.85, ease: 'easeInOut' },
+                        scale: { duration: 4.4, ease: 'easeOut' },
+                        x: { duration: 4.4, ease: 'easeOut' },
+                      }}
+                      className="absolute inset-0 w-full h-full object-cover filter contrast-[102%] will-change-transform"
+                      decoding="async"
+                    />
+                  );
+                })()}
+              </AnimatePresence>
 
               {/* Navigation Arrows */}
               <button
@@ -569,7 +703,7 @@ export const Gallery = memo(({ t, lang = 'mr' }) => {
                   e.stopPropagation();
                   setCarouselIndex((prev) => (prev - 1 + horizontalReelPhotos.length) % horizontalReelPhotos.length);
                 }}
-                className="absolute left-2 sm:left-5 top-[42%] sm:top-1/2 -translate-y-1/2 w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-[#2B070C]/80 backdrop-blur-md text-[#F3E5AB] border border-[#D4AF37]/60 hover:bg-[#4A0E17] hover:scale-105 shadow-md flex items-center justify-center transition-all cursor-pointer"
+                className="absolute left-2 sm:left-5 top-[42%] sm:top-1/2 -translate-y-1/2 z-10 w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-[#2B070C]/80 backdrop-blur-md text-[#F3E5AB] border border-[#D4AF37]/60 hover:bg-[#4A0E17] hover:scale-105 shadow-md flex items-center justify-center transition-all cursor-pointer"
                 aria-label="Previous image"
               >
                 <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6 text-[#D4AF37]" />
@@ -580,32 +714,52 @@ export const Gallery = memo(({ t, lang = 'mr' }) => {
                   e.stopPropagation();
                   setCarouselIndex((prev) => (prev + 1) % horizontalReelPhotos.length);
                 }}
-                className="absolute right-2 sm:right-5 top-[42%] sm:top-1/2 -translate-y-1/2 w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-[#2B070C]/80 backdrop-blur-md text-[#F3E5AB] border border-[#D4AF37]/60 hover:bg-[#4A0E17] hover:scale-105 shadow-md flex items-center justify-center transition-all cursor-pointer"
+                className="absolute right-2 sm:right-5 top-[42%] sm:top-1/2 -translate-y-1/2 z-10 w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-[#2B070C]/80 backdrop-blur-md text-[#F3E5AB] border border-[#D4AF37]/60 hover:bg-[#4A0E17] hover:scale-105 shadow-md flex items-center justify-center transition-all cursor-pointer"
                 aria-label="Next image"
               >
                 <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 text-[#D4AF37]" />
               </button>
 
               {/* Bottom Caption Gradient Banner */}
-              <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#140204]/95 via-[#140204]/60 to-transparent p-2.5 sm:p-6 text-white flex items-center justify-between gap-2">
-                <div className="min-w-0 flex-1">
-                  <h3 className="font-calligraphy text-sm sm:text-2xl font-bold text-[#FFFDF9] leading-tight truncate">
-                    {lang === 'mr' ? horizontalReelPhotos[carouselIndex].titleMr : horizontalReelPhotos[carouselIndex].titleEn}
-                  </h3>
-                  <p className="text-[9.5px] sm:text-xs text-[#EADFC9] tracking-wider sm:tracking-widest uppercase mt-0.5 sm:mt-1 font-body-calligraphy truncate">
-                    {t.hero.bride} {andText} {t.hero.groom} • {t.hero.eventTitle}
-                  </p>
-                </div>
+              <div className="absolute bottom-0 inset-x-0 z-10 bg-gradient-to-t from-[#140204]/95 via-[#140204]/60 to-transparent p-2.5 sm:p-6 text-white flex items-center justify-between gap-2">
+                {/* Effect 4: Animated Caption Reveal */}
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={horizontalReelPhotos[carouselIndex].id}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
+                    className="min-w-0 flex-1"
+                  >
+                    <h3 className="font-calligraphy text-sm sm:text-2xl font-bold text-[#FFFDF9] leading-tight truncate">
+                      {lang === 'mr' ? horizontalReelPhotos[carouselIndex].titleMr : horizontalReelPhotos[carouselIndex].titleEn}
+                    </h3>
+                    <p className="text-[9.5px] sm:text-xs text-[#EADFC9] tracking-wider sm:tracking-widest uppercase mt-0.5 sm:mt-1 font-body-calligraphy truncate">
+                      {t.hero.bride} {andText} {t.hero.groom} • {t.hero.eventTitle}
+                    </p>
+                  </motion.div>
+                </AnimatePresence>
 
                 <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                  {/* Reel Song Mute / Unmute */}
+                  {!reelAudioFailed && (
+                    <button
+                      onClick={toggleReelMute}
+                      className="p-2 sm:p-2.5 rounded-full bg-white/15 backdrop-blur-md hover:bg-white/30 text-white transition-all cursor-pointer"
+                      title={isReelMuted ? (lang === 'mr' ? 'गाणे सुरू करा' : 'Unmute Din Shagna Da') : (lang === 'mr' ? 'आवाज बंद करा' : 'Mute Reel Music')}
+                      aria-label={isReelMuted ? 'Unmute reel music' : 'Mute reel music'}
+                    >
+                      {isReelMuted ? <VolumeX className="w-4 h-4 text-[#EADFC9]/80" /> : <Volume2 className="w-4 h-4 text-[#D4AF37]" />}
+                    </button>
+                  )}
+
                   {/* Play / Pause Slideshow */}
                   <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setIsPlayingSlideshow(!isPlayingSlideshow);
-                    }}
+                    onClick={toggleReelSlideshow}
                     className="p-2 sm:p-2.5 rounded-full bg-white/15 backdrop-blur-md hover:bg-white/30 text-white transition-all cursor-pointer"
                     title={isPlayingSlideshow ? 'Pause' : 'Play Slideshow'}
+                    aria-label={isPlayingSlideshow ? 'Pause slideshow' : 'Play slideshow'}
                   >
                     {isPlayingSlideshow ? <Pause className="w-4 h-4 text-[#D4AF37]" /> : <Play className="w-4 h-4" />}
                   </button>
@@ -618,6 +772,7 @@ export const Gallery = memo(({ t, lang = 'mr' }) => {
                     }}
                     className="p-2 sm:p-2.5 rounded-full bg-white/15 backdrop-blur-md hover:bg-white/30 text-white transition-all cursor-pointer"
                     title="Fullscreen"
+                    aria-label="Fullscreen"
                   >
                     <Maximize2 className="w-4 h-4" />
                   </button>
@@ -625,28 +780,36 @@ export const Gallery = memo(({ t, lang = 'mr' }) => {
               </div>
             </div>
 
-            {/* Widescreen Horizontal Thumbnail Ribbon Below */}
+            {/* Widescreen Horizontal Thumbnail Ribbon Below (<lg) / Moments Playlist Sidebar (lg+) */}
             <div
               ref={thumbnailContainerRef}
-              className="flex items-center gap-2.5 overflow-x-auto py-4 px-2 mt-3 scrollbar-none"
+              className="relative flex items-center gap-2.5 overflow-x-auto py-4 px-2 mt-3 scrollbar-none lg:col-span-4 lg:flex-col lg:items-stretch lg:mt-0 lg:p-3 lg:rounded-2xl lg:bg-[#F5EDE2] lg:border-2 lg:border-[#D4AF37]/50 lg:max-h-[430px] lg:overflow-y-auto lg:shadow-sm"
               style={{ scrollSnapType: 'x mandatory' }}
             >
               {horizontalReelPhotos.map((photo, index) => (
                 <button
                   key={photo.id}
                   onClick={() => setCarouselIndex(index)}
-                  className={`relative shrink-0 snap-center w-20 h-14 sm:w-28 sm:h-18 rounded-xl overflow-hidden transition-all duration-300 cursor-pointer ${carouselIndex === index
-                    ? 'ring-2 ring-[#D4AF37] ring-offset-2 ring-offset-[#FAF7F2] scale-105 shadow-md'
-                    : 'opacity-55 hover:opacity-90 hover:scale-100'
+                  className={`relative shrink-0 snap-center w-20 h-14 sm:w-28 sm:h-18 lg:w-full lg:h-auto lg:p-2 lg:flex lg:items-center lg:gap-3 lg:text-left rounded-xl overflow-hidden transition-all duration-300 cursor-pointer ${carouselIndex === index
+                    ? 'ring-2 ring-[#D4AF37] ring-offset-2 ring-offset-[#FAF7F2] scale-105 lg:scale-100 lg:ring-offset-0 lg:bg-[#4A0E17] lg:text-[#F3E5AB] shadow-md'
+                    : 'opacity-55 hover:opacity-90 hover:scale-100 lg:opacity-85 lg:bg-[#FFFDF9]/80 lg:hover:bg-[#FFFDF9] lg:border lg:border-[#D4AF37]/30'
                     }`}
                 >
                   <img
                     src={photo.src}
                     alt={lang === 'mr' ? photo.titleMr : photo.titleEn}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full lg:w-20 lg:h-14 lg:rounded-lg lg:shrink-0 object-cover"
                     loading="lazy"
                     decoding="async"
                   />
+                  <div className="hidden lg:block min-w-0 flex-1">
+                    <p className={`font-calligraphy text-xs font-bold truncate ${carouselIndex === index ? 'text-[#FFFDF9]' : 'text-[#2B070C]'}`}>
+                      {lang === 'mr' ? photo.titleMr : photo.titleEn}
+                    </p>
+                    <p className={`text-[10px] mt-0.5 truncate ${carouselIndex === index ? 'text-[#D4AF37]' : 'text-[#7A6F66]'}`}>
+                      {lang === 'mr' ? photo.tagMr : photo.tagEn}
+                    </p>
+                  </div>
                 </button>
               ))}
             </div>

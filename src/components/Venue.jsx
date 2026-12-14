@@ -55,9 +55,9 @@ export const Venue = memo(({ t, lang }) => {
   const whatsappBtnText = t.contacts?.whatsappBtn || 'WhatsApp';
 
   return (
-    <section id="venue" className="relative overflow-hidden border-t border-[#D4AF37]/30 bg-[#FAF6F0] py-14 sm:py-20">
-      <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6">
-        <div className="mb-8 text-center sm:mb-12 reveal-on-scroll">
+    <section id="venue" className="relative overflow-hidden border-t border-[#D4AF37]/30 bg-[#FAF6F0] py-10 sm:py-14">
+      <div className="relative z-10 mx-auto max-w-4xl lg:max-w-6xl px-4 sm:px-6">
+        <div className="mb-6 text-center sm:mb-9 reveal-on-scroll">
           <div className="mb-2 inline-flex items-center gap-2">
             <span className="h-px w-6 bg-[#D4AF37]" />
             <span className="font-calligraphy text-[11px] font-semibold tracking-[0.22em] text-[#721B27] uppercase sm:text-xs">
@@ -75,7 +75,8 @@ export const Venue = memo(({ t, lang }) => {
           </p>
         </div>
 
-        <div className="mx-auto max-w-[620px] overflow-hidden rounded-[30px] border-[3.5px] border-[#4A0E17] bg-[#F2E7DA] shadow-[0_10px_35px_rgba(58,7,15,0.18)] ring-2 ring-[#D4AF37] ring-inset card-royal-lift reveal-on-scroll reveal-stagger-1">
+        <div className="lg:grid lg:grid-cols-12 lg:gap-8 lg:items-center">
+        <div className="mx-auto max-w-[620px] lg:max-w-none lg:col-span-7 overflow-hidden rounded-[30px] border-[3.5px] border-[#4A0E17] bg-[#F2E7DA] shadow-[0_10px_35px_rgba(58,7,15,0.18)] ring-2 ring-[#D4AF37] ring-inset card-royal-lift reveal-on-scroll reveal-stagger-1">
           <div className="px-4 py-4 sm:px-6 sm:py-6">
             <div className="rounded-[22px] border-[1.5px] border-[#D4AF37]/80 bg-[#F5EDE2] p-3 shadow-[inset_0_0_0_1px_rgba(212,175,55,0.12)] sm:p-5">
               <div className="relative h-56 overflow-hidden rounded-[18px] border border-[#D4AF37]/50 bg-[#FAF6F0] sm:h-72">
@@ -159,7 +160,7 @@ export const Venue = memo(({ t, lang }) => {
         </div>
 
         {contactList.length > 0 && (
-          <div className="mx-auto mt-8 max-w-[620px] rounded-[26px] border-[3px] border-[#4A0E17] bg-[#F2E7DA] p-4 shadow-[0_10px_30px_rgba(58,7,15,0.12)] ring-2 ring-[#D4AF37] ring-inset sm:p-6 reveal-on-scroll reveal-stagger-2">
+          <div className="mx-auto mt-8 max-w-[620px] lg:mt-0 lg:max-w-none lg:col-span-5 rounded-[26px] border-[3px] border-[#4A0E17] bg-[#F2E7DA] p-4 shadow-[0_10px_30px_rgba(58,7,15,0.12)] ring-2 ring-[#D4AF37] ring-inset sm:p-6 reveal-on-scroll reveal-stagger-2">
             <div className="mb-5 text-center">
               <div className="mb-2 inline-flex items-center gap-2">
                 <span className="h-px w-6 bg-[#D4AF37]" />
@@ -173,7 +174,7 @@ export const Venue = memo(({ t, lang }) => {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-1">
               {contactList.map((contact, idx) => (
                 <div
                   key={idx}
@@ -212,6 +213,7 @@ export const Venue = memo(({ t, lang }) => {
             </div>
           </div>
         )}
+        </div>
       </div>
     </section>
   );

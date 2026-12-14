@@ -13,7 +13,7 @@ export const Footer = memo(({ t, lang = 'mr' }) => {
     const baseMessage = t.share?.weddingMessage || 
       (lang === 'mr'
         ? `💐 ॥ ऋतबंध • शुभविवाह सोहळा सस्नेह निमंत्रण ॥ 💐\n\nचि. सौ. कां. ऋचा आणि चि. तुषार यांचा शुभविवाह सोहळा रविवार, दि. २७ डिसेंबर २०२६ रोजी दुपारी ३ वा. ३३ मि. रुक्मिणी पॅलेस मंगल कार्यालय, मु. पो. आगर खोरे, ता. जुन्नर, जि. पुणे येथे संपन्न होत आहे.\n\nलग्नपत्रिका व अधिक माहितीसाठी आमची डिजिटल पत्रिका पहा:\n`
-        : `💐 || Ritabandh • Wedding Ceremony Cordial Invitation || 💐\n\nRicha & Tushar cordially invite you to their Wedding Ceremony on Sunday, 27th December 2026 at 3:33 PM at Rukmini Palace Mangal Karyalay, At/Po. Agar Khore, Tal. Junnar, Dist. Pune.\n\nView our wedding invitation here:\n`);
+        : `💐 || Ritubandh • Wedding Ceremony Cordial Invitation || 💐\n\nRicha & Tushar cordially invite you to their Wedding Ceremony on Sunday, 27th December 2026 at 3:33 PM at Rukmini Palace Mangal Karyalay, At/Po. Agar Khore, Tal. Junnar, Dist. Pune.\n\nView our wedding invitation here:\n`);
     const fullText = encodeURIComponent(`${baseMessage}${url}`);
     window.open(`https://wa.me/?text=${fullText}`, '_blank');
   };
@@ -58,7 +58,7 @@ export const Footer = memo(({ t, lang = 'mr' }) => {
         <div className="flex items-center justify-center gap-3 mb-3 text-[#D4AF37]">
           <span className="h-[1px] w-8 sm:w-16 bg-gradient-to-r from-transparent to-[#D4AF37]" />
           <span className="font-calligraphy text-xs sm:text-sm tracking-[0.25em] text-[#F3E5AB] uppercase">
-            {t.common?.brandName || (lang === 'mr' ? 'ऋतबंध' : 'Ritabandh')} • {invitationBadge}
+            {t.common?.brandName || (lang === 'mr' ? 'ऋतबंध' : 'Ritubandh')} • {invitationBadge}
           </span>
           <span className="h-[1px] w-8 sm:w-16 bg-gradient-to-l from-transparent to-[#D4AF37]" />
         </div>

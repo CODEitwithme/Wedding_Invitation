@@ -25,13 +25,20 @@ export const useScrollReveal = (selector = '.reveal-on-scroll') => {
         });
       },
       {
-        threshold: 0.05,
-        rootMargin: '0px 0px -10px 0px',
+        threshold: 0.01,
+        rootMargin: '80px 0px 80px 0px',
       }
     );
 
     const elements = document.querySelectorAll(selector);
-    elements.forEach((el) => observer.observe(el));
+    elements.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= window.innerHeight + 80) {
+        el.classList.add('is-revealed');
+      } else {
+        observer.observe(el);
+      }
+    });
 
     return () => {
       elements.forEach((el) => observer.unobserve(el));

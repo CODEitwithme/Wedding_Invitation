@@ -17,7 +17,7 @@ export const RoyalEnvelope = memo(({ t, lang = 'mr', onOpen }) => {
   }, [isDismissed]);
 
   const andText = t.common?.and || (lang === 'mr' ? 'आणि' : '&');
-  const brandName = t.common?.brandName || (lang === 'mr' ? 'ऋतबंध' : 'Ritabandh');
+  const brandName = t.common?.brandName || (lang === 'mr' ? 'ऋतबंध' : 'Ritubandh');
   const invocation = t.hero?.invocation || t.common?.shreeGanesh || '॥ श्री गणेशाय नमः ॥';
   const openBtnText = lang === 'mr' ? 'पत्रिका उघडा' : 'Open Invitation';
   const tapHint = lang === 'mr' ? 'निमंत्रण पाहण्यासाठी स्पर्श करावा' : 'Tap the royal seal to open';
@@ -47,7 +47,7 @@ export const RoyalEnvelope = memo(({ t, lang = 'mr', onOpen }) => {
   return (
     <aside 
       aria-label="Wedding Invitation Envelope"
-      className={`fixed inset-0 z-50 flex justify-center items-start p-3 sm:p-6 bg-[#160205] transition-opacity duration-700 select-none overflow-y-auto overflow-x-hidden ${
+      className={`fixed inset-0 z-50 flex justify-center items-start lg:items-center p-3 sm:p-6 bg-[#160205] transition-opacity duration-700 select-none overflow-y-auto overflow-x-hidden ${
         isOpening ? 'opacity-0 scale-105 pointer-events-none' : 'opacity-100'
       }`}
     >
@@ -93,10 +93,10 @@ export const RoyalEnvelope = memo(({ t, lang = 'mr', onOpen }) => {
       {/* 4. Ambient Warm Spotlight Glow on Envelope */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-[#D4AF37]/10 rounded-full blur-[100px] pointer-events-none" />
 
-      {/* 5. DESKTOP FLANKING PHOTO 1 (LEFT SIDE) */}
-      <div className="hidden xl:flex flex-col items-center absolute left-8 2xl:left-20 top-1/2 -translate-y-1/2 z-10 pointer-events-none -rotate-3 transition-transform duration-700 hover:rotate-0">
-        <div className="p-2.5 rounded-2xl bg-gradient-to-b from-[#FFFDF9] via-[#FAF5ED] to-[#F5ECE0] border-2 border-[#D4AF37] shadow-[0_20px_50px_rgba(0,0,0,0.65),0_0_25px_rgba(212,175,55,0.2)] max-w-[240px]">
-          <div className="w-[210px] h-[290px] rounded-xl overflow-hidden border border-[#D4AF37]/60 bg-[#2B070C]">
+      {/* 5 & 6. Side flanking photos only on ultra-wide 2xl screens where extra space exists */}
+      <div className="hidden 2xl:flex flex-col items-center absolute left-10 top-1/2 -translate-y-1/2 z-10 pointer-events-none -rotate-3 transition-transform duration-700 hover:rotate-0">
+        <div className="p-2.5 rounded-2xl bg-gradient-to-b from-[#FFFDF9] via-[#FAF5ED] to-[#F5ECE0] border-2 border-[#D4AF37] shadow-[0_20px_50px_rgba(0,0,0,0.65),0_0_25px_rgba(212,175,55,0.2)] max-w-[210px]">
+          <div className="w-[184px] h-[250px] rounded-xl overflow-hidden border border-[#D4AF37]/60 bg-[#2B070C]">
             <img
               src="/Photo/Traditional/envelope-flank-left.jpg"
               alt="Richa & Tushar Traditional Moment"
@@ -116,10 +116,9 @@ export const RoyalEnvelope = memo(({ t, lang = 'mr', onOpen }) => {
         </div>
       </div>
 
-      {/* 6. DESKTOP FLANKING PHOTO 2 (RIGHT SIDE) */}
-      <div className="hidden xl:flex flex-col items-center absolute right-8 2xl:right-20 top-1/2 -translate-y-1/2 z-10 pointer-events-none rotate-3 transition-transform duration-700 hover:rotate-0">
-        <div className="p-2.5 rounded-2xl bg-gradient-to-b from-[#FFFDF9] via-[#FAF5ED] to-[#F5ECE0] border-2 border-[#D4AF37] shadow-[0_20px_50px_rgba(0,0,0,0.65),0_0_25px_rgba(212,175,55,0.2)] max-w-[240px]">
-          <div className="w-[210px] h-[290px] rounded-xl overflow-hidden border border-[#D4AF37]/60 bg-[#2B070C]">
+      <div className="hidden 2xl:flex flex-col items-center absolute right-10 top-1/2 -translate-y-1/2 z-10 pointer-events-none rotate-3 transition-transform duration-700 hover:rotate-0">
+        <div className="p-2.5 rounded-2xl bg-gradient-to-b from-[#FFFDF9] via-[#FAF5ED] to-[#F5ECE0] border-2 border-[#D4AF37] shadow-[0_20px_50px_rgba(0,0,0,0.65),0_0_25px_rgba(212,175,55,0.2)] max-w-[210px]">
+          <div className="w-[184px] h-[250px] rounded-xl overflow-hidden border border-[#D4AF37]/60 bg-[#2B070C]">
             <img
               src="/Photo/Traditional/envelope-flank-right.jpg"
               alt="Richa & Tushar Traditional Grace"
@@ -139,8 +138,8 @@ export const RoyalEnvelope = memo(({ t, lang = 'mr', onOpen }) => {
         </div>
       </div>
 
-      {/* 7. MASTER ROYAL MAHARASHTRIAN ENVELOPE CARD (CENTER) */}
-      <div className="relative z-20 w-full max-w-[480px] sm:max-w-[520px] my-auto bg-gradient-to-b from-[#FFFDF9] via-[#FAF4EA] to-[#F5EADB] border-[3.5px] border-[#4A0E17] rounded-[32px] sm:rounded-[38px] shadow-[0_25px_70px_rgba(0,0,0,0.7),0_0_0_1.5px_rgba(212,175,55,0.7),inset_0_0_35px_rgba(212,175,55,0.12)] overflow-hidden transition-all duration-500 text-center ring-2 ring-[#D4AF37] ring-inset foil-shimmer">
+      {/* 7. MASTER ROYAL MAHARASHTRIAN ENVELOPE CARD (Vertical on <lg, Bi-Fold Horizontal Folder on lg+) */}
+      <div className="relative z-20 w-full max-w-[480px] sm:max-w-[520px] lg:max-w-[880px] my-auto bg-gradient-to-b from-[#FFFDF9] via-[#FAF4EA] to-[#F5EADB] border-[3.5px] border-[#4A0E17] rounded-[32px] sm:rounded-[38px] shadow-[0_25px_70px_rgba(0,0,0,0.7),0_0_0_1.5px_rgba(212,175,55,0.7),inset_0_0_35px_rgba(212,175,55,0.12)] overflow-hidden transition-all duration-500 text-center ring-2 ring-[#D4AF37] ring-inset foil-shimmer">
         
         {/* TOP DECORATIVE SECTION: Royal Paithani Zari Header Band */}
         <div className="relative w-full py-2.5 sm:py-3 px-3 sm:px-4 bg-gradient-to-r from-[#2B070C] via-[#4A0E17] to-[#2B070C] border-b-2 border-[#D4AF37] flex items-center justify-between gap-2">
@@ -155,12 +154,15 @@ export const RoyalEnvelope = memo(({ t, lang = 'mr', onOpen }) => {
           <span className="text-[#D4AF37] text-xs shrink-0">❖</span>
         </div>
 
-        {/* INVITATION CONTENT CONTAINER */}
-        <div className="px-4 py-4 sm:px-7 sm:py-6 relative z-10">
+        {/* INVITATION CONTENT CONTAINER: Single column on <lg, 2-wing bi-fold grid on lg+ */}
+        <div className="px-4 py-4 sm:px-7 sm:py-6 lg:px-8 lg:py-6 relative z-10 lg:grid lg:grid-cols-12 lg:grid-rows-[auto_auto_auto_auto_auto_auto] lg:gap-x-8 lg:items-center">
           
           {/* Ornate Inner Double Hairline Frame */}
           <div className="absolute inset-2.5 border border-[#D4AF37]/40 rounded-[24px] sm:rounded-[28px] pointer-events-none" />
           
+          {/* Desktop Center Bi-Fold Spine Divider */}
+          <div className="hidden lg:block absolute top-6 bottom-6 left-[42%] w-px bg-gradient-to-b from-transparent via-[#D4AF37]/45 to-transparent pointer-events-none" />
+
           {/* Corner Filigree Gems */}
           <span className="absolute top-3.5 left-3.5 text-[#D4AF37] text-xs">❖</span>
           <span className="absolute top-3.5 right-3.5 text-[#D4AF37] text-xs">❖</span>
@@ -168,7 +170,7 @@ export const RoyalEnvelope = memo(({ t, lang = 'mr', onOpen }) => {
           <span className="absolute bottom-3.5 right-3.5 text-[#D4AF37] text-xs">❖</span>
 
           {/* 1. Auspicious Shree Ganesh Icon & Title */}
-          <div className="relative z-10 flex flex-col items-center mb-2">
+          <div className="relative z-10 flex flex-col items-center mb-2 lg:col-start-6 lg:col-span-7 lg:row-start-1 lg:mb-1.5">
             <div className="w-9 h-9 sm:w-10 sm:h-10 mb-1 p-1 rounded-full bg-[#FAF0E4] border border-[#D4AF37]/60 shadow-sm flex items-center justify-center">
               <img
                 src="/assets/ganesh-symbol.png"
@@ -193,8 +195,8 @@ export const RoyalEnvelope = memo(({ t, lang = 'mr', onOpen }) => {
             </div>
           </div>
 
-          {/* 2. ROYAL COUPLE PORTRAIT ARCHED PHOTO */}
-          <div className="relative z-10 mx-auto w-40 h-52 xs:w-44 xs:h-56 sm:w-52 sm:h-64 my-2.5 rounded-[22px] overflow-hidden border-2 border-[#D4AF37] shadow-[0_8px_25px_rgba(74,14,23,0.3)] bg-[#2B070C]">
+          {/* 2. ROYAL COUPLE PORTRAIT ARCHED PHOTO (Left Wing on lg+) */}
+          <div className="relative z-10 mx-auto w-40 h-52 xs:w-44 xs:h-56 sm:w-52 sm:h-64 my-2.5 lg:col-start-1 lg:col-span-5 lg:row-start-1 lg:row-span-6 lg:w-full lg:max-w-[300px] lg:h-[400px] lg:my-0 rounded-[22px] overflow-hidden border-2 border-[#D4AF37] shadow-[0_8px_25px_rgba(74,14,23,0.3)] bg-[#2B070C]">
             <img
               src="/Photo/Traditional/envelope-portrait.jpg"
               alt={`${t.hero?.bride || 'ऋचा'} ${andText} ${t.hero?.groom || 'तुषार'}`}
@@ -210,8 +212,8 @@ export const RoyalEnvelope = memo(({ t, lang = 'mr', onOpen }) => {
             <div className="absolute inset-1.5 border border-[#D4AF37]/50 rounded-[18px] pointer-events-none" />
           </div>
 
-          {/* 3. 3D ROYAL WAX SEAL MEDALLION (Overlapping center point) */}
-          <div className="relative z-20 -mt-6 sm:-mt-7 mb-2 flex flex-col items-center">
+          {/* 3. 3D ROYAL WAX SEAL MEDALLION */}
+          <div className="relative z-20 -mt-6 sm:-mt-7 mb-2 lg:col-start-6 lg:col-span-7 lg:row-start-2 lg:mt-2 lg:mb-1.5 flex flex-col items-center">
             
             <button
               onClick={handleOpen}
@@ -243,7 +245,7 @@ export const RoyalEnvelope = memo(({ t, lang = 'mr', onOpen }) => {
           </div>
 
           {/* 4. Grand Couple Typography in Calligraphy */}
-          <div className="relative z-10 my-2 text-center">
+          <div className="relative z-10 my-2 lg:col-start-6 lg:col-span-7 lg:row-start-3 lg:my-1 text-center">
             <div className="text-[9.5px] sm:text-[10px] uppercase tracking-[0.22em] text-[#721B27] font-semibold mb-0.5">
               {ribbonText}
             </div>
@@ -266,26 +268,26 @@ export const RoyalEnvelope = memo(({ t, lang = 'mr', onOpen }) => {
           </div>
 
           {/* 5. Auspicious Muhurat Pill Ribbon */}
-          <div className="relative z-10 my-2.5 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-3.5 py-1.5 rounded-2xl sm:rounded-full bg-[#FAF0E4] border border-[#D4AF37]/80 text-[10px] sm:text-[11px] font-semibold text-[#4A0E17] shadow-sm max-w-full">
+          <div className="relative z-10 my-2.5 lg:col-start-6 lg:col-span-7 lg:row-start-4 lg:justify-self-center lg:my-1.5 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-3.5 py-1.5 rounded-2xl sm:rounded-full bg-[#FAF0E4] border border-[#D4AF37]/80 text-[10px] sm:text-[11px] font-semibold text-[#4A0E17] shadow-sm max-w-full">
             <span>📅 {t.hero?.dateFull || 'रविवार, दि. २७/१२/२०२६'}</span>
             <span className="text-[#D4AF37] hidden sm:inline">•</span>
             <span>⏰ {t.hero?.time || 'दुपारी ३ वा. ३३ मि. (शुभमुहूर्त)'}</span>
           </div>
 
           {/* 6. Traditional Royal Ganapati Artwork Illustration */}
-          <div className="relative w-full my-2 select-none pointer-events-none flex items-center justify-center">
+          <div className="relative w-full my-2 lg:col-start-6 lg:col-span-7 lg:row-start-5 lg:my-1 select-none pointer-events-none flex items-center justify-center">
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.16)_0%,transparent_68%)] pointer-events-none" />
             <img
               src="/assets/ganapati-royal.png"
               alt="Shree Ganesh Royal Illustration"
-              className="relative w-52 sm:w-64 mx-auto h-auto block drop-shadow-[0_2px_8px_rgba(74,14,23,0.12)]"
+              className="relative w-52 sm:w-64 lg:w-44 mx-auto h-auto block drop-shadow-[0_2px_8px_rgba(74,14,23,0.12)]"
               loading="eager"
               decoding="async"
             />
           </div>
 
           {/* 7. Primary Regal CTA Button */}
-          <div className="relative z-10 mt-2 sm:mt-3 flex flex-col items-center gap-1.5">
+          <div className="relative z-10 mt-2 sm:mt-3 lg:col-start-6 lg:col-span-7 lg:row-start-6 lg:mt-1.5 flex flex-col items-center gap-1.5">
             <button
               onClick={handleOpen}
               className="group relative w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-3 rounded-full bg-gradient-to-r from-[#4A0E17] via-[#6B1422] to-[#4A0E17] text-[#FFFDF9] font-bold text-xs sm:text-sm tracking-wider uppercase shadow-[0_8px_25px_rgba(74,14,23,0.45)] hover:shadow-[0_10px_30px_rgba(74,14,23,0.6)] hover:scale-[1.03] active:scale-98 transition-all duration-300 border border-[#D4AF37] cursor-pointer"

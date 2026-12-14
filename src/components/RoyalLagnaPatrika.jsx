@@ -5,7 +5,7 @@ import { triggerMiniPetalShower } from '../utils/confetti';
 
 export const RoyalLagnaPatrika = ({ t, lang = 'mr' }) => {
   return (
-    <div className="relative w-full max-w-[540px] mx-auto my-6 overflow-hidden rounded-[26px] sm:rounded-[32px] border-[3px] sm:border-[3.5px] border-[#4A0E17] bg-[#F2E7DA] shadow-[0_10px_35px_rgba(58,7,15,0.18)] ring-2 ring-[#D4AF37] ring-inset card-royal-lift">
+    <div className="relative w-full max-w-[540px] lg:max-w-[840px] mx-auto my-6 overflow-hidden rounded-[26px] sm:rounded-[32px] border-[3px] sm:border-[3.5px] border-[#4A0E17] bg-[#F2E7DA] shadow-[0_10px_35px_rgba(58,7,15,0.18)] ring-2 ring-[#D4AF37] ring-inset card-royal-lift">
       <div className="px-2.5 py-3.5 sm:px-8 sm:py-6">
         <div className="rounded-[18px] sm:rounded-[20px] border-[1.5px] border-[#D4AF37]/80 bg-[#F5EDE2] px-3 py-4 shadow-[inset_0_0_0_1px_rgba(212,175,55,0.15)] sm:px-6">
           <div className="text-center">
@@ -21,7 +21,7 @@ export const RoyalLagnaPatrika = ({ t, lang = 'mr' }) => {
             <ModernLogo size="sm" lang={lang} theme="light" />
           </div>
 
-          <div className="mt-4 rounded-[18px] sm:rounded-[20px] border-[1.5px] border-[#D4AF37] bg-[#FFFDF9]/90 px-3 py-3.5 shadow-[0_3px_12px_rgba(74,14,23,0.05)] sm:px-5 sm:py-5">
+          <div className="mt-4 rounded-[18px] sm:rounded-[20px] border-[1.5px] border-[#D4AF37] bg-[#FFFDF9]/90 px-3 py-3.5 shadow-[0_3px_12px_rgba(74,14,23,0.05)] sm:px-5 sm:py-5 lg:px-8 lg:py-7 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-6">
             <div className="text-center">
               <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#721B27] sm:text-xs">
                 {t.couple.bride.salutation}
@@ -37,12 +37,12 @@ export const RoyalLagnaPatrika = ({ t, lang = 'mr' }) => {
               </p>
             </div>
 
-            <div className="my-3 flex items-center justify-center gap-2">
-              <span className="h-px flex-1 max-w-[40px] sm:max-w-[64px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent" />
+            <div className="my-3 lg:my-0 flex items-center justify-center gap-2 lg:flex-col">
+              <span className="h-px flex-1 max-w-[40px] sm:max-w-[64px] lg:max-w-none lg:flex-none lg:w-px lg:h-10 bg-gradient-to-r lg:bg-gradient-to-b from-transparent via-[#D4AF37] to-transparent" />
               <span className="shrink-0 rounded-full bg-[#4A0E17] px-3 py-1 text-[9px] font-bold tracking-[0.1em] sm:tracking-[0.12em] text-[#F3E5AB] sm:text-[10px]">
                 {t.common?.shubhmangalSavdhan || '॥ शुभमंगल सावधान ॥'}
               </span>
-              <span className="h-px flex-1 max-w-[40px] sm:max-w-[64px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent" />
+              <span className="h-px flex-1 max-w-[40px] sm:max-w-[64px] lg:max-w-none lg:flex-none lg:w-px lg:h-10 bg-gradient-to-r lg:bg-gradient-to-b from-transparent via-[#D4AF37] to-transparent" />
             </div>
 
             <div className="text-center">

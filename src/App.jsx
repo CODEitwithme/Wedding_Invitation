@@ -54,6 +54,13 @@ export function App() {
     }
   }, [isPlaying]);
 
+  const pauseBgMusic = useCallback(() => {
+    if (audioRef.current && !audioRef.current.paused) {
+      audioRef.current.pause();
+      setIsPlaying(false);
+    }
+  }, []);
+
   useEffect(() => {
     if (audioRef.current) {
       audioRef.current.volume = 0.45;
@@ -108,7 +115,7 @@ export function App() {
       <Venue t={t} lang={lang} />
 
       {/* Mobile Photo Gallery (क्षणचित्रे) */}
-      <Gallery t={t} lang={lang} />
+      <Gallery t={t} lang={lang} onReelPlay={pauseBgMusic} />
 
       {/* Royal Footer */}
       <Footer t={t} lang={lang} />

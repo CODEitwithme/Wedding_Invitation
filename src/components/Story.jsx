@@ -1,12 +1,11 @@
 import React, { memo } from 'react';
 import { Heart } from 'lucide-react';
-import { RoyalLagnaPatrika } from './RoyalLagnaPatrika';
 
 export const Story = memo(({ t }) => {
   const andText = t.common?.and || '&';
 
   return (
-    <section id="story" className="py-12 sm:py-20 bg-[#FAF6F0] relative overflow-hidden">
+    <section id="story" className="py-8 sm:py-12 bg-[#FAF6F0] relative overflow-hidden">
       
       {/* Decorative Gold Corner Background Blobs */}
       <div className="absolute top-0 right-0 w-72 h-72 bg-[#D4AF37]/5 rounded-full blur-3xl pointer-events-none" />
@@ -15,7 +14,7 @@ export const Story = memo(({ t }) => {
       <div className="max-w-5xl mx-auto px-3.5 sm:px-6 relative z-10">
         
         {/* Top Story Section: Couple Photo & Poetry */}
-        <div id="story-media" className="flex flex-col md:flex-row items-center gap-8 md:gap-14 mb-14 sm:mb-20 reveal-on-scroll">
+        <div id="story-media" className="flex flex-col md:flex-row items-center gap-8 md:gap-14 reveal-on-scroll">
           
           {/* Couple Photo with Royal Gold Frame */}
           <div className="w-full md:w-1/2">
@@ -77,11 +76,6 @@ export const Story = memo(({ t }) => {
             </div>
           </div>
 
-        </div>
-
-        {/* AUTHENTIC ROYAL MAHARASHTRIAN LAGNA PATRIKA ARCH CARD */}
-        <div className="reveal-on-scroll">
-          <RoyalLagnaPatrika t={t} lang={t.lang || 'mr'} />
         </div>
 
       </div>

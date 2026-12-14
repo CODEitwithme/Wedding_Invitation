@@ -2,11 +2,11 @@
   "lang": "en",
   "logo": "/logo.jpg",
   "meta": {
-    "title": "Ritabandh • Richa & Tushar | Wedding Ceremony",
+    "title": "Ritubandh • Richa & Tushar | Wedding Ceremony",
     "description": "Sunday, 27th December 2026 at 3:33 PM at Rukmini Palace Mangal Karyalay, At/Po. Agar Khore, Tal. Junnar, Dist. Pune - 410502."
   },
   "common": {
-    "brandName": "Ritabandh",
+    "brandName": "Ritubandh",
     "and": "&",
     "shreeGanesh": "॥ Shri Ganeshaya Namaha ॥",
     "cordialInvitation": "॥ CORDIAL INVITATION ॥",
@@ -19,7 +19,7 @@
     "shareWhatsApp": "Share on WhatsApp",
     "backToTop": "Back to Top",
     "madeWith": "Made with",
-    "forCouple": "Ritabandh • Richa & Tushar • 2026"
+    "forCouple": "Ritubandh • Richa & Tushar • 2026"
   },
   "nav": {
     "home": "Home",
@@ -94,8 +94,8 @@
         "title": "॥ Haldi Ceremony ॥",
         "date": "Sunday, 27th December 2026",
         "time": "10:00 AM Morning",
-        "venue": "Rukmini Palace Mangal Karyalay, Agar Khore (Wedding Venue)",
-        "desc": "Anointing with turmeric amidst traditional Mangalashtaka and joyful Dhol beats.",
+        "venue": "Rukmini Palace Mangal Karyalay, Agar Khore",
+        "desc": "Anointing with turmeric, auspicious blessings, and joyful Dhol beats.",
         "image": "/Photo/Mordern/modern-6.jpeg",
         "badgeIcon": "flower"
       },
@@ -114,9 +114,7 @@
   },
   "lunch": {
     "title": "Lunch Time",
-    "time": "12:00 PM – 3:00 PM",
-    "date": "Sunday, 27th December 2026",
-    "venue": "Rukmini Palace Mangal Karyalay, Agar Khore"
+    "time": "12:00 PM – 3:00 PM"
   },
   "venue": {
     "badge": "॥ Venue & Location ॥",
@@ -179,6 +177,6 @@
   },
   "share": {
     "venueMessage": "📍 Rukmini Palace Mangal Karyalay (Richa & Tushar Wedding Venue)\nAddress: At/Po. Agar Khore, Near HP Petrol Pump, Tal. Junnar, Dist. Pune - 410502.\nGoogle Maps Link: https://share.google/IAyx67KcyQf00X6VQ",
-    "weddingMessage": "💐 || Ritabandh • Wedding Ceremony Cordial Invitation || 💐\n\nChi. Sou. Kankshita Richa & Chi. Tushar cordially invite you to their Wedding Ceremony on Sunday, 27th December 2026 at 3:33 PM at Rukmini Palace Mangal Karyalay, At/Po. Agar Khore, Tal. Junnar, Dist. Pune.\n\nView our wedding invitation and details here:\n"
+    "weddingMessage": "💐 || Ritubandh • Wedding Ceremony Cordial Invitation || 💐\n\nChi. Sou. Kankshita Richa & Chi. Tushar cordially invite you to their Wedding Ceremony on Sunday, 27th December 2026 at 3:33 PM at Rukmini Palace Mangal Karyalay, At/Po. Agar Khore, Tal. Junnar, Dist. Pune.\n\nView our wedding invitation and details here:\n"
   }
 }
