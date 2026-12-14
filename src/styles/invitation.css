@@ -106,7 +106,7 @@
 }
 
 .shree-ganesh-title {
-  font-family: 'Eczar', 'Tiro Devanagari Marathi', 'Noto Sans Marathi', serif;
+  font-family: 'Noto Serif Devanagari', 'Tiro Devanagari Marathi', serif;
   font-size: clamp(0.95rem, 3.2vw, 1.25rem);
   font-weight: 700;
   color: #631722;
@@ -117,7 +117,7 @@
 }
 
 .akshata-nimantran-subtitle {
-  font-family: 'Noto Sans Marathi', 'Tiro Devanagari Marathi', sans-serif;
+  font-family: 'Noto Sans Devanagari', 'Tiro Devanagari Marathi', sans-serif;
   font-size: clamp(0.72rem, 2.2vw, 0.88rem);
   font-weight: 600;
   color: #8C6D37;
@@ -176,7 +176,7 @@
 }
 
 .person-salutation {
-  font-family: 'Noto Sans Marathi', 'Tiro Devanagari Marathi', sans-serif;
+  font-family: 'Noto Sans Devanagari', 'Tiro Devanagari Marathi', sans-serif;
   font-size: clamp(0.72rem, 2.2vw, 0.84rem);
   font-weight: 700;
   color: #721B27;
@@ -185,7 +185,7 @@
 }
 
 .person-name {
-  font-family: 'Eczar', 'Tiro Devanagari Marathi', 'Noto Sans Marathi', serif;
+  font-family: 'Noto Serif Devanagari', 'Tiro Devanagari Marathi', serif;
   font-size: clamp(1.65rem, 5.5vw, 2.35rem);
   font-weight: 700;
   color: #2B070C;
@@ -197,7 +197,7 @@
 }
 
 .person-parents {
-  font-family: 'Noto Sans Marathi', 'Tiro Devanagari Marathi', sans-serif;
+  font-family: 'Noto Sans Devanagari', 'Tiro Devanagari Marathi', sans-serif;
   font-size: clamp(0.75rem, 2.4vw, 0.88rem);
   font-weight: 600;
   color: #362C28;
@@ -205,7 +205,7 @@
 }
 
 .person-address {
-  font-family: 'Noto Sans Marathi', 'Tiro Devanagari Marathi', sans-serif;
+  font-family: 'Noto Sans Devanagari', 'Tiro Devanagari Marathi', sans-serif;
   font-size: clamp(0.68rem, 2vw, 0.78rem);
   color: #7A6F66;
   margin-top: 2px;
@@ -235,7 +235,7 @@
   background-color: #4A0E17;
   color: #F3E5AB;
   border: 1px solid #D4AF37;
-  font-family: 'Eczar', 'Tiro Devanagari Marathi', 'Noto Sans Marathi', serif;
+  font-family: 'Noto Serif Devanagari', 'Tiro Devanagari Marathi', serif;
   font-size: clamp(0.68rem, 2vw, 0.8rem);
   font-weight: 700;
   letter-spacing: 0;
@@ -251,7 +251,7 @@
 }
 
 .invitee-connector {
-  font-family: 'Noto Sans Marathi', 'Tiro Devanagari Marathi', sans-serif;
+  font-family: 'Noto Sans Devanagari', 'Tiro Devanagari Marathi', sans-serif;
   font-size: clamp(0.7rem, 2.1vw, 0.82rem);
   font-weight: 600;
   color: #721B27;
@@ -261,7 +261,7 @@
 }
 
 .ceremony-main-title {
-  font-family: 'Eczar', 'Tiro Devanagari Marathi', 'Noto Sans Marathi', serif;
+  font-family: 'Noto Serif Devanagari', 'Tiro Devanagari Marathi', serif;
   font-size: clamp(1.2rem, 3.8vw, 1.65rem);
   font-weight: 700;
   color: #2B070C;
@@ -281,7 +281,7 @@
   background: linear-gradient(135deg, #4A0E17 0%, #36070E 100%);
   color: #F3E5AB;
   border: 1px solid #D4AF37;
-  font-family: 'Noto Sans Marathi', 'Tiro Devanagari Marathi', sans-serif;
+  font-family: 'Noto Sans Devanagari', 'Tiro Devanagari Marathi', sans-serif;
   font-size: clamp(0.72rem, 2.2vw, 0.84rem);
   font-weight: 700;
   box-shadow: 0 3px 10px rgba(74, 14, 23, 0.25);
@@ -297,7 +297,7 @@
   background-color: #FFFDF9;
   border: 1px solid #D4AF37;
   color: #3E0A14;
-  font-family: 'Noto Sans Marathi', 'Tiro Devanagari Marathi', sans-serif;
+  font-family: 'Noto Sans Devanagari', 'Tiro Devanagari Marathi', sans-serif;
   font-size: clamp(0.7rem, 2.1vw, 0.82rem);
   font-weight: 600;
   text-decoration: none;
@@ -313,7 +313,7 @@
 }
 
 .venue-address-text {
-  font-family: 'Noto Sans Marathi', 'Tiro Devanagari Marathi', sans-serif;
+  font-family: 'Noto Sans Devanagari', 'Tiro Devanagari Marathi', sans-serif;
   font-size: clamp(0.65rem, 1.9vw, 0.74rem);
   color: #7A6F66;
   margin-top: 4px;
@@ -330,7 +330,7 @@
 }
 
 .family-invitation-text {
-  font-family: 'Noto Sans Marathi', 'Tiro Devanagari Marathi', sans-serif;
+  font-family: 'Noto Sans Devanagari', 'Tiro Devanagari Marathi', sans-serif;
   font-size: clamp(0.7rem, 2.1vw, 0.82rem);
   font-weight: 600;
   color: #721B27;
@@ -355,7 +355,7 @@
   background-color: rgba(255, 253, 249, 0.8);
   border: 1px solid rgba(212, 175, 55, 0.6);
   color: #2B070C;
-  font-family: 'Noto Sans Marathi', 'Tiro Devanagari Marathi', sans-serif;
+  font-family: 'Noto Sans Devanagari', 'Tiro Devanagari Marathi', sans-serif;
   font-size: clamp(0.66rem, 1.9vw, 0.76rem);
   text-decoration: none;
   transition: all 0.2s ease;

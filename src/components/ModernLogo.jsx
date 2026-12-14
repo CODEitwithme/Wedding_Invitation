@@ -34,7 +34,7 @@ export const ModernLogo = ({
 
       {/* Royal Circular Seal / Medallion */}
       <div
-        className={`relative rounded-full overflow-hidden flex items-center justify-center transition-all duration-300 border-[#D4AF37] ${ringClasses} ${
+        className={`hero-logo-ring relative rounded-full overflow-hidden flex items-center justify-center transition-all duration-300 border-[#D4AF37] ${ringClasses} ${
           isLight
             ? 'bg-[#FFFDF9] shadow-[0_4px_16px_rgba(74,14,23,0.12),inset_0_0_8px_rgba(212,175,55,0.2)] hover:border-[#AA771C]'
             : 'bg-[#250408] shadow-[0_6px_24px_rgba(0,0,0,0.5),inset_0_0_12px_rgba(212,175,55,0.3)] hover:scale-105'

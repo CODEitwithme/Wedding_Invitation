@@ -69,7 +69,7 @@ export const Hero = memo(({ t, lang }) => {
         {/* LEFT COLUMN ON DESKTOP / TOP & BOTTOM ZONES ON MOBILE */}
         <div className="flex-1 w-full flex flex-col justify-between items-center lg:col-span-6 lg:justify-center">
           {/* TOP ZONE: Royal Typography in Foliage Space (Safely above the couple's heads on <lg) */}
-          <div className="relative z-20 text-center text-[#FAF6F0] px-3 sm:px-4 max-w-3xl mx-auto w-full flex flex-col items-center shrink-0 pt-0 sm:pt-1">
+          <div className="hero-top-zone relative z-20 text-center text-[#FAF6F0] px-3 sm:px-4 max-w-3xl mx-auto w-full flex flex-col items-center shrink-0 pt-0 sm:pt-1">
             
             {/* Auspicious Shree Ganesh Invocation */}
             <div className="flex items-center justify-center gap-2 mb-1 sm:mb-1.5 lg:mb-2.5">
@@ -81,7 +81,7 @@ export const Hero = memo(({ t, lang }) => {
             </div>
 
             {/* Modern Luxury Monogram Crest */}
-            <div className="relative mb-1 sm:mb-2 lg:mb-3">
+            <div className="hero-logo-wrap relative mb-1 sm:mb-2 lg:mb-3">
               <ModernLogo size="hero" lang={lang} theme="dark" />
             </div>
 
@@ -126,7 +126,7 @@ export const Hero = memo(({ t, lang }) => {
           <div className="flex-1 w-full min-h-[40px] xs:min-h-[60px] sm:min-h-[140px] pointer-events-none lg:hidden" aria-hidden="true" />
 
           {/* BOTTOM ZONE: Auspicious Date, Time & Scroll Indicator */}
-          <div className="relative z-20 text-center text-[#FAF6F0] px-4 max-w-xl mx-auto w-full flex flex-col items-center shrink-0 lg:mt-5">
+          <div className="hero-bottom-zone relative z-20 text-center text-[#FAF6F0] px-4 max-w-xl mx-auto w-full flex flex-col items-center shrink-0 lg:mt-5">
             
             {/* Date & Time Glassmorphic Badge */}
             <div className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 sm:gap-4 px-3.5 sm:px-6 py-1.5 sm:py-2 rounded-2xl sm:rounded-full bg-[#200509]/85 backdrop-blur-md border border-[#D4AF37]/50 text-[11px] sm:text-sm font-medium text-[#F3E5AB] shadow-[0_4px_25px_rgba(0,0,0,0.5)] mb-2 sm:mb-3 lg:mb-5 font-body-calligraphy max-w-full">
