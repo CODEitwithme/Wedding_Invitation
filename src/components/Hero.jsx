@@ -15,7 +15,7 @@ export const Hero = memo(({ t, lang }) => {
     >
       
       {/* Background Image with Royal Maroon Luxury Vignette (Mobile / Tablet) */}
-      <div className="absolute inset-0 z-0 lg:hidden">
+      <div className="absolute inset-0 z-0 lg:hidden bg-[#2B070C]">
         <picture className="w-full h-full block">
           {/* Desktop / Tablet Landscape */}
           <source
@@ -26,7 +26,7 @@ export const Hero = memo(({ t, lang }) => {
           <img
             src={t.hero.bgImageMobile || "/Photo/Traditional/traditional-2.jpg"}
             alt={`${t.hero.bride} ${andText} ${t.hero.groom}`}
-            className="w-full h-full object-cover object-top sm:object-[50%_0%]"
+            className="w-full h-full object-cover object-[40%_75%] md:object-[50%_0%] max-md:-translate-y-[10%]"
             loading="eager"
             fetchPriority="high"
             decoding="sync"

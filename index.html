@@ -18,11 +18,16 @@
   <meta property="og:image" content="/couple-logo.png" />
   <meta property="og:type" content="website" />
 
-  <!-- Google Fonts: Noto Serif Devanagari & Tiro Devanagari Marathi (Royal Marathi Headings), Noto Sans Devanagari (Body), Cormorant Garamond, Cinzel, Outfit -->
+  <!-- Marathi fonts are bundled locally (public/fonts) so जोडाक्षरे like क्ष and र्य always render correctly -->
+  <link rel="preload" href="/fonts/noto-serif-devanagari-devanagari-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/noto-sans-devanagari-devanagari-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts.css">
+
+  <!-- Google Fonts: Latin display fonts only (Cormorant Garamond, Cinzel, Outfit) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;600;700&family=Outfit:wght@300;400;500;600&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap"
     rel="stylesheet">
 </head>
 

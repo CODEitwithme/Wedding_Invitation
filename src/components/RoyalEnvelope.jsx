@@ -1,4 +1,4 @@
-import React, { useState, useEffect, memo } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, memo } from 'react';
 import { Sparkles, MailOpen, ArrowRight } from 'lucide-react';
 import { triggerAkshataShower } from '../utils/confetti';
 import { ModernLogo } from './ModernLogo';
@@ -6,6 +6,36 @@ import { ModernLogo } from './ModernLogo';
 export const RoyalEnvelope = memo(({ t, lang = 'mr', onOpen }) => {
   const [isOpening, setIsOpening] = useState(false);
   const [isDismissed, setIsDismissed] = useState(false);
+
+  // Laptop/desktop (lg+): scale the bi-fold card so it always fits the screen height,
+  // keeping the same look on 1366x768, 1536x864, 1920x1080, etc.
+  const cardRef = useRef(null);
+  const [fit, setFit] = useState({ scale: 1, height: null });
+
+  useLayoutEffect(() => {
+    const el = cardRef.current;
+    if (!el || isDismissed) return;
+    const update = () => {
+      let next = { scale: 1, height: null };
+      if (window.innerWidth >= 1024) {
+        const natural = el.offsetHeight; // unaffected by transform
+        const available = window.innerHeight - 48; // aside padding (p-6)
+        const scale = Math.max(0.6, Math.min(1, available / natural));
+        if (scale < 1) next = { scale, height: natural * scale };
+      }
+      setFit((prev) =>
+        Math.abs(prev.scale - next.scale) < 0.002 && prev.height === next.height ? prev : next
+      );
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    window.addEventListener('resize', update);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', update);
+    };
+  }, [isDismissed]);
 
   useEffect(() => {
     if (isDismissed) return;
@@ -139,7 +169,14 @@ export const RoyalEnvelope = memo(({ t, lang = 'mr', onOpen }) => {
       </div>
 
       {/* 7. MASTER ROYAL MAHARASHTRIAN ENVELOPE CARD (Vertical on <lg, Bi-Fold Horizontal Folder on lg+) */}
-      <div className="relative z-20 w-full max-w-[480px] sm:max-w-[520px] lg:max-w-[880px] my-auto bg-gradient-to-b from-[#FFFDF9] via-[#FAF4EA] to-[#F5EADB] border-[3.5px] border-[#4A0E17] rounded-[32px] sm:rounded-[38px] shadow-[0_25px_70px_rgba(0,0,0,0.7),0_0_0_1.5px_rgba(212,175,55,0.7),inset_0_0_35px_rgba(212,175,55,0.12)] overflow-hidden transition-all duration-500 text-center ring-2 ring-[#D4AF37] ring-inset foil-shimmer">
+      <div
+        className="relative z-20 w-full max-w-[480px] sm:max-w-[520px] lg:max-w-[880px] my-auto"
+        style={fit.height ? { height: fit.height } : undefined}
+      >
+      <div
+        ref={cardRef}
+        style={fit.scale < 1 ? { transform: `scale(${fit.scale})`, transformOrigin: 'top center' } : undefined}
+        className="relative w-full bg-gradient-to-b from-[#FFFDF9] via-[#FAF4EA] to-[#F5EADB] border-[3.5px] border-[#4A0E17] rounded-[32px] sm:rounded-[38px] shadow-[0_25px_70px_rgba(0,0,0,0.7),0_0_0_1.5px_rgba(212,175,55,0.7),inset_0_0_35px_rgba(212,175,55,0.12)] overflow-hidden transition-all duration-500 text-center ring-2 ring-[#D4AF37] ring-inset foil-shimmer">
         
         {/* TOP DECORATIVE SECTION: Royal Paithani Zari Header Band */}
         <div className="relative w-full py-2.5 sm:py-3 px-3 sm:px-4 bg-gradient-to-r from-[#2B070C] via-[#4A0E17] to-[#2B070C] border-b-2 border-[#D4AF37] flex items-center justify-between gap-2">
@@ -195,25 +232,8 @@ export const RoyalEnvelope = memo(({ t, lang = 'mr', onOpen }) => {
             </div>
           </div>
 
-          {/* 2. ROYAL COUPLE PORTRAIT ARCHED PHOTO (Left Wing on lg+) */}
-          <div className="relative z-10 mx-auto w-40 h-52 xs:w-44 xs:h-56 sm:w-52 sm:h-64 my-2.5 lg:col-start-1 lg:col-span-5 lg:row-start-1 lg:row-span-6 lg:w-full lg:max-w-[300px] lg:h-[400px] lg:my-0 rounded-[22px] overflow-hidden border-2 border-[#D4AF37] shadow-[0_8px_25px_rgba(74,14,23,0.3)] bg-[#2B070C]">
-            <img
-              src="/Photo/Traditional/envelope-portrait.jpg"
-              alt={`${t.hero?.bride || 'ऋचा'} ${andText} ${t.hero?.groom || 'तुषार'}`}
-              className="w-full h-full object-cover object-[50%_15%]"
-              loading="eager"
-              fetchPriority="high"
-              decoding="sync"
-            />
-            {/* Soft Ambient Vignette */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#2B070C]/55 via-transparent to-transparent pointer-events-none" />
-            
-            {/* Inner Golden Hairline Ring */}
-            <div className="absolute inset-1.5 border border-[#D4AF37]/50 rounded-[18px] pointer-events-none" />
-          </div>
-
           {/* 3. 3D ROYAL WAX SEAL MEDALLION */}
-          <div className="relative z-20 -mt-6 sm:-mt-7 mb-2 lg:col-start-6 lg:col-span-7 lg:row-start-2 lg:mt-2 lg:mb-1.5 flex flex-col items-center">
+          <div className="relative z-20 mt-3 mb-2 lg:col-start-6 lg:col-span-7 lg:row-start-2 lg:mt-2 lg:mb-1.5 flex flex-col items-center">
             
             <button
               onClick={handleOpen}
@@ -267,6 +287,23 @@ export const RoyalEnvelope = memo(({ t, lang = 'mr', onOpen }) => {
             </div>
           </div>
 
+          {/* 2. ROYAL COUPLE PORTRAIT ARCHED PHOTO (Centered below names on mobile, Left Wing on lg+) */}
+          <div className="relative z-10 mx-auto w-44 h-56 xs:w-48 xs:h-60 sm:w-56 sm:h-72 mt-4 mb-2.5 lg:col-start-1 lg:col-span-5 lg:row-start-1 lg:row-span-6 lg:w-full lg:max-w-[300px] lg:h-[400px] lg:my-0 rounded-[22px] overflow-hidden border-2 border-[#D4AF37] shadow-[0_8px_25px_rgba(74,14,23,0.3)] bg-[#2B070C]">
+            <img
+              src="/Photo/Traditional/envelope-portrait.jpg"
+              alt={`${t.hero?.bride || 'ऋचा'} ${andText} ${t.hero?.groom || 'तुषार'}`}
+              className="w-full h-full object-cover object-[50%_15%]"
+              loading="eager"
+              fetchPriority="high"
+              decoding="sync"
+            />
+            {/* Soft Ambient Vignette */}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#2B070C]/55 via-transparent to-transparent pointer-events-none" />
+            
+            {/* Inner Golden Hairline Ring */}
+            <div className="absolute inset-1.5 border border-[#D4AF37]/50 rounded-[18px] pointer-events-none" />
+          </div>
+
           {/* 5. Auspicious Muhurat Pill Ribbon */}
           <div className="relative z-10 my-2.5 lg:col-start-6 lg:col-span-7 lg:row-start-4 lg:justify-self-center lg:my-1.5 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-3.5 py-1.5 rounded-2xl sm:rounded-full bg-[#FAF0E4] border border-[#D4AF37]/80 text-[10px] sm:text-[11px] font-semibold text-[#4A0E17] shadow-sm max-w-full">
             <span>📅 {t.hero?.dateFull || 'रविवार, दि. २७/१२/२०२६'}</span>
@@ -308,6 +345,7 @@ export const RoyalEnvelope = memo(({ t, lang = 'mr', onOpen }) => {
 
         </div>
 
+      </div>
       </div>
     </aside>
   );
